@@ -1,2 +1,78 @@
-# shopify-gablaxy-store-theme
-Shopify theme for The Gablaxy Store 🌌, built and edited with Claude Code
+# The Gablaxy Store — Shopify theme
+
+The theme for **The Gablaxy Store**, my Shopify store of collectible companion robots: small figures with very specific moods (morose, anxious, sleepy, merry, mad, loving), released in numbered series.
+
+This repo holds the theme's code and its full redesign history. I built the redesign with **Claude Code** as my pair programmer, working directly against the store through Shopify's theme and Admin API tools, and tracked every step here on GitHub.
+
+![The redesigned homepage](docs/screenshots/after-home.webp)
+
+## Before and after
+
+| Before | After |
+| --- | --- |
+| ![Homepage before the redesign](docs/screenshots/before-home.webp) | ![Homepage after the redesign](docs/screenshots/after-home.webp) |
+| Stock Dawn layout: a text headline and three collection tiles on white and olive green. | **Mission Control**: a dark ship's console where every bot is a crew member with a file. |
+
+| Product page | Catalog | Mobile |
+| --- | --- | --- |
+| ![Product page](docs/screenshots/after-product.webp) | ![Catalog page](docs/screenshots/after-catalog.webp) | ![Mobile homepage](docs/screenshots/after-home-mobile.webp) |
+
+## What changed
+
+| Area | Change |
+| --- | --- |
+| Design system | Wrote [`DESIGN.md`](DESIGN.md), a design contract with brand, color and type tokens, components, dos and don'ts and motion rules |
+| Colors & type | Dark palette (Void `#070A10`, Hull `#0F1520`, Signal cyan `#3FE0D8`) set through Dawn's color schemes; Space Grotesk + Work Sans from the Shopify font library |
+| Homepage | Full-bleed hero, a new **Crew manifest** section, a series picker and a brand story section |
+| New section | [`sections/crew-manifest.liquid`](sections/crew-manifest.liquid): each bot gets a unit code and mood line, editable in the theme editor; the first bot can be featured at 2×2; unset prices are hidden |
+| Styles | [`assets/mission-control.css`](assets/mission-control.css): a design layer on top of Dawn (monospace metadata, glow on hover, hero gradient, reduced-motion support) |
+| Header & footer | Logo left, dropdown menu, transmission-style announcement bar, dark footer |
+
+Everything stays editable in Shopify's theme editor: copy, products and images are settings and blocks, not hard-coded.
+
+## How it was built
+
+1. **Started from Shopify's Dawn 15.4.0** (open source, MIT) so every customization shows up as a clean diff.
+2. **Read the store's data** (11 products, 3 series, product photos) through the Shopify Admin GraphQL API to design around real content.
+3. **Pitched three directions** and picked *Mission Control*, then wrote `DESIGN.md` before touching code.
+4. **Built in the theme sandbox** with Claude Code: Liquid section, CSS, JSON templates and theme settings.
+5. **Reviewed with screenshots** at desktop (1440px) and mobile (390px), fixed contrast and layout issues, and checked every file matched between Shopify and this repo.
+6. **Saved as a theme version** in Shopify, ready to publish.
+
+Follow along in the [commit history](../../commits/main): each step of the redesign is its own commit.
+
+## Skills on display
+
+- Shopify theme development: Liquid, section and block schemas, JSON templates, theme settings and color schemes
+- Shopify Admin GraphQL API
+- Responsive CSS, accessibility (contrast, focus states, reduced motion)
+- Design systems and UI design
+- Git and GitHub workflow
+- AI-assisted development with Claude Code
+
+## Repo layout
+
+```
+assets/      CSS and JS (mission-control.css is the redesign layer)
+config/      Theme settings: colors, fonts, cards, buttons
+layout/      theme.liquid wrapper
+sections/    Page sections, including crew-manifest.liquid
+snippets/    Reusable Liquid pieces
+templates/   JSON templates for each page type
+locales/     Translations
+DESIGN.md    The design contract
+docs/        Screenshots for this README
+```
+
+## Run it locally
+
+With the [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) installed:
+
+```bash
+shopify theme dev --store your-store.myshopify.com
+```
+
+## Notes
+
+- The store also has a few features that live only in Shopify for now: two AI-generated blocks (on the cart page and a blog page) and small edits to the header and English translations. The cart and page templates here are Dawn's defaults until those files are exported.
+- Based on [Shopify Dawn](https://github.com/Shopify/dawn), © Shopify, MIT license (see [`LICENSE.md`](LICENSE.md)). The Gablaxy Store's own design, copy and product imagery are not covered by that license.
