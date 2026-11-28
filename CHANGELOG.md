@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Plastic Melvin, Build Your Own and the Gablaxy Prime lore
+
+- Mini Melvin's first print is now in the store as **Plastic Melvin the Prototype** (black PLA, $2, sold out), with a studio photo and real photos.
+- New **Build Your Own** page in the header: name, colour and mood picker that sends a free request by email; I reply with a quote or a refusal.
+- About page and Melvin's blog post now explain why the metal crew is sold out: Gablaxy Prime, the planet that made them, is offline.
+- Added Plastic Melvin photos to `3d-models/mini-melvin/`.
+
 ## 2026-11-28 — First 3D-printable bot
 
 - Added `3d-models/mini-melvin/`: Mini Melvin as an STL, a sliced Prusa MK4S print file (0.15mm SPEED, Prusament PLA, 85% scale), and the Python script that generates him.

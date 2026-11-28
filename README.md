@@ -43,15 +43,23 @@ Follow along in the [commit history](../../commits/main): each step of the redes
 
 ## 3D-printed bots
 
-The store's companions are becoming real: I'm printing them on a Prusa MK4S. Each bot is generated from a Python script (built with Claude Code), so sizes and details are parameters, not a hand-sculpted mesh.
+The original metal crew was forged on **Gablaxy Prime**, which is currently offline (the lore: nobody paid the factory's electricity bill, and the metal-bot technology is lost until it reboots). So every metal companion is sold out, and the crew is being rebuilt here on Earth, printed at home on a Prusa MK4S. Each bot is generated from a Python script (built with Claude Code), so sizes and details are parameters, not a hand-sculpted mesh.
 
 | Bot | Status | Files |
 | --- | --- | --- |
-| [Mini Melvin the Morose Bot](3d-models/mini-melvin/) | First print done, v2 model ready | STL, MK4S print file, generator script, photos |
+| [Plastic Melvin the Prototype](3d-models/mini-melvin/) | First print done, listed in the store ($2, sold out) | STL, MK4S print file, generator script, photos |
 
-![The first printed Mini Melvin](3d-models/mini-melvin/first-print.jpg)
+| Store photo | Real print |
+| --- | --- |
+| ![Plastic Melvin, store photo](3d-models/mini-melvin/plastic-melvin.jpg) | ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) |
 
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
+
+## Build Your Own
+
+The store has a **Build Your Own** page (linked in the header): visitors name their bot (up to 8 characters, printed on the chest plate), pick a body colour (sparkly black, silver, gold, pink) and one of five moods (morose, anxious, sleepy, mad, merry), and send a free request. Each request arrives by email; I reply with a refusal, or an acceptance with a price quote, and print accepted bots to order.
+
+It's a product (`build-your-own-bot`) on its own template, with a Custom liquid block that renders Shopify's built-in contact form, styled to match Mission Control.
 
 ## Skills on display
 

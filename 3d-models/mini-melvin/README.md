@@ -1,5 +1,9 @@
 # Mini Melvin the Morose Bot
 
+> In the store as **Plastic Melvin the Prototype**: the first Melvin printed on Earth, while the metal crew waits for Gablaxy Prime to come back online.
+
+![Plastic Melvin, store photo](plastic-melvin.jpg)
+
 Your pocket-sized mechanical companion who's not thrilled about much, but still loyal to the end.
 
 ![The first printed Mini Melvin](first-print.jpg)
