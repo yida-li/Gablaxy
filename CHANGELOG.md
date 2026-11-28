@@ -12,7 +12,7 @@
 - New **Crew manifest** homepage section (`sections/crew-manifest.liquid`).
 - Rebuilt the homepage: hero, crew manifest, series picker, brand story.
 - Header logo moved left with a dropdown menu; announcement bar restyled as transmissions.
-- Saved in Shopify as theme version `00faf73`, waiting to be published.
+- Published as the live theme "Gablaxy — Mission Control".
 
 ## 2026-11-28 — Initial import
 
