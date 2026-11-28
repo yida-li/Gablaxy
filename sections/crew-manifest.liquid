@@ -1,0 +1,180 @@
+{% comment %}
+  Crew manifest: a roster of companion bots.
+  Each block picks a product and adds a unit code and a mood line, all editable in the theme editor.
+  The first crew member is featured at double size.
+  Styles live in assets/mission-control.css, loaded globally from layout/theme.liquid.
+{% endcomment %}
+
+<section
+  class="crew-manifest color-{{ section.settings.color_scheme }} gradient"
+  aria-labelledby="CrewManifestHeading-{{ section.id }}"
+  style="--crew-pad-top: {{ section.settings.padding_top }}px; --crew-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <div class="crew-manifest__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 id="CrewManifestHeading-{{ section.id }}" class="crew-manifest__heading h1">
+          {{- section.settings.heading -}}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="crew-manifest__intro rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <ul class="crew-manifest__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign crew = block.settings.product -%}
+        <li class="crew-card{% if forloop.first and section.settings.feature_first %} crew-card--featured{% endif %}" {{ block.shopify_attributes }}>
+          <a
+            class="crew-card__link"
+            href="{% if crew != blank %}{{ crew.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}"
+          >
+            <div class="crew-card__media">
+              {%- if crew.featured_media -%}
+                {%- if forloop.first and section.settings.feature_first -%}
+                  {%- assign crew_sizes = '(min-width: 990px) 50vw, 100vw' -%}
+                {%- else -%}
+                  {%- assign crew_sizes = '(min-width: 990px) 25vw, 50vw' -%}
+                {%- endif -%}
+                {{
+                  crew.featured_media
+                  | image_url: width: 1200
+                  | image_tag: loading: 'lazy', sizes: crew_sizes, widths: '360, 540, 720, 960, 1200', alt: crew.featured_media.alt | default: crew.title
+                }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="crew-card__body">
+              {%- if block.settings.unit_code != blank -%}
+                <p class="crew-card__code mc-mono">{{ block.settings.unit_code }}</p>
+              {%- endif -%}
+              <h3 class="crew-card__name">
+                {%- if crew != blank -%}{{ crew.title }}{%- else -%}{{ 'onboarding.product_title' | t }}{%- endif -%}
+              </h3>
+              {%- if block.settings.mood != blank -%}
+                <p class="crew-card__mood">{{ block.settings.mood }}</p>
+              {%- endif -%}
+              {%- if crew != blank and crew.price > 0 -%}
+                <p class="crew-card__price mc-mono">{{ crew.price | money }}</p>
+              {%- endif -%}
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="crew-manifest__cta">
+        <a
+          class="button button--secondary"
+          href="{% if section.settings.button_link != blank %}{{ section.settings.button_link }}{% else %}{{ routes.all_products_collection_url }}{% endif %}"
+        >
+          {{- section.settings.button_label -}}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Crew manifest",
+  "tag": "div",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Meet the crew"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Intro text"
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_first",
+      "label": "Show the first crew member larger",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "See every companion"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "crew_member",
+      "name": "Crew member",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "unit_code",
+          "label": "Unit code",
+          "info": "Short label shown above the name, for example Unit 01 · Series I"
+        },
+        {
+          "type": "text",
+          "id": "mood",
+          "label": "Mood line"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crew manifest",
+      "blocks": [
+        { "type": "crew_member" },
+        { "type": "crew_member" },
+        { "type": "crew_member" },
+        { "type": "crew_member" },
+        { "type": "crew_member" }
+      ]
+    }
+  ]
+}
+{% endschema %}
