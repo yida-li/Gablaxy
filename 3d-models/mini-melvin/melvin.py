@@ -5,8 +5,7 @@ Units are millimetres. Z is up; the figure stands on its feet at Z=0.
 Every overhang is 45 degrees or less, so it prints upright without supports.
 
 Run:  python3 melvin.py [scale]
-Writes mini_melvin.stl next to this script. Needs: pip install manifold3d trimesh numpy matplotlib
-Preview: python3 render.py mini_melvin.stl preview.png
+Writes mini_melvin.stl (and a preview PNG) next to this script.
 """
 
 import math
@@ -98,9 +97,9 @@ def build():
     body_full_hi = slab(0, 0, BODY_Z1, BODY_W, BODY_D, 5)
     body = Manifold.batch_hull([body_bottom, body_full_lo, body_full_hi])
     # Chest panel: shallow recess with raised name.
-    panel = rounded_box(0, BODY_FRONT - 1, 25, 26, 2.6, 12, 1.2)
+    panel = rounded_box(0, BODY_FRONT - 1, 24.5, 30, 2.6, 13, 1.2)
     body = body - panel
-    body = body + text_on_front("MELVIN", 6.2, 0, 31, BODY_FRONT + 0.8, 0.9)
+    body = body + text_on_front("MELVIN", 6.6, 0, 31, BODY_FRONT + 0.8, 1.3)
     parts.append(body)
 
     # Arms: shoulder ball, hanging arm, hand blended back into the body at 45 deg.
@@ -153,11 +152,11 @@ def build():
         parts.append(cyl_x(8, 3.6, [sx * (HEAD_W / 2 + 1.4), 0, HEAD_Z0 + 20]))
         parts.append(cyl_x(4.5, 2.4, [sx * (HEAD_W / 2 + 3.6), 0, HEAD_Z0 + 20]))
 
-    # Antennae: 3 mm stalks with ball tips.
+    # Antennae: 4.2 mm stalks with ball tips (thicker since v2: less stringing, rounder tips).
     for sx in (-1, 1):
-        parts.append(Manifold.cylinder(11, 1.6, 1.6).translate([sx * 11, 2, HEAD_Z1 - 2]))
-        parts.append(sphere(3.0, [sx * 11, 2, HEAD_Z1 + 10]))
-        parts.append(Manifold.cylinder(1.6, 3.2, 3.2).translate([sx * 11, 2, HEAD_Z1 - 1.2]))
+        parts.append(Manifold.cylinder(11, 2.1, 2.1).translate([sx * 11, 2, HEAD_Z1 - 2]))
+        parts.append(sphere(3.4, [sx * 11, 2, HEAD_Z1 + 10]))
+        parts.append(Manifold.cylinder(1.6, 3.8, 3.8).translate([sx * 11, 2, HEAD_Z1 - 1.2]))
 
     model = parts[0]
     for p in parts[1:]:
