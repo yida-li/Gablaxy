@@ -1,95 +1,243 @@
 {
   "sections": {
-    "rich_text_TEVXgm": {
-      "type": "rich-text",
+    "hero": {
+      "type": "image-banner",
       "blocks": {
-        "heading_PeaWcN": {
+        "hero_heading": {
           "type": "heading",
           "settings": {
-            "heading": "Life, the Universe, and Everything You Didn’t Know You Needed",
-            "heading_size": "h1"
+            "heading": "Companions for the long way home",
+            "heading_size": "h0"
           }
         },
-        "text_hmEr9V": {
+        "hero_text": {
           "type": "text",
           "settings": {
-            "text": "<p>A store that celebrates curiosity, humor, and the adventure of being a traveler through space — or just through daily life.</p>"
+            "text": "Small robots with very big feelings. Collect the whole crew, one mood at a time.",
+            "text_style": "body"
+          }
+        },
+        "hero_buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Meet the crew",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "Series III just landed",
+            "button_link_2": "shopify://collections/gablaxy-companion-series-three",
+            "button_style_secondary_2": true
           }
         }
       },
       "block_order": [
-        "heading_PeaWcN",
-        "text_hmEr9V"
+        "hero_heading",
+        "hero_text",
+        "hero_buttons"
       ],
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 80,
-        "padding_bottom": 28
+        "image": "shopify://shop_images/mini-melvin-the-morose-bot-your-pocket-sized-mechanical-companion-who-s-not-thrilled-about-much-but-still-loyal-to-the-end-he-s-small-shiny-and-mildly-unimpressed-by-everything-just-l_8b59327e-fd3b-4d34-ae2b-e074331d40f9.png",
+        "image_overlay_opacity": 100,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "background-1",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
+        "show_text_below": false
       }
     },
-    "collection_list_aeNJgP": {
+    "crew": {
+      "type": "crew-manifest",
+      "blocks": {
+        "crew_mega": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mega-melvin-the-grandly-disappointed-bot",
+            "unit_code": "Unit 08 · Series III",
+            "mood": "Imposing, robust, and completely overwhelmed by the banality of existence."
+          }
+        },
+        "crew_luma": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-luma-the-loving-bot",
+            "unit_code": "Unit 11 · Series II",
+            "mood": "Glows when you are near. Unironically believes in you."
+          }
+        },
+        "crew_mindi": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-mindi-the-anxious-bot",
+            "unit_code": "Unit 03 · Series II",
+            "mood": "What if something goes wrong? Oh no… what if it goes right?"
+          }
+        },
+        "crew_zed": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-zed-the-sleepy-bot",
+            "unit_code": "Unit 04 · Series II",
+            "mood": "Wake me when the universe resets."
+          }
+        },
+        "crew_murt": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-murt-the-mad-bot",
+            "unit_code": "Unit 10 · Series II",
+            "mood": "A pocket-sized storm of fury. Has opinions about your Wi-Fi."
+          }
+        },
+        "crew_miao": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-miao-the-cosmic-cat-companion",
+            "unit_code": "Unit 05 · Series III",
+            "mood": "May or may not be from another dimension. Will sit on your keyboard."
+          }
+        },
+        "crew_marvella": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-marvella-the-merry-bot",
+            "unit_code": "Unit 09 · Series II",
+            "mood": "Everything is probably fine. Statistically speaking."
+          }
+        },
+        "crew_melvin": {
+          "type": "crew_member",
+          "settings": {
+            "product": "mini-melvin-the-morose-bot",
+            "unit_code": "Unit 01 · Series I",
+            "mood": "Not thrilled about much, but loyal to the end."
+          }
+        },
+        "crew_melvin_pro": {
+          "type": "crew_member",
+          "settings": {
+            "product": "melvin-pro-the-enhanced-grump",
+            "unit_code": "Unit 07 · Series III",
+            "mood": "More processing power. A more refined sense of existential dread."
+          }
+        }
+      },
+      "block_order": [
+        "crew_mega",
+        "crew_luma",
+        "crew_mindi",
+        "crew_zed",
+        "crew_murt",
+        "crew_miao",
+        "crew_melvin_pro",
+        "crew_marvella",
+        "crew_melvin"
+      ],
+      "settings": {
+        "heading": "Meet the crew",
+        "text": "<p>Every Gablaxy companion ships with one mood, permanently installed. Pick the one that matches yours, or the one that balances it out.</p>",
+        "feature_first": true,
+        "button_label": "See every companion",
+        "button_link": "shopify://collections/all",
+        "color_scheme": "background-1",
+        "padding_top": 80,
+        "padding_bottom": 64
+      }
+    },
+    "series": {
       "type": "collection-list",
       "blocks": {
-        "featured_collection_kfB3Xd": {
+        "series_one": {
           "type": "featured_collection",
           "settings": {
             "collection": "frontpage"
           }
         },
-        "featured_collection_qbCkfd": {
+        "series_two": {
           "type": "featured_collection",
           "settings": {
             "collection": "gablaxy-companions-ii"
           }
         },
-        "featured_collection_MzkgWc": {
+        "series_three": {
           "type": "featured_collection",
           "settings": {
             "collection": "gablaxy-companion-series-three"
           }
-        },
-        "featured_collection_HKFFby": {
-          "type": "featured_collection",
-          "disabled": true,
+        }
+      },
+      "block_order": [
+        "series_one",
+        "series_two",
+        "series_three"
+      ],
+      "settings": {
+        "title": "Choose your series",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "background-2",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "blocks": {
+        "story_heading": {
+          "type": "heading",
           "settings": {
-            "collection": "services"
+            "heading": "Life, the universe, and everything you didn’t know you needed",
+            "heading_size": "h1"
           }
         },
-        "featured_collection_4Azeby": {
-          "type": "featured_collection",
-          "disabled": true,
+        "story_text": {
+          "type": "text",
           "settings": {
-            "collection": "accessories"
+            "text": "<p>A store that celebrates curiosity, humour, and the adventure of being a traveller through space — or just through daily life. Every companion is designed to sit on a desk, judge you a little, and keep you company anyway.</p>",
+            "text_style": "body"
+          }
+        },
+        "story_button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop all companions",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false
           }
         }
       },
       "block_order": [
-        "featured_collection_kfB3Xd",
-        "featured_collection_qbCkfd",
-        "featured_collection_MzkgWc",
-        "featured_collection_HKFFby",
-        "featured_collection_4Azeby"
+        "story_heading",
+        "story_text",
+        "story_button"
       ],
-      "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "Collections",
-        "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 3,
-        "color_scheme": "",
-        "show_view_all": true,
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "image": "shopify://shop_images/mini-melvin-the-morose-bot-your-pocket-sized-mechanical-companion-who-s-not-thrilled-about-much-but-still-loyal-to-the-end-he-s-small-shiny-and-mildly-unimpressed-by-everything-just-l_c33b67d3-be9a-48bf-ab1a-e6ff3a774c6c.png",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "background-1",
+        "color_scheme": "background-1",
+        "padding_top": 72,
+        "padding_bottom": 96
       }
     }
   },
   "order": [
-    "rich_text_TEVXgm",
-    "collection_list_aeNJgP"
+    "hero",
+    "crew",
+    "series",
+    "story"
   ]
 }
