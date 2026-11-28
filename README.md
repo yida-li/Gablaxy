@@ -47,9 +47,9 @@ The store's companions are becoming real: I'm printing them on a Prusa MK4S. Eac
 
 | Bot | Status | Files |
 | --- | --- | --- |
-| [Mini Melvin the Morose Bot](3d-models/mini-melvin/) | First print in progress | STL, MK4S print file, generator script |
+| [Mini Melvin the Morose Bot](3d-models/mini-melvin/) | First print done, v2 model ready | STL, MK4S print file, generator script, photos |
 
-![Mini Melvin 3D model](3d-models/mini-melvin/preview.png)
+![The first printed Mini Melvin](3d-models/mini-melvin/first-print.jpg)
 
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
 
