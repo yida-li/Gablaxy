@@ -41,6 +41,18 @@ Everything stays editable in Shopify's theme editor: copy, products and images a
 
 Follow along in the [commit history](../../commits/main): each step of the redesign is its own commit.
 
+## 3D-printed bots
+
+The store's companions are becoming real: I'm printing them on a Prusa MK4S. Each bot is generated from a Python script (built with Claude Code), so sizes and details are parameters, not a hand-sculpted mesh.
+
+| Bot | Status | Files |
+| --- | --- | --- |
+| [Mini Melvin the Morose Bot](3d-models/mini-melvin/) | First print in progress | STL, MK4S print file, generator script |
+
+![Mini Melvin 3D model](3d-models/mini-melvin/preview.png)
+
+Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
+
 ## Skills on display
 
 - Shopify theme development: Liquid, section and block schemas, JSON templates, theme settings and color schemes
@@ -48,6 +60,7 @@ Follow along in the [commit history](../../commits/main): each step of the redes
 - Responsive CSS, accessibility (contrast, focus states, reduced motion)
 - Design systems and UI design
 - Git and GitHub workflow
+- 3D modeling in code (Python, manifold3d) and 3D printing (PrusaSlicer, Prusa MK4S)
 - AI-assisted development with Claude Code
 
 ## Repo layout
@@ -62,6 +75,7 @@ templates/   JSON templates for each page type
 locales/     Translations
 DESIGN.md    The design contract
 docs/        Screenshots for this README
+3d-models/   Printable bots (ignored by Shopify)
 ```
 
 ## Run it locally

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — First 3D-printable bot
+
+- Added `3d-models/mini-melvin/`: Mini Melvin as an STL, a sliced Prusa MK4S print file (0.15mm SPEED, Prusament PLA, 85% scale), and the Python script that generates him.
+
 ## 2026-11-28 — Mission Control redesign
 
 - Added `DESIGN.md`, the design contract for the store.
