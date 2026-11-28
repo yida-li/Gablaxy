@@ -6,6 +6,7 @@
 - New **Build Your Own** page in the header: name, colour and mood picker that sends a free request by email; I reply with a quote or a refusal.
 - About page and Melvin's blog post now explain why the metal crew is sold out: Gablaxy Prime, the planet that made them, is offline.
 - Added Plastic Melvin photos to `3d-models/mini-melvin/`.
+- Synced the repo with the live theme: added `templates/product.custom-request.json` (Build Your Own), and pulled in admin edits to the cart, page, contact, password, search, collections list and customer templates. The form's code is also in `docs/build-your-own-form.liquid`.
 
 ## 2026-11-28 — First 3D-printable bot
 

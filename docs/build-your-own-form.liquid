@@ -1,0 +1,70 @@
+<style>
+.bot-builder{display:grid;gap:2rem;margin:1.6rem 0 .4rem;padding:2rem;border:1px solid rgba(var(--color-foreground),.14);border-radius:.6rem}
+.bot-builder fieldset{border:0;margin:0;padding:0;min-width:0}
+.bot-builder__label,.bot-builder legend{display:block;margin-bottom:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:rgb(63,224,216)}
+.bot-builder__hint{margin:.6rem 0 0;font-size:1.3rem;color:rgba(var(--color-foreground),.72)}
+.bot-builder input[type=text],.bot-builder textarea{width:100%;padding:1.1rem 1.2rem;font:inherit;font-size:1.6rem;color:rgb(var(--color-foreground));background:transparent;border:1px solid rgba(var(--color-foreground),.28);border-radius:4px}
+.bot-builder input[type=text]{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.bot-builder input:focus-visible,.bot-builder textarea:focus-visible{outline:2px solid rgb(63,224,216);outline-offset:2px}
+.bot-builder__options{display:flex;flex-wrap:wrap;gap:.8rem}
+.bot-builder__option{position:relative}
+.bot-builder__option input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.bot-builder__option>span{display:inline-flex;align-items:center;gap:.8rem;padding:.9rem 1.4rem;font-size:1.4rem;border:1px solid rgba(var(--color-foreground),.28);border-radius:4px;cursor:pointer}
+.bot-builder__option input:checked+span{border-color:rgb(63,224,216);box-shadow:0 0 0 1px rgb(63,224,216),0 0 14px rgba(63,224,216,.35)}
+.bot-builder__option input:focus-visible+span{outline:2px solid rgb(63,224,216);outline-offset:2px}
+.bot-builder__swatch{width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid rgba(var(--color-foreground),.28);flex:none}
+.bot-builder__free{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--color-foreground),.72)}
+.bot-builder__submit{width:100%;padding:1.4rem;font:inherit;font-weight:600;font-size:1.5rem;color:#04161A;background:rgb(63,224,216);border:0;border-radius:4px;cursor:pointer}
+.bot-builder__submit:hover{box-shadow:0 0 18px rgba(63,224,216,.45)}
+.bot-builder__submit:focus-visible{outline:2px solid rgb(63,224,216);outline-offset:3px}
+.bot-builder__msg{margin:0;padding:1.2rem 1.4rem;border:1px solid rgb(63,224,216);border-radius:4px;font-size:1.4rem}
+.bot-builder__msg--error{border-color:#ff6b6b}
+</style>
+{%- form 'contact', id: 'BotRequestForm', class: 'bot-builder' -%}
+  {%- if form.posted_successfully? -%}
+    <p class="bot-builder__msg" role="status" tabindex="-1" autofocus>Request received! We'll email you within a few days: accepted with a price quote, or declined if we can't build it.</p>
+  {%- endif -%}
+  {%- if form.errors -%}
+    <p class="bot-builder__msg bot-builder__msg--error" role="alert">Please check your email address and try again.</p>
+  {%- endif -%}
+  <input type="hidden" name="contact[Request]" value="Build Your Own Bot">
+  <div>
+    <label class="bot-builder__label" for="BotName">1 · Name your bot</label>
+    <input type="text" id="BotName" name="contact[Bot name]" maxlength="8" pattern="[A-Za-z0-9]{1,8}" required autocomplete="off" placeholder="e.g. BOLT" aria-describedby="BotNameHint">
+    <p class="bot-builder__hint" id="BotNameHint">Up to 8 letters or numbers. We print it on the chest plate.</p>
+  </div>
+  <fieldset>
+    <legend>2 · Body colour</legend>
+    <div class="bot-builder__options">
+      <label class="bot-builder__option"><input type="radio" name="contact[Colour]" value="Sparkly black" required checked><span><span class="bot-builder__swatch" style="background:radial-gradient(circle at 35% 30%,#4a4d55,#111216 70%)"></span>Sparkly black</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Colour]" value="Silver"><span><span class="bot-builder__swatch" style="background:radial-gradient(circle at 35% 30%,#f2f2f2,#8d9096 75%)"></span>Silver</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Colour]" value="Gold"><span><span class="bot-builder__swatch" style="background:radial-gradient(circle at 35% 30%,#ffe9a3,#b8860b 75%)"></span>Gold</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Colour]" value="Pink"><span><span class="bot-builder__swatch" style="background:radial-gradient(circle at 35% 30%,#ffd1e3,#d6588c 75%)"></span>Pink</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>3 · Mood</legend>
+    <div class="bot-builder__options">
+      <label class="bot-builder__option"><input type="radio" name="contact[Mood]" value="Morose" required checked><span>Morose</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Mood]" value="Anxious"><span>Anxious</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Mood]" value="Sleepy"><span>Sleepy</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Mood]" value="Mad"><span>Mad</span></label>
+      <label class="bot-builder__option"><input type="radio" name="contact[Mood]" value="Merry"><span>Merry</span></label>
+    </div>
+  </fieldset>
+  <div>
+    <label class="bot-builder__label" for="BotNotes">4 · Anything else? (optional)</label>
+    <textarea id="BotNotes" name="contact[body]" rows="3" maxlength="300" placeholder="A gift? A special detail? Tell us."></textarea>
+  </div>
+  <div>
+    <label class="bot-builder__label" for="BotYourName">5 · Your name</label>
+    <input type="text" id="BotYourName" name="contact[name]" autocomplete="name" style="text-transform:none;letter-spacing:normal;font-family:inherit">
+  </div>
+  <div>
+    <label class="bot-builder__label" for="BotEmail">6 · Your email</label>
+    <input type="email" id="BotEmail" name="contact[email]" required autocomplete="email" spellcheck="false" style="width:100%;padding:1.1rem 1.2rem;font:inherit;font-size:1.6rem;color:rgb(var(--color-foreground));background:transparent;border:1px solid rgba(var(--color-foreground),.28);border-radius:4px">
+    <p class="bot-builder__hint">We'll send your quote here.</p>
+  </div>
+  <button type="submit" class="bot-builder__submit">Send request</button>
+  <p class="bot-builder__free">Free request · No payment now · We reply with a quote</p>
+{%- endform -%}
