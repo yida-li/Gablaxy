@@ -1,0 +1,94 @@
+{% doc %}
+  @prompt
+    Create custom CSS code to hide the footer section only on the cart page. The CSS should use Shopify's template-specific body class to target only the cart template, leaving the footer visible on all other pages like the home page, product pages, and collection pages.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .template-cart .shopify-section-group-footer-group {
+    display: none !important;
+  }
+
+  .ai-custom-css-info-{{ ai_gen_id }} {
+    padding: 20px;
+    background-color: {{ block.settings.info_bg_color }};
+    border-radius: 8px;
+    text-align: center;
+    margin: 20px auto;
+    max-width: 600px;
+  }
+
+  .ai-custom-css-info-{{ ai_gen_id }} h3 {
+    margin: 0 0 10px;
+    color: {{ block.settings.info_text_color }};
+    font-size: 18px;
+  }
+
+  .ai-custom-css-info-{{ ai_gen_id }} p {
+    margin: 0;
+    color: {{ block.settings.info_text_color }};
+    font-size: 14px;
+    opacity: 0.8;
+  }
+{% endstyle %}
+
+<div class="ai-custom-css-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.show_info %}
+    <div class="ai-custom-css-info-{{ ai_gen_id }}">
+      <h3>{{ block.settings.info_heading }}</h3>
+      <p>{{ block.settings.info_text }}</p>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Hide footer on cart",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Information"
+    },
+    {
+      "type": "paragraph",
+      "content": "This block hides the footer section only on the cart page using Shopify's template-specific body class (.template-cart). The footer remains visible on all other pages."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_info",
+      "label": "Show information message",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "info_heading",
+      "label": "Information heading",
+      "default": "Custom CSS Active"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "info_text",
+      "label": "Information text",
+      "default": "Footer is hidden on this page only"
+    },
+    {
+      "type": "color",
+      "id": "info_bg_color",
+      "label": "Information background",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "color",
+      "id": "info_text_color",
+      "label": "Information text color",
+      "default": "#121212"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hide footer on cart"
+    }
+  ]
+}
+{% endschema %}

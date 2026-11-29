@@ -1,0 +1,854 @@
+{% doc %}
+  @prompt
+    A simple slideshow featuring all products of a single collection, now make it more sophisticated and galaxy like
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-galaxy-slideshow-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, {{ block.settings.bg_color_1 }} 0%, {{ block.settings.bg_color_2 }} 50%, {{ block.settings.bg_color_3 }} 100%);
+    padding: {{ block.settings.section_padding }}px 0;
+  }
+
+  .ai-galaxy-slideshow__stars-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ai-galaxy-slideshow__star-{{ ai_gen_id }} {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  .ai-galaxy-slideshow__container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ai-galaxy-slideshow__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .ai-galaxy-slideshow__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 15px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .ai-galaxy-slideshow__description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.9;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+
+  .ai-galaxy-slideshow__slider-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    perspective: 1000px;
+  }
+
+  .ai-galaxy-slideshow__slider-{{ ai_gen_id }} {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: {{ block.settings.slide_gap }}px;
+  }
+
+  .ai-galaxy-slideshow__slide-{{ ai_gen_id }} {
+    flex: 0 0 calc(100% - {{ block.settings.slide_gap }}px);
+    min-width: 0;
+    transform-style: preserve-3d;
+  }
+
+  .ai-galaxy-slideshow__product-card-{{ ai_gen_id }} {
+    background: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba({{ block.settings.glow_color | color_extract: 'red' }}, {{ block.settings.glow_color | color_extract: 'green' }}, {{ block.settings.glow_color | color_extract: 'blue' }}, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .ai-galaxy-slideshow__product-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba({{ block.settings.glow_color | color_extract: 'red' }}, {{ block.settings.glow_color | color_extract: 'green' }}, {{ block.settings.glow_color | color_extract: 'blue' }}, 0.4);
+  }
+
+  .ai-galaxy-slideshow__card-glow-{{ ai_gen_id }} {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, {{ block.settings.glow_color }} 0%, transparent 70%);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .ai-galaxy-slideshow__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 100%);
+  }
+
+  .ai-galaxy-slideshow__image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .ai-galaxy-slideshow__product-card-{{ ai_gen_id }}:hover .ai-galaxy-slideshow__image-{{ ai_gen_id }} {
+    transform: scale(1.1);
+  }
+
+  .ai-galaxy-slideshow__image-overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+    pointer-events: none;
+  }
+
+  .ai-galaxy-slideshow__placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 100%);
+  }
+
+  .ai-galaxy-slideshow__placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.2;
+  }
+
+  .ai-galaxy-slideshow__product-info-{{ ai_gen_id }} {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, {{ block.settings.card_background }} 0%, rgba(0, 0, 0, 0.2) 100%);
+  }
+
+  .ai-galaxy-slideshow__product-title-{{ ai_gen_id }} {
+    font-size: 20px;
+    color: {{ block.settings.card_text_color }};
+    margin: 0 0 12px;
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-galaxy-slideshow__product-price-{{ ai_gen_id }} {
+    font-size: 18px;
+    color: {{ block.settings.card_text_color }};
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-galaxy-slideshow__product-link-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, {{ block.settings.button_color }} 0%, {{ block.settings.button_gradient_color }} 100%);
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    text-align: center;
+    transition: all 0.4s ease;
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .ai-galaxy-slideshow__product-link-{{ ai_gen_id }}::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+  }
+
+  .ai-galaxy-slideshow__product-link-{{ ai_gen_id }}:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .ai-galaxy-slideshow__product-link-{{ ai_gen_id }}:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba({{ block.settings.button_color | color_extract: 'red' }}, {{ block.settings.button_color | color_extract: 'green' }}, {{ block.settings.button_color | color_extract: 'blue' }}, 0.5);
+  }
+
+  .ai-galaxy-slideshow__controls-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 50px;
+  }
+
+  .ai-galaxy-slideshow__button-{{ ai_gen_id }} {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, {{ block.settings.control_button_color }} 0%, {{ block.settings.control_gradient_color }} 100%);
+    color: {{ block.settings.control_button_icon_color }};
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-galaxy-slideshow__button-{{ ai_gen_id }}::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+  }
+
+  .ai-galaxy-slideshow__button-{{ ai_gen_id }}:hover::before {
+    width: 100px;
+    height: 100px;
+  }
+
+  .ai-galaxy-slideshow__button-{{ ai_gen_id }}:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba({{ block.settings.control_button_color | color_extract: 'red' }}, {{ block.settings.control_button_color | color_extract: 'green' }}, {{ block.settings.control_button_color | color_extract: 'blue' }}, 0.6);
+  }
+
+  .ai-galaxy-slideshow__button-{{ ai_gen_id }}:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: scale(1);
+  }
+
+  .ai-galaxy-slideshow__button-{{ ai_gen_id }} svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ai-galaxy-slideshow__dots-{{ ai_gen_id }} {
+    display: flex;
+    gap: 12px;
+  }
+
+  .ai-galaxy-slideshow__dot-{{ ai_gen_id }} {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: {{ block.settings.control_button_color }};
+    opacity: 0.3;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-galaxy-slideshow__dot-{{ ai_gen_id }}.active {
+    opacity: 1;
+    transform: scale(1.3);
+    box-shadow: 0 0 20px rgba({{ block.settings.control_button_color | color_extract: 'red' }}, {{ block.settings.control_button_color | color_extract: 'green' }}, {{ block.settings.control_button_color | color_extract: 'blue' }}, 0.8);
+  }
+
+  .ai-galaxy-slideshow__dot-{{ ai_gen_id }}:hover {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+
+  .ai-galaxy-slideshow__empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 80px 20px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.7;
+    font-size: 18px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  @media screen and (min-width: 750px) {
+    .ai-galaxy-slideshow__slide-{{ ai_gen_id }} {
+      flex: 0 0 calc(50% - {{ block.settings.slide_gap | divided_by: 2 }}px);
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .ai-galaxy-slideshow__slide-{{ ai_gen_id }} {
+      flex: 0 0 calc(33.333% - {{ block.settings.slide_gap | times: 2 | divided_by: 3 }}px);
+    }
+  }
+{% endstyle %}
+
+<collection-slideshow-{{ ai_gen_id }}
+  class="ai-galaxy-slideshow-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-galaxy-slideshow__stars-{{ ai_gen_id }}" data-stars></div>
+
+  <div class="ai-galaxy-slideshow__container-{{ ai_gen_id }}">
+    {% if block.settings.title != blank or block.settings.description != blank %}
+      <div class="ai-galaxy-slideshow__header-{{ ai_gen_id }}">
+        {% if block.settings.title != blank %}
+          <h2 class="ai-galaxy-slideshow__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+        {% endif %}
+        {% if block.settings.description != blank %}
+          <div class="ai-galaxy-slideshow__description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if block.settings.collection != blank and block.settings.collection.products.size > 0 %}
+      <div class="ai-galaxy-slideshow__slider-wrapper-{{ ai_gen_id }}">
+        <div class="ai-galaxy-slideshow__slider-{{ ai_gen_id }}" data-slider>
+          {% for product in block.settings.collection.products %}
+            <div class="ai-galaxy-slideshow__slide-{{ ai_gen_id }}">
+              <div class="ai-galaxy-slideshow__product-card-{{ ai_gen_id }}">
+                <div class="ai-galaxy-slideshow__card-glow-{{ ai_gen_id }}"></div>
+                <div class="ai-galaxy-slideshow__image-wrapper-{{ ai_gen_id }}">
+                  {% if product.featured_image %}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 800 }}"
+                      alt="{{ product.featured_image.alt | escape }}"
+                      class="ai-galaxy-slideshow__image-{{ ai_gen_id }}"
+                      loading="lazy"
+                      width="800"
+                      height="800"
+                    >
+                  {% else %}
+                    <div class="ai-galaxy-slideshow__placeholder-{{ ai_gen_id }}">
+                      {{ 'product-1' | placeholder_svg_tag }}
+                    </div>
+                  {% endif %}
+                  <div class="ai-galaxy-slideshow__image-overlay-{{ ai_gen_id }}"></div>
+                </div>
+                <div class="ai-galaxy-slideshow__product-info-{{ ai_gen_id }}">
+                  <h3 class="ai-galaxy-slideshow__product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                  <div class="ai-galaxy-slideshow__product-price-{{ ai_gen_id }}">
+                    {{ product.price | money }}
+                  </div>
+                  <a
+                    href="{{ product.url }}"
+                    class="ai-galaxy-slideshow__product-link-{{ ai_gen_id }}"
+                  >
+                    {{ block.settings.button_text }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if block.settings.show_controls %}
+        <div class="ai-galaxy-slideshow__controls-{{ ai_gen_id }}">
+          <button
+            class="ai-galaxy-slideshow__button-{{ ai_gen_id }}"
+            data-prev
+            aria-label="Previous slide"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="ai-galaxy-slideshow__dots-{{ ai_gen_id }}" data-dots></div>
+
+          <button
+            class="ai-galaxy-slideshow__button-{{ ai_gen_id }}"
+            data-next
+            aria-label="Next slide"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="ai-galaxy-slideshow__empty-state-{{ ai_gen_id }}">
+        <p>Select a collection to display products in the galaxy</p>
+      </div>
+    {% endif %}
+  </div>
+</collection-slideshow-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CollectionSlideshow{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentIndex = 0;
+        this.autoplayInterval = null;
+      }
+
+      connectedCallback() {
+        this.slider = this.querySelector('[data-slider]');
+        this.prevButton = this.querySelector('[data-prev]');
+        this.nextButton = this.querySelector('[data-next]');
+        this.dotsContainer = this.querySelector('[data-dots]');
+        this.starsContainer = this.querySelector('[data-stars]');
+
+        if (this.starsContainer) {
+          this.createStars();
+        }
+
+        if (!this.slider) return;
+
+        this.slides = Array.from(this.slider.children);
+        this.totalSlides = this.slides.length;
+
+        if (this.totalSlides === 0) return;
+
+        this.setupDots();
+        this.setupEventListeners();
+        this.updateSlider();
+
+        {% if block.settings.autoplay %}
+          this.startAutoplay();
+        {% endif %}
+      }
+
+      createStars() {
+        const starCount = {{ block.settings.star_count }};
+        for (let i = 0; i < starCount; i++) {
+          const star = document.createElement('div');
+          star.className = 'ai-galaxy-slideshow__star-{{ ai_gen_id }}';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.animationDelay = Math.random() * 3 + 's';
+          star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+          
+          const size = Math.random() * 2 + 1;
+          star.style.width = size + 'px';
+          star.style.height = size + 'px';
+          
+          const keyframes = `
+            @keyframes twinkle-${i} {
+              0%, 100% { opacity: 0; }
+              50% { opacity: ${Math.random() * 0.8 + 0.2}; }
+            }
+          `;
+          
+          const style = document.createElement('style');
+          style.textContent = keyframes;
+          document.head.appendChild(style);
+          
+          star.style.animation = `twinkle-${i} ${Math.random() * 3 + 2}s infinite`;
+          
+          this.starsContainer.appendChild(star);
+        }
+      }
+
+      setupDots() {
+        if (!this.dotsContainer) return;
+
+        this.dotsContainer.innerHTML = '';
+        for (let i = 0; i < this.totalSlides; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'ai-galaxy-slideshow__dot-{{ ai_gen_id }}';
+          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+          dot.addEventListener('click', () => this.goToSlide(i));
+          this.dotsContainer.appendChild(dot);
+        }
+      }
+
+      setupEventListeners() {
+        if (this.prevButton) {
+          this.prevButton.addEventListener('click', () => this.prevSlide());
+        }
+
+        if (this.nextButton) {
+          this.nextButton.addEventListener('click', () => this.nextSlide());
+        }
+
+        this.addEventListener('mouseenter', () => this.stopAutoplay());
+        this.addEventListener('mouseleave', () => {
+          {% if block.settings.autoplay %}
+            this.startAutoplay();
+          {% endif %}
+        });
+      }
+
+      goToSlide(index) {
+        this.currentIndex = index;
+        this.updateSlider();
+      }
+
+      prevSlide() {
+        this.currentIndex = (this.currentIndex - 1 + this.totalSlides) % this.totalSlides;
+        this.updateSlider();
+      }
+
+      nextSlide() {
+        this.currentIndex = (this.currentIndex + 1) % this.totalSlides;
+        this.updateSlider();
+      }
+
+      updateSlider() {
+        const slideWidth = this.slides[0].offsetWidth;
+        const gap = {{ block.settings.slide_gap }};
+        const offset = -(this.currentIndex * (slideWidth + gap));
+
+        this.slider.style.transform = `translateX(${offset}px)`;
+
+        if (this.prevButton) {
+          this.prevButton.disabled = this.currentIndex === 0;
+        }
+
+        if (this.nextButton) {
+          this.nextButton.disabled = this.currentIndex === this.totalSlides - 1;
+        }
+
+        if (this.dotsContainer) {
+          const dots = this.dotsContainer.querySelectorAll('.ai-galaxy-slideshow__dot-{{ ai_gen_id }}');
+          dots.forEach((dot, index) => {
+            if (index === this.currentIndex) {
+              dot.classList.add('active');
+            } else {
+              dot.classList.remove('active');
+            }
+          });
+        }
+      }
+
+      startAutoplay() {
+        this.stopAutoplay();
+        this.autoplayInterval = setInterval(() => {
+          this.nextSlide();
+        }, {{ block.settings.autoplay_speed | times: 1000 }});
+      }
+
+      stopAutoplay() {
+        if (this.autoplayInterval) {
+          clearInterval(this.autoplayInterval);
+          this.autoplayInterval = null;
+        }
+      }
+
+      disconnectedCallback() {
+        this.stopAutoplay();
+      }
+    }
+
+    customElements.define('collection-slideshow-{{ ai_gen_id }}', CollectionSlideshow{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Galaxy slideshow",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Cosmic Collection"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore the universe of our products"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Explore"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 14,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "label": "Description size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 100,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 40,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "slide_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap between slides",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Slideshow controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "label": "Show navigation controls",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay speed",
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Galaxy effects"
+    },
+    {
+      "type": "range",
+      "id": "star_count",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "label": "Number of stars",
+      "default": 100
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Card glow color",
+      "default": "#a78bfa"
+    },
+    {
+      "type": "header",
+      "content": "Background colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_1",
+      "label": "Gradient start",
+      "default": "#0f0c29"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_2",
+      "label": "Gradient middle",
+      "default": "#302b63"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_3",
+      "label": "Gradient end",
+      "default": "#24243e"
+    },
+    {
+      "type": "header",
+      "content": "Text colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Card colors"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "header",
+      "content": "Button colors"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Gradient start",
+      "default": "#667eea"
+    },
+    {
+      "type": "color",
+      "id": "button_gradient_color",
+      "label": "Gradient end",
+      "default": "#764ba2"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Control button colors"
+    },
+    {
+      "type": "color",
+      "id": "control_button_color",
+      "label": "Gradient start",
+      "default": "#667eea"
+    },
+    {
+      "type": "color",
+      "id": "control_gradient_color",
+      "label": "Gradient end",
+      "default": "#764ba2"
+    },
+    {
+      "type": "color",
+      "id": "control_button_icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Galaxy slideshow"
+    }
+  ]
+}
+{% endschema %}

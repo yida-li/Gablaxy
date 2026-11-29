@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -21,7 +30,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "Meet the crew",
-            "button_link_1": "shopify://collections/all",
+            "button_link_1": "shopify://collections/the-crew",
             "button_style_secondary_1": false,
             "button_label_2": "Series III just landed",
             "button_link_2": "shopify://collections/gablaxy-companion-series-three",
@@ -99,6 +108,14 @@
             "mood": "May or may not be from another dimension. Will sit on your keyboard."
           }
         },
+        "crew_melvin_pro": {
+          "type": "crew_member",
+          "settings": {
+            "product": "melvin-pro-the-enhanced-grump",
+            "unit_code": "Unit 07 · Series III",
+            "mood": "More processing power. A more refined sense of existential dread."
+          }
+        },
         "crew_marvella": {
           "type": "crew_member",
           "settings": {
@@ -113,14 +130,6 @@
             "product": "mini-melvin-the-morose-bot",
             "unit_code": "Unit 01 · Series I",
             "mood": "Not thrilled about much, but loyal to the end."
-          }
-        },
-        "crew_melvin_pro": {
-          "type": "crew_member",
-          "settings": {
-            "product": "melvin-pro-the-enhanced-grump",
-            "unit_code": "Unit 07 · Series III",
-            "mood": "More processing power. A more refined sense of existential dread."
           }
         }
       },
@@ -140,7 +149,7 @@
         "text": "<p>Every Gablaxy companion ships with one mood, permanently installed. Pick the one that matches yours, or the one that balances it out.</p>",
         "feature_first": true,
         "button_label": "See every companion",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/the-crew",
         "color_scheme": "background-1",
         "padding_top": 80,
         "padding_bottom": 64
@@ -207,7 +216,7 @@
           "type": "button",
           "settings": {
             "button_label": "Shop all companions",
-            "button_link": "shopify://collections/all",
+            "button_link": "shopify://collections/the-crew",
             "button_style_secondary": false
           }
         }

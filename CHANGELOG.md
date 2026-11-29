@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-29 — Synced with the live theme
+
+- Brought GitHub up to date with the live Shopify theme (Gablaxy — Mission Control), file by file, verified against Shopify's own checksums.
+- Build Your Own page: the contact-form request flow with the store label, price, quantity and Buy buttons removed (theme editor cleanup, 3:46 pm).
+- Homepage buttons point at The Crew collection.
+- Added the five AI-generated blocks that live in the theme (`blocks/`), including the blog grid used by the page template and the cart-footer CSS.
+- Header, variant snippet and layout now match Shopify's formatted copies; English text includes the two edits made in Shopify's language editor.
+
 ## 2026-11-28 — Plastic Melvin, Build Your Own and the Gablaxy Prime lore
 
 - Mini Melvin's first print is now in the store as **Plastic Melvin the Prototype** (black PLA, $2, sold out), with a studio photo and real photos.

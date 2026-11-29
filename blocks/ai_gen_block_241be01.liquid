@@ -1,0 +1,855 @@
+{% doc %}
+  @prompt
+    1 collection that shows all variants , basically allow customers to choose color/size etc etc a slideshow basically, each of the items are squeezed to strips, how to make them at least display on the whole screen? like if there is too much items, they can scroll left or right but at the moment its just 7 little items squeezed and only take like 30% of the slideshow? i need some adjustments, It's close, now that the size of the products are fit in place. Instead of displaying multiple variants of the same product, instead just show the product but user are able to choose the variants/color/size themselves directly.. 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-variant-slideshow-{{ ai_gen_id }} {
+    width: 100%;
+    max-width: 100%;
+    padding: {{ block.settings.section_padding }}px 20px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-variant-slideshow__container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-variant-slideshow__header-{{ ai_gen_id }} {
+    text-align: {{ block.settings.text_alignment }};
+    margin-bottom: 32px;
+  }
+
+  .ai-variant-slideshow__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 12px;
+  }
+
+  .ai-variant-slideshow__description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+  }
+
+  .ai-variant-slideshow__slider-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-variant-slideshow__slider-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.slide_gap }}px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ai-variant-slideshow__slider-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-variant-slideshow__slide-{{ ai_gen_id }} {
+    flex: 0 0 calc((100% - ({{ block.settings.slides_per_view }} - 1) * {{ block.settings.slide_gap }}px) / {{ block.settings.slides_per_view }});
+    scroll-snap-align: start;
+    background-color: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.card_radius }}px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    min-width: 200px;
+  }
+
+  .ai-variant-slideshow__slide-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+  }
+
+  .ai-variant-slideshow__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+    background-color: #f4f4f4;
+  }
+
+  .ai-variant-slideshow__image-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+  }
+
+  .ai-variant-slideshow__placeholder-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-variant-slideshow__placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-variant-slideshow__content-{{ ai_gen_id }} {
+    padding: 16px;
+  }
+
+  .ai-variant-slideshow__product-title-{{ ai_gen_id }} {
+    font-size: 16px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ai-variant-slideshow__variant-selectors-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .ai-variant-slideshow__option-group-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ai-variant-slideshow__option-label-{{ ai_gen_id }} {
+    font-size: 12px;
+    font-weight: 600;
+    color: {{ block.settings.text_color }};
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-variant-slideshow__option-values-{{ ai_gen_id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ai-variant-slideshow__option-button-{{ ai_gen_id }} {
+    padding: 6px 12px;
+    background-color: transparent;
+    color: {{ block.settings.text_color }};
+    border: 1px solid {{ block.settings.text_color }};
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+  }
+
+  .ai-variant-slideshow__option-button-{{ ai_gen_id }}:hover {
+    opacity: 1;
+  }
+
+  .ai-variant-slideshow__option-button-{{ ai_gen_id }}.selected {
+    background-color: {{ block.settings.text_color }};
+    color: {{ block.settings.card_background }};
+    opacity: 1;
+  }
+
+  .ai-variant-slideshow__option-button-{{ ai_gen_id }}.unavailable {
+    opacity: 0.3;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .ai-variant-slideshow__price-{{ ai_gen_id }} {
+    font-size: 18px;
+    font-weight: 700;
+    color: {{ block.settings.price_color }};
+    margin-bottom: 12px;
+  }
+
+  .ai-variant-slideshow__button-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    border-radius: {{ block.settings.button_radius }}px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .ai-variant-slideshow__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+  }
+
+  .ai-variant-slideshow__nav-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .ai-variant-slideshow__nav-button-{{ ai_gen_id }} {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: {{ block.settings.nav_button_color }};
+    color: {{ block.settings.nav_button_icon_color }};
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+  }
+
+  .ai-variant-slideshow__nav-button-{{ ai_gen_id }}:hover:not(:disabled) {
+    background-color: {{ block.settings.nav_button_hover_color }};
+  }
+
+  .ai-variant-slideshow__nav-button-{{ ai_gen_id }}:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .ai-variant-slideshow__dots-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ai-variant-slideshow__dot-{{ ai_gen_id }} {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: {{ block.settings.dot_color }};
+    opacity: 0.3;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .ai-variant-slideshow__dot-{{ ai_gen_id }}.active {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  .ai-variant-slideshow__empty-state-{{ ai_gen_id }} {
+    text-align: center;
+    padding: 60px 20px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.6;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-variant-slideshow__slide-{{ ai_gen_id }} {
+      flex: 0 0 calc((100% - {{ block.settings.slide_gap }}px) / 2);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-variant-slideshow__slide-{{ ai_gen_id }} {
+      flex: 0 0 100%;
+    }
+
+    .ai-variant-slideshow__title-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.title_size }}px * 0.8);
+    }
+  }
+{% endstyle %}
+
+<variant-slideshow-{{ ai_gen_id }} class="ai-variant-slideshow-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-variant-slideshow__container-{{ ai_gen_id }}">
+    {% if block.settings.title != blank or block.settings.description != blank %}
+      <div class="ai-variant-slideshow__header-{{ ai_gen_id }}">
+        {% if block.settings.title != blank %}
+          <h2 class="ai-variant-slideshow__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+        {% endif %}
+        {% if block.settings.description != blank %}
+          <div class="ai-variant-slideshow__description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if block.settings.collection != blank %}
+      <div class="ai-variant-slideshow__slider-wrapper-{{ ai_gen_id }}">
+        <div class="ai-variant-slideshow__slider-{{ ai_gen_id }}" data-slider>
+          {% for product in block.settings.collection.products limit: block.settings.products_limit %}
+            <div class="ai-variant-slideshow__slide-{{ ai_gen_id }}" data-product-card data-product-id="{{ product.id }}">
+              <div class="ai-variant-slideshow__image-wrapper-{{ ai_gen_id }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 600 }}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    class="ai-variant-slideshow__image-{{ ai_gen_id }}"
+                    data-main-image
+                    loading="lazy"
+                    width="600"
+                    height="600"
+                  >
+                {% else %}
+                  <div class="ai-variant-slideshow__placeholder-{{ ai_gen_id }}">
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="ai-variant-slideshow__content-{{ ai_gen_id }}">
+                <h3 class="ai-variant-slideshow__product-title-{{ ai_gen_id }}">{{ product.title }}</h3>
+                
+                {% unless product.has_only_default_variant %}
+                  <div class="ai-variant-slideshow__variant-selectors-{{ ai_gen_id }}">
+                    {% for option in product.options_with_values %}
+                      <div class="ai-variant-slideshow__option-group-{{ ai_gen_id }}">
+                        <label class="ai-variant-slideshow__option-label-{{ ai_gen_id }}">{{ option.name }}</label>
+                        <div class="ai-variant-slideshow__option-values-{{ ai_gen_id }}" data-option-index="{{ forloop.index0 }}">
+                          {% for value in option.values %}
+                            <button
+                              type="button"
+                              class="ai-variant-slideshow__option-button-{{ ai_gen_id }} {% if forloop.first %}selected{% endif %}"
+                              data-option-value="{{ value | escape }}"
+                              data-option-position="{{ forloop.index0 }}"
+                            >
+                              {{ value }}
+                            </button>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endunless %}
+
+                <div class="ai-variant-slideshow__price-{{ ai_gen_id }}" data-price>
+                  {{ product.selected_or_first_available_variant.price | money }}
+                </div>
+                <a href="{{ product.url }}" class="ai-variant-slideshow__button-{{ ai_gen_id }}" data-product-link>
+                  {{ block.settings.button_text }}
+                </a>
+              </div>
+
+              <script type="application/json" data-product-json>
+                {{ product | json }}
+              </script>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if block.settings.show_navigation %}
+        <div class="ai-variant-slideshow__nav-{{ ai_gen_id }}">
+          <button
+            class="ai-variant-slideshow__nav-button-{{ ai_gen_id }}"
+            data-prev
+            aria-label="Previous slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="ai-variant-slideshow__dots-{{ ai_gen_id }}" data-dots></div>
+          <button
+            class="ai-variant-slideshow__nav-button-{{ ai_gen_id }}"
+            data-next
+            aria-label="Next slide"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      {% endif %}
+    {% else %}
+      <div class="ai-variant-slideshow__empty-state-{{ ai_gen_id }}">
+        <p>Select a collection to display products</p>
+      </div>
+    {% endif %}
+  </div>
+</variant-slideshow-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class VariantSlideshow{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.slider = this.querySelector('[data-slider]');
+        this.prevButton = this.querySelector('[data-prev]');
+        this.nextButton = this.querySelector('[data-next]');
+        this.dotsContainer = this.querySelector('[data-dots]');
+        this.slides = this.slider ? Array.from(this.slider.children) : [];
+        this.currentIndex = 0;
+      }
+
+      connectedCallback() {
+        if (!this.slider || this.slides.length === 0) return;
+
+        this.initializeProductCards();
+        this.createDots();
+        this.updateNavigation();
+        this.setupEventListeners();
+      }
+
+      initializeProductCards() {
+        const productCards = this.querySelectorAll('[data-product-card]');
+        productCards.forEach(card => {
+          const productJson = card.querySelector('[data-product-json]');
+          if (!productJson) return;
+
+          const product = JSON.parse(productJson.textContent);
+          const optionButtons = card.querySelectorAll('[data-option-value]');
+          const priceElement = card.querySelector('[data-price]');
+          const productLink = card.querySelector('[data-product-link]');
+          const mainImage = card.querySelector('[data-main-image]');
+
+          let selectedOptions = {};
+          product.options_with_values.forEach((option, index) => {
+            selectedOptions[index] = option.values[0];
+          });
+
+          optionButtons.forEach(button => {
+            button.addEventListener('click', () => {
+              const optionIndex = button.closest('[data-option-index]').dataset.optionIndex;
+              const optionValue = button.dataset.optionValue;
+
+              selectedOptions[optionIndex] = optionValue;
+
+              button.closest('[data-option-index]').querySelectorAll('[data-option-value]').forEach(btn => {
+                btn.classList.remove('selected');
+              });
+              button.classList.add('selected');
+
+              this.updateVariant(product, selectedOptions, priceElement, productLink, mainImage, card);
+            });
+          });
+        });
+      }
+
+      updateVariant(product, selectedOptions, priceElement, productLink, mainImage, card) {
+        const selectedVariant = product.variants.find(variant => {
+          return variant.options.every((option, index) => {
+            return option === selectedOptions[index];
+          });
+        });
+
+        if (selectedVariant) {
+          if (priceElement) {
+            priceElement.textContent = this.formatMoney(selectedVariant.price);
+          }
+
+          if (productLink) {
+            productLink.href = selectedVariant.url;
+          }
+
+          if (mainImage && selectedVariant.featured_image) {
+            mainImage.src = selectedVariant.featured_image.src.replace(/\.(jpg|jpeg|png|gif|webp)/, '_600x.$1');
+            mainImage.alt = selectedVariant.featured_image.alt || product.title;
+          }
+
+          const optionButtons = card.querySelectorAll('[data-option-value]');
+          optionButtons.forEach(button => {
+            const optionIndex = button.closest('[data-option-index]').dataset.optionIndex;
+            const optionValue = button.dataset.optionValue;
+
+            const testOptions = {...selectedOptions};
+            testOptions[optionIndex] = optionValue;
+
+            const isAvailable = product.variants.some(variant => {
+              return variant.options.every((option, index) => {
+                return option === testOptions[index];
+              }) && variant.available;
+            });
+
+            if (isAvailable) {
+              button.classList.remove('unavailable');
+            } else {
+              button.classList.add('unavailable');
+            }
+          });
+        }
+      }
+
+      formatMoney(cents) {
+        const amount = cents / 100;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD'
+        }).format(amount);
+      }
+
+      createDots() {
+        if (!this.dotsContainer) return;
+
+        this.dotsContainer.innerHTML = '';
+        const totalDots = Math.ceil(this.slides.length / this.getSlidesPerView());
+
+        for (let i = 0; i < totalDots; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'ai-variant-slideshow__dot-{{ ai_gen_id }}';
+          dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          if (i === 0) dot.classList.add('active');
+          dot.addEventListener('click', () => this.goToSlide(i));
+          this.dotsContainer.appendChild(dot);
+        }
+      }
+
+      setupEventListeners() {
+        if (this.prevButton) {
+          this.prevButton.addEventListener('click', () => this.prev());
+        }
+
+        if (this.nextButton) {
+          this.nextButton.addEventListener('click', () => this.next());
+        }
+
+        this.slider.addEventListener('scroll', () => {
+          this.updateCurrentIndex();
+          this.updateNavigation();
+        });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            this.createDots();
+            this.updateNavigation();
+          }, 250);
+        });
+      }
+
+      getSlidesPerView() {
+        const width = window.innerWidth;
+        if (width <= 749) return 1;
+        if (width <= 989) return 2;
+        return {{ block.settings.slides_per_view }};
+      }
+
+      updateCurrentIndex() {
+        const scrollLeft = this.slider.scrollLeft;
+        const slideWidth = this.slides[0].offsetWidth;
+        const gap = {{ block.settings.slide_gap }};
+        this.currentIndex = Math.round(scrollLeft / (slideWidth + gap));
+      }
+
+      updateNavigation() {
+        const maxScroll = this.slider.scrollWidth - this.slider.clientWidth;
+        const currentScroll = this.slider.scrollLeft;
+
+        if (this.prevButton) {
+          this.prevButton.disabled = currentScroll <= 0;
+        }
+
+        if (this.nextButton) {
+          this.nextButton.disabled = currentScroll >= maxScroll - 1;
+        }
+
+        if (this.dotsContainer) {
+          const dots = this.dotsContainer.querySelectorAll('.ai-variant-slideshow__dot-{{ ai_gen_id }}');
+          const slidesPerView = this.getSlidesPerView();
+          const activeDotIndex = Math.floor(this.currentIndex / slidesPerView);
+
+          dots.forEach((dot, index) => {
+            if (index === activeDotIndex) {
+              dot.classList.add('active');
+            } else {
+              dot.classList.remove('active');
+            }
+          });
+        }
+      }
+
+      prev() {
+        const slidesPerView = this.getSlidesPerView();
+        const newIndex = Math.max(0, this.currentIndex - slidesPerView);
+        this.scrollToIndex(newIndex);
+      }
+
+      next() {
+        const slidesPerView = this.getSlidesPerView();
+        const maxIndex = this.slides.length - slidesPerView;
+        const newIndex = Math.min(maxIndex, this.currentIndex + slidesPerView);
+        this.scrollToIndex(newIndex);
+      }
+
+      goToSlide(dotIndex) {
+        const slidesPerView = this.getSlidesPerView();
+        const slideIndex = dotIndex * slidesPerView;
+        this.scrollToIndex(slideIndex);
+      }
+
+      scrollToIndex(index) {
+        const slideWidth = this.slides[0].offsetWidth;
+        const gap = {{ block.settings.slide_gap }};
+        const scrollPosition = index * (slideWidth + gap);
+        this.slider.scrollTo({
+          left: scrollPosition,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    customElements.define('variant-slideshow-{{ ai_gen_id }}', VariantSlideshow{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Variant slideshow",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop our collection"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "Choose your favorite color and size"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 4,
+      "max": 50,
+      "step": 2,
+      "label": "Maximum products",
+      "default": 12
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "View product"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 100,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Slides per view (desktop)",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slide_gap",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap between slides",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show navigation",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "nav_button_color",
+      "label": "Button background",
+      "default": "#344219"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_color",
+      "label": "Button hover background",
+      "default": "#34421a"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_icon_color",
+      "label": "Button icon color",
+      "default": "#e4e4dc"
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot color",
+      "default": "#344219"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#e4e4dc"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title",
+      "default": "#34421a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#34421a"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price",
+      "default": "#34421a"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background",
+      "default": "#34421a"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover background",
+      "default": "#344219"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#f9f4e9"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Variant slideshow"
+    }
+  ]
+}
+{% endschema %}
