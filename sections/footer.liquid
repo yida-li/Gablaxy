@@ -301,6 +301,20 @@
       <div class="footer__copyright caption">
         <small class="copyright__content"
           >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
+          {%- liquid
+            assign towel_url = pages['about'].url
+            if towel_url == blank
+              assign towel_url = routes.root_url
+            endif
+          -%}
+          <a href="{{ towel_url }}" class="gx-towel" title="Pack a towel" aria-label="About Gablaxy (pack a towel)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 4h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 4v14h12V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M6 12.5h12M6 14.8h12" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M8 18v2.5M10.7 18v2.5M13.3 18v2.5M16 18v2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </a>
         </small>
         <small class="copyright__content">{{ powered_by_link }}</small>
         {%- if section.settings.show_policy -%}

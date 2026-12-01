@@ -1,0 +1,213 @@
+/* Gablaxy small surprises: droopy-eyelid product hover, the "42" easter egg and the footer towel.
+   Loaded after mission-control.css. All motion respects prefers-reduced-motion. */
+
+/* ---------- Product hover: the bot blinks, then its lids droop ---------- */
+
+.gx-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.gx-lid {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(4, 22, 26, 0.82) 0%, rgba(4, 22, 26, 0.6) 70%, rgba(4, 22, 26, 0) 100%);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.gx-bubble {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 0.9rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: #e7fbfa;
+  background: rgba(4, 22, 26, 0.88);
+  border: 1px solid rgb(63, 224, 216);
+  border-radius: 4px;
+  box-shadow: 0 0 14px rgba(63, 224, 216, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.4rem);
+}
+
+.gx-mood .gx-bubble {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-bubble {
+    transition: opacity 0.25s ease 0.35s, transform 0.25s ease 0.35s;
+  }
+
+  .gx-media img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .gx-mood .gx-media img {
+    transform: translateY(0.4rem) rotate(-1.2deg) scale(1.06) !important;
+  }
+
+  /* One quick blink, then the lids settle half-closed. */
+  .gx-mood .gx-lid {
+    animation: gx-blink-droop 0.9s ease forwards;
+  }
+}
+
+@keyframes gx-blink-droop {
+  0% {
+    transform: scaleY(0);
+  }
+  14% {
+    transform: scaleY(1);
+  }
+  30% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(0.22);
+  }
+}
+
+/* ---------- The "42" easter egg ---------- */
+
+.gx-toast {
+  position: fixed;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  width: min(36rem, calc(100vw - 3.2rem));
+  padding: 1.4rem 1.6rem;
+  color: #e7fbfa;
+  background: #04161a;
+  border: 1px solid rgb(63, 224, 216);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(63, 224, 216, 0.25), 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+.gx-toast[hidden] {
+  display: none;
+}
+
+.gx-toast__face {
+  flex: none;
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+.gx-toast__who {
+  margin: 0 0 0.3rem;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(63, 224, 216);
+}
+
+.gx-toast__line {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.gx-toast__close {
+  flex: none;
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.gx-toast__close:hover,
+.gx-toast__close:focus-visible {
+  opacity: 1;
+}
+
+.gx-toast__close:focus-visible {
+  outline: 2px solid rgb(63, 224, 216);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-toast {
+    animation: gx-toast-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .gx-toast__lids {
+    animation: gx-face-blink 4s infinite;
+    transform-origin: 22px 15px;
+  }
+}
+
+@keyframes gx-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+}
+
+@keyframes gx-face-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(2.8);
+  }
+}
+
+/* ---------- Footer towel ---------- */
+
+.gx-towel {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.6rem;
+  color: rgba(var(--color-foreground), 0.55);
+  text-decoration: none;
+}
+
+.gx-towel svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.gx-towel:hover,
+.gx-towel:focus-visible {
+  color: rgb(63, 224, 216);
+}
+
+.gx-towel:focus-visible {
+  outline: 2px solid rgb(63, 224, 216);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gx-towel svg {
+    transition: transform 0.3s ease;
+  }
+
+  .gx-towel:hover svg {
+    transform: rotate(-12deg) translateY(-1px);
+  }
+}
