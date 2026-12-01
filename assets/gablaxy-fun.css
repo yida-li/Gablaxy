@@ -102,6 +102,10 @@
   display: none;
 }
 
+.gx-toast__face-slot {
+  display: contents;
+}
+
 .gx-toast__face {
   flex: none;
   width: 4.4rem;
@@ -151,6 +155,14 @@
     animation: gx-toast-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
+  .gx-toast__led {
+    animation: gx-led 1.6s steps(1) infinite;
+  }
+
+  .gx-toast__visor {
+    animation: gx-visor 3s ease-in-out infinite;
+  }
+
   .gx-toast__lids {
     animation: gx-face-blink 4s infinite;
     transform-origin: 22px 15px;
@@ -161,6 +173,18 @@
   from {
     opacity: 0;
     transform: translateY(1.2rem);
+  }
+}
+
+@keyframes gx-led {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes gx-visor {
+  50% {
+    opacity: 0.7;
   }
 }
 

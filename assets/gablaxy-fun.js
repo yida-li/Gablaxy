@@ -1,6 +1,6 @@
 /* Gablaxy small surprises.
    1. Hovering a product card makes the bot blink, droop and say one line in its mood.
-   2. Typing 42 anywhere (outside a text field) wakes Melvin up.
+   2. Typing 42 anywhere (outside a text field) wakes Melvin up; typing yida wakes the engineer.
    The footer towel is plain Liquid in sections/footer.liquid. */
 (function () {
   'use strict';
@@ -84,7 +84,7 @@
     if (card && !(e.relatedTarget && card.contains(e.relatedTarget))) leave(card);
   });
 
-  /* ---------- 2. The 42 easter egg ---------- */
+  /* ---------- 2. Typed easter eggs: 42 and yida ---------- */
 
   var LINES = [
     'You typed 42. I’ve been waiting a very long time for someone to do that. It didn’t help.',
@@ -109,7 +109,27 @@
     '<path d="M16 32 Q22 28 28 32" stroke="#04161a" stroke-width="2" fill="none" stroke-linecap="round"/>' +
     '</svg>';
 
-  var toast, lineEl, hideTimer, lastLine = -1, typed = '';
+  // The Yida robot: the engineer of Gablaxy. Cyan visor, one antenna with a server light.
+  var YIDA_FACE =
+    '<svg class="gx-toast__face" viewBox="0 0 44 44" aria-hidden="true" focusable="false">' +
+    '<line x1="22" y1="8" x2="22" y2="3" stroke="#3fe0d8" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle class="gx-toast__led" cx="22" cy="2.5" r="2.3" fill="#3fe0d8"/>' +
+    '<rect x="5" y="8" width="34" height="30" rx="6" fill="#16343b" stroke="#3fe0d8" stroke-width="1.5"/>' +
+    '<rect class="gx-toast__visor" x="10" y="15" width="24" height="8" rx="4" fill="#3fe0d8"/>' +
+    '<rect x="13" y="17.5" width="7" height="3" rx="1.5" fill="#e7fbfa" opacity="0.7"/>' +
+    '<path d="M16 31 H28" stroke="#3fe0d8" stroke-width="2" stroke-linecap="round"/>' +
+    '</svg>';
+
+  var BOTS = {
+    melvin: { face: FACE, who: 'Melvin · woken from standby', lines: LINES },
+    yida: {
+      face: YIDA_FACE,
+      who: 'Yida · engineer of Gablaxy',
+      lines: ['You found the engineer. Congratulations. There’s no prize. Leave me alone!'],
+    },
+  };
+
+  var toast, faceEl, whoEl, lineEl, hideTimer, lastLine = -1, typed = '';
 
   function buildToast() {
     toast = document.createElement('div');
@@ -118,9 +138,11 @@
     toast.setAttribute('aria-live', 'polite');
     toast.hidden = true;
     toast.innerHTML =
-      FACE +
-      '<div><p class="gx-toast__who">Melvin · woken from standby</p><p class="gx-toast__line"></p></div>' +
+      '<span class="gx-toast__face-slot"></span>' +
+      '<div><p class="gx-toast__who"></p><p class="gx-toast__line"></p></div>' +
       '<button type="button" class="gx-toast__close" aria-label="Close">×</button>';
+    faceEl = toast.querySelector('.gx-toast__face-slot');
+    whoEl = toast.querySelector('.gx-toast__who');
     lineEl = toast.querySelector('.gx-toast__line');
     toast.querySelector('.gx-toast__close').addEventListener('click', hideToast);
     document.body.appendChild(toast);
@@ -131,14 +153,19 @@
     clearTimeout(hideTimer);
   }
 
-  function showToast() {
+  function showToast(name) {
+    var bot = BOTS[name];
     if (!toast) buildToast();
-    var i;
-    do {
-      i = Math.floor(Math.random() * LINES.length);
-    } while (i === lastLine && LINES.length > 1);
-    lastLine = i;
-    lineEl.textContent = LINES[i];
+    var i = 0;
+    if (bot.lines.length > 1) {
+      do {
+        i = Math.floor(Math.random() * bot.lines.length);
+      } while (name === 'melvin' && i === lastLine);
+      if (name === 'melvin') lastLine = i;
+    }
+    faceEl.innerHTML = bot.face;
+    whoEl.textContent = bot.who;
+    lineEl.textContent = bot.lines[i];
     toast.hidden = false;
     // Restart the slide-in animation on repeat triggers.
     toast.style.animation = 'none';
@@ -164,10 +191,14 @@
       return;
     }
     if (e.key.length !== 1) return;
-    typed = (typed + e.key).slice(-2);
-    if (typed === '42') {
+    // Remember the last four keys typed: enough for "42" and "yida".
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed.slice(-2) === '42') {
       typed = '';
-      showToast();
+      showToast('melvin');
+    } else if (typed === 'yida') {
+      typed = '';
+      showToast('yida');
     }
   });
 })();
