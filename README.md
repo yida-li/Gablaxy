@@ -47,11 +47,12 @@ The original metal crew was forged on **Gablaxy Prime**, which is currently offl
 
 | Bot | Status | Files |
 | --- | --- | --- |
-| [Plastic Melvin the Prototype](3d-models/mini-melvin/) | First print done, listed in the store ($2, sold out) | STL, MK4S print file, generator script, photos |
+| [Plastic Melvin the Prototype](3d-models/mini-melvin/) | First print done, listed in the store ($4, sold out) | STL, MK4S print file, generator script, photos |
+| [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | First print done in pink (v1); v2 with sturdier legs ready to print. Coming to the store as a PLA edition | STL, generator script, photos |
 
-| Store photo | Real print |
+| Plastic Melvin | Mini Marvella (v1) |
 | --- | --- |
-| ![Plastic Melvin, store photo](3d-models/mini-melvin/plastic-melvin.jpg) | ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) |
+| ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella held in a hand](3d-models/mini-marvella/first-print-in-hand.jpg) |
 
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
 
