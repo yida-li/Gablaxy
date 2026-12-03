@@ -48,8 +48,8 @@ The original metal crew was forged on **Gablaxy Prime**, which is currently offl
 | Bot | Status | Files |
 | --- | --- | --- |
 | [Plastic Melvin the Prototype](3d-models/mini-melvin/) | First print done, listed in the store ($4, sold out) | STL, MK4S print file, generator script, photos |
-| [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | First print done in pink (v1); v2 with sturdier legs ready to print. Coming to the store as a PLA edition | STL, generator script, photos |
-| [Mini Miao the Cosmic Cat, sleeping](3d-models/mini-miao-sleeping/) | First print done in pink, no supports | STL, generator script, photos |
+| [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | Needs a rework: v1 legs too thin, v2 legs snapped on removal and the back seam shows (both logged) | STL, generator script, photos |
+| [Mini Miao the Cosmic Cat, sleeping](3d-models/mini-miao-sleeping/) | Success: first print done in pink, no supports | STL, generator script, photos |
 
 | Plastic Melvin | Mini Marvella (v1) | Sleeping Miao |
 | --- | --- | --- |

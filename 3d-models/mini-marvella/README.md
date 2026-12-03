@@ -44,10 +44,28 @@ What remains steeper than 55° is about 30 mm² of specks on the eye rims, knees
 
 | Version | Change |
 | --- | --- |
-| v2 | Legs from 6 to 9.2 mm thick and moved in under the hips (like Melvin's), with bigger knees and ankle cuffs. v1's thin legs sat at the edges of the hips and felt like they could snap if the feet were squeezed together. The bridge between the legs went from 16 to 8 mm. |
+| v2 (printed: failed) | Legs from 6 to 9.2 mm thick and moved in under the hips (like Melvin's), with bigger knees and ankle cuffs. v1's thin legs sat at the edges of the hips and felt like they could snap if the feet were squeezed together. The bridge between the legs went from 16 to 8 mm. |
 | v1 | First print. Face, text and raised arms came out clean with no supports. Legs too thin, and a seam line ran down the forehead (a slicer setting, see below). |
 
 ![v1 from the side: thin legs at the edges of the hips](first-print-thin-legs.jpg)
+
+## v2 print: logged as a failure
+
+Failures are part of the process, so they stay in the log.
+
+| What happened | Why | Fix for v3 |
+| --- | --- | --- |
+| Both legs snapped just above the ankles while removing her from the sheet. | PLA Blend plus a brim stuck the boots very hard to the sheet. She was pulled off by the body, and the force went into the thinnest part, between layers. | Let the sheet cool and flex it to release prints, never pull by the top. Print without a brim, with 4 perimeters so the legs are nearly solid, and give the legs a smooth flare into the boots. |
+| One boot stayed stuck on the sheet even after the body came off. | Same adhesion, with double the contact area from the brim. | Flex the sheet (or chill it in the freezer for 5 minutes). No brim for figures with wide boots. |
+| A vertical seam line runs down the middle of her back. | Seam position Rear moved it off her face, but on shiny filament a seam on a flat face still shows. | Scarf joint placement: Everywhere, or paint the seam onto a back corner, or add a panel-line groove down her back to hide it. |
+
+![v2: the legs snapped above the ankles](v2-print-legs-snapped.jpg)
+
+![v2: a boot still stuck to the sheet](v2-print-boot-stuck.jpg)
+
+![v2: the seam down her back](v2-print-seam-back.jpg)
+
+**Status: needs a rework (v3)** before she goes in the store.
 
 ## Print settings
 
