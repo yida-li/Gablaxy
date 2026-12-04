@@ -7,6 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+
 {
   "sections": {
     "hero": {
@@ -241,11 +242,68 @@
         "padding_top": 72,
         "padding_bottom": 96
       }
+    },
+    "pla_crew": {
+      "type": "image-with-text",
+      "blocks": {
+        "pla_caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "Transmission from Earth",
+            "text_style": "subtitle",
+            "caption_size": "small"
+          }
+        },
+        "pla_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Printed on Earth, one bot at a time",
+            "heading_size": "h1"
+          }
+        },
+        "pla_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Gablaxy Prime is still offline, so the crew is being rebuilt here on Earth: modelled in code, printed in PLA on a Prusa MK4S in Montreal. Meet the first of the PLA editions, Melvin, Mew and Miao, each one a little different from the last.</p>",
+            "text_style": "body"
+          }
+        },
+        "pla_button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Meet the PLA crew",
+            "button_link": "shopify://collections/the-crew",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "pla_caption",
+        "pla_heading",
+        "pla_text",
+        "pla_button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/pla-crew_e2bed0d3-e48b-4ead-9aca-d9e4bf8a0521.jpg",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "background-1",
+        "color_scheme": "background-1",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
     "hero",
     "crew",
+    "pla_crew",
     "series",
     "story"
   ]
