@@ -45,15 +45,20 @@ Follow along in the [commit history](../../commits/main): each step of the redes
 
 The original metal crew was forged on **Gablaxy Prime**, which is currently offline (the lore: nobody paid the factory's electricity bill, and the metal-bot technology is lost until it reboots). So every metal companion is sold out, and the crew is being rebuilt here on Earth, printed at home on a Prusa MK4S. Each bot is generated from a Python script (built with Claude Code), so sizes and details are parameters, not a hand-sculpted mesh.
 
+![The PLA crew so far: sitting Mew, pink Melvin and sleeping Miao](3d-models/pla-crew.jpg)
+
+*The PLA crew so far: Mew, Melvin and Miao, all printed in pink with no supports.*
+
 | Bot | Status | Files |
 | --- | --- | --- |
-| [Plastic Melvin the Prototype](3d-models/mini-melvin/) | First print done, listed in the store ($4, sold out) | STL, MK4S print file, generator script, photos |
+| [Plastic Melvin the Prototype](3d-models/mini-melvin/) | Success: printed in black and in pink; in the store ($4, sold out) | STL, MK4S print file, generator script, photos |
 | [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | Needs a rework: v1 legs too thin, v2 legs snapped on removal and the back seam shows (both logged) | STL, generator script, photos |
 | [Mini Miao the Cosmic Cat, sleeping](3d-models/mini-miao-sleeping/) | Success: first print done in pink, no supports | STL, generator script, photos |
+| [Mini Mew the Rat Robot, sitting](3d-models/mini-mew-sitting/) | Success: first print done in pink, no supports | STL, generator script, photos |
 
-| Plastic Melvin | Mini Marvella (v1) | Sleeping Miao |
-| --- | --- | --- |
-| ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella held in a hand](3d-models/mini-marvella/first-print-in-hand.jpg) | ![Sleeping Miao, printed in pink](3d-models/mini-miao-sleeping/first-print.jpg) |
+| Plastic Melvin | Mini Marvella (v1) | Sleeping Miao | Sitting Mew |
+| --- | --- | --- | --- |
+| ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella held in a hand](3d-models/mini-marvella/first-print-in-hand.jpg) | ![Sleeping Miao, printed in pink](3d-models/mini-miao-sleeping/first-print.jpg) | ![Sitting Mew, printed in pink](3d-models/mini-mew-sitting/first-print.jpg) |
 
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
 

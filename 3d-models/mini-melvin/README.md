@@ -10,6 +10,10 @@ Your pocket-sized mechanical companion who's not thrilled about much, but still 
 
 *The first print: Prusament PLA in galaxy black, 77 mm tall, on the MK4S bed.*
 
+![Pink Melvin, printed in Prusament PLA Blend Ms. Pink](pink-melvin.jpg)
+
+*A second Melvin in pink PLA Blend: same model, no changes, printed cleanly.*
+
 ![Model preview: front, side and below](preview.png)
 
 ## Files
