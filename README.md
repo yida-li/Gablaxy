@@ -45,9 +45,9 @@ Follow along in the [commit history](../../commits/main): each step of the redes
 
 The original metal crew was forged on **Gablaxy Prime**, which is currently offline (the lore: nobody paid the factory's electricity bill, and the metal-bot technology is lost until it reboots). So every metal companion is sold out, and the crew is being rebuilt here on Earth, printed at home on a Prusa MK4S. Each bot is generated from a Python script (built with Claude Code), so sizes and details are parameters, not a hand-sculpted mesh.
 
-![The PLA crew so far: sitting Mew, pink Melvin and sleeping Miao](3d-models/pla-crew.jpg)
+![The PLA crew: Melvin, Mew and Miao in pink, black and teal](3d-models/pla-crew-colours.jpg)
 
-*The PLA crew so far: Mew, Melvin and Miao, all printed in pink with no supports.*
+*The PLA crew so far: Melvin, Mew and Miao, each printed in pink, black and teal with no supports.*
 
 | Bot | Status | Files |
 | --- | --- | --- |
