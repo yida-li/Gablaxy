@@ -264,7 +264,7 @@
         "pla_text": {
           "type": "text",
           "settings": {
-            "text": "<p>Gablaxy Prime is still offline, so the crew is being rebuilt here on Earth: modelled in code, printed in PLA on a Prusa MK4S in Montreal. Meet the first of the PLA editions, Melvin, Mew and Miao, each one a little different from the last.</p>",
+            "text": "<p>Gablaxy Prime is still offline, so the crew is being rebuilt here on Earth: modelled in code, printed in PLA on a Prusa MK4S in Montreal. Melvin, Mew and Miao now come in pink, black and teal, and every print is a little different from the last.</p>",
             "text_style": "body"
           }
         },
@@ -284,7 +284,7 @@
         "pla_button"
       ],
       "settings": {
-        "image": "shopify://shop_images/pla-crew_e2bed0d3-e48b-4ead-9aca-d9e4bf8a0521.jpg",
+        "image": "shopify://shop_images/pla-crew-colours.jpg",
         "height": "medium",
         "desktop_image_width": "medium",
         "layout": "image_first",
