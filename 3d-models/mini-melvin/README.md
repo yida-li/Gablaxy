@@ -14,6 +14,12 @@ Your pocket-sized mechanical companion who's not thrilled about much, but still 
 
 *A second Melvin in pink PLA Blend: same model, no changes, printed cleanly.*
 
+| Pink | Teal |
+| --- | --- |
+| ![Pink Melvin from the front](pink-melvin-front.jpg) | ![Teal Melvin](teal-melvin.jpg) |
+
+*Same model in more colours: pink PLA Blend and teal.*
+
 ![Model preview: front, side and below](preview.png)
 
 ## Files

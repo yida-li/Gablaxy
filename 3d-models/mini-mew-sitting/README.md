@@ -6,6 +6,12 @@
 
 *The first print: Prusament PLA Blend Ms. Pink, 73 mm tall, upright with no supports.*
 
+| Black | Teal |
+| --- | --- |
+| ![Black Mew](black-mew.jpg) | ![Teal Mew](teal-mew.jpg) |
+
+*The same model printed in black and in teal.*
+
 Built for stealth, agility and unusual levels of curiosity, mostly about snacks.
 
 ![Model preview: three-quarter, front and side](preview.png)

@@ -6,6 +6,10 @@
 
 *The first print: Prusament PLA Blend Ms. Pink, 39 mm tall, lying flat with no supports.*
 
+![Three Miaos: pink, black and teal](three-miaos.jpg)
+
+*The same model in pink, black and teal.*
+
 She may or may not be from another dimension, but she definitely naps in this one.
 
 ![Model preview: three-quarter, front and above](preview.png)
