@@ -52,13 +52,28 @@ The original metal crew was forged on **Gablaxy Prime**, which is currently offl
 | Bot | Status | Files |
 | --- | --- | --- |
 | [Plastic Melvin the Prototype](3d-models/mini-melvin/) | Success: printed in black and in pink; in the store ($4, sold out) | STL, MK4S print file, generator script, photos |
-| [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | Needs a rework: v1 legs too thin, v2 legs snapped on removal and the back seam shows (both logged) | STL, generator script, photos |
+| [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | Success with v3: rebuilt on Melvin's body with a happy face, printed in pink (v1 and v2 failures logged) | STL, generator script, photos |
 | [Mini Miao the Cosmic Cat, sleeping](3d-models/mini-miao-sleeping/) | Success: first print done in pink, no supports | STL, generator script, photos |
 | [Mini Mew the Rat Robot, sitting](3d-models/mini-mew-sitting/) | Success: first print done in pink, no supports | STL, generator script, photos |
 
-| Plastic Melvin | Mini Marvella (v1) | Sleeping Miao | Sitting Mew |
+| Plastic Melvin | Mini Marvella (v3) | Sleeping Miao | Sitting Mew |
 | --- | --- | --- | --- |
-| ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella held in a hand](3d-models/mini-marvella/first-print-in-hand.jpg) | ![Sleeping Miao, printed in pink](3d-models/mini-miao-sleeping/first-print.jpg) | ![Sitting Mew, printed in pink](3d-models/mini-mew-sitting/first-print.jpg) |
+| ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella v3 standing in Melvin's Saucer](3d-models/mini-marvella/v3-print-on-saucer.jpg) | ![Sleeping Miao, printed in pink](3d-models/mini-miao-sleeping/first-print.jpg) | ![Sitting Mew, printed in pink](3d-models/mini-mew-sitting/first-print.jpg) |
+
+### Gear for the crew
+
+Accessories that fit Melvin and Marvella v3 (same head and boots).
+
+| Gear | Status | Files |
+| --- | --- | --- |
+| [Melvin's Saucer](3d-models/melvins-saucer/) | Success: printed in pink; the bots stand in two boot pockets | STL (printed and snug versions), generator script, photos |
+| [Mecha Helmet, Version C](3d-models/mini-helmet-mecha/) | Success: printed in pink and fits; thicker fins for the next print | STL, generator script, photos |
+| [Gablaxy Shuttle G-01](3d-models/gablaxy-shuttle/) | Designed, not printed yet (240 mm, one piece on the MK4S) | STL, generator script, preview |
+| [Boot fit test](3d-models/boot-fit-test/) | Designed, not printed yet: picks the boot pocket gap | STL, generator script |
+
+| Saucer | Helmet | Marvella geared up |
+| --- | --- | --- |
+| ![Melvin's Saucer, printed in pink](3d-models/melvins-saucer/first-print.jpg) | ![The mecha helmet, printed in pink](3d-models/mini-helmet-mecha/first-print.jpg) | ![Marvella with the helmet, in the saucer](3d-models/mini-helmet-mecha/marvella-helmet-saucer.jpg) |
 
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
 

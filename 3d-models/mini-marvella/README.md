@@ -2,6 +2,36 @@
 
 > The first of the **PLA editions**: the metal Marvella is stuck on Gablaxy Prime, so this one is printed on Earth, in pink.
 
+## v3: printed, success
+
+![Mini Marvella v3, standing in Melvin's Saucer](v3-print-on-saucer.jpg)
+
+*v3 in Prusament PLA Blend Ms. Pink, 78 mm tall, no supports, standing in [Melvin's Saucer](../melvins-saucer/).*
+
+After two prints with raised arms (logged below), v3 starts again from Melvin's body, which already prints well: same boxy head, arms down at the sides, legs straight under the body and the same boots. Only the face and the name plate are new:
+
+- happy closed eyes, two "^ ^" arcs engraved like Melvin's frown;
+- a small engraved smile;
+- two round rosy cheeks;
+- "MARVELLA" on the chest plate, sized to the same width as "MELVIN".
+
+Her first cheerful face had big open eyes with small pupils, and it looked a little scary, so the eyes became closed happy arcs.
+
+Because she has Melvin's boots, she fits his saucer, the shuttle and the helmets made for him.
+
+![v3 preview next to Melvin](v3-preview.png)
+
+![v3 wearing the mecha helmet](v3-print-helmet.jpg)
+
+| v3 file | What it is |
+| --- | --- |
+| `mini_marvella_v3.stl` | v3 at full size (55.6 × 36.7 × 91.4 mm). Print it at 85% (78 mm tall), upright, no supports. |
+| `marvella_v3.py` | The script for v3 (`python3 marvella_v3.py 0.85` writes it at print size). |
+
+The v1 and v2 notes below are kept as the log of how she got here.
+
+## v1 and v2: raised arms
+
 ![The first printed Mini Marvella](first-print.jpg)
 
 *The first print (v1): Prusament PLA Blend Ms. Pink, 78.5 mm tall, printed upright with no supports.*
@@ -44,6 +74,7 @@ What remains steeper than 55° is about 30 mm² of specks on the eye rims, knees
 
 | Version | Change |
 | --- | --- |
+| v3 (printed: success) | Rebuilt on Melvin's body with a happy face: closed "^ ^" eyes, small smile, rosy cheeks. Prints clean with no supports and fits Melvin's saucer and helmets. |
 | v2 (printed: failed) | Legs from 6 to 9.2 mm thick and moved in under the hips (like Melvin's), with bigger knees and ankle cuffs. v1's thin legs sat at the edges of the hips and felt like they could snap if the feet were squeezed together. The bridge between the legs went from 16 to 8 mm. |
 | v1 | First print. Face, text and raised arms came out clean with no supports. Legs too thin, and a seam line ran down the forehead (a slicer setting, see below). |
 
@@ -65,7 +96,7 @@ Failures are part of the process, so they stay in the log.
 
 ![v2: the seam down her back](v2-print-seam-back.jpg)
 
-**Status: needs a rework (v3)** before she goes in the store.
+**Status of v2: needs a rework.** That rework is v3, at the top of this page.
 
 ## Print settings
 
