@@ -2,16 +2,129 @@
   "sections": {
     "print_lab": {
       "type": "print-lab",
+      "blocks": {
+        "melvin": {
+          "type": "bot",
+          "settings": {
+            "name": "Melvin",
+            "mood": "Grumpy, frowning",
+            "product": "plastic-melvin-the-prototype",
+            "model": "melvin",
+            "helmet": true,
+            "rides": true
+          }
+        },
+        "marvella": {
+          "type": "bot",
+          "settings": {
+            "name": "Marvella",
+            "mood": "Happy, smiling",
+            "product": "plastic-marvella-the-merry-bot",
+            "model": "marvella",
+            "helmet": true,
+            "rides": true
+          }
+        },
+        "mindi": {
+          "type": "bot",
+          "settings": {
+            "name": "Mindi",
+            "mood": "Anxious, worried",
+            "product": "plastic-mindi-the-anxious-bot",
+            "model": "mindi",
+            "helmet": true,
+            "rides": true
+          }
+        },
+        "murt": {
+          "type": "bot",
+          "settings": {
+            "name": "Murt",
+            "mood": "Mad, gritted teeth",
+            "product": "plastic-murt-the-mad-bot",
+            "model": "murt",
+            "helmet": true,
+            "rides": true
+          }
+        },
+        "zed": {
+          "type": "bot",
+          "settings": {
+            "name": "Zed",
+            "mood": "Sleepy, yawning",
+            "product": "plastic-zed-the-sleepy-bot",
+            "model": "zed",
+            "helmet": true,
+            "rides": true
+          }
+        },
+        "luma": {
+          "type": "bot",
+          "settings": {
+            "name": "Luma",
+            "mood": "Loving, heart eyes",
+            "product": "plastic-luma-the-loving-bot",
+            "model": "luma",
+            "helmet": true,
+            "rides": true
+          }
+        },
+        "pro": {
+          "type": "bot",
+          "settings": {
+            "name": "Melvin Pro",
+            "mood": "Enhanced grump",
+            "product": "plastic-melvin-pro",
+            "model": "pro",
+            "helmet": false,
+            "rides": true
+          }
+        },
+        "mk2": {
+          "type": "bot",
+          "settings": {
+            "name": "Mk. II",
+            "mood": "Tiny, droopy",
+            "product": "plastic-melvin-mk-ii",
+            "model": "mk2",
+            "helmet": false,
+            "rides": false
+          }
+        },
+        "mega": {
+          "type": "bot",
+          "settings": {
+            "name": "Mega Melvin",
+            "mood": "Huge, armoured",
+            "product": "plastic-mega-melvin",
+            "model": "mega",
+            "helmet": false,
+            "rides": false
+          }
+        }
+      },
+      "block_order": [
+        "melvin",
+        "marvella",
+        "mindi",
+        "murt",
+        "zed",
+        "luma",
+        "pro",
+        "mk2",
+        "mega"
+      ],
       "settings": {
         "heading": "Gablaxy Print Lab",
         "intro": "<p>Pick a bot, a filament and some gear. The printer builds it layer by layer, just like the one on Earth that makes the real crew.</p>",
-        "product": "plastic-melvin-the-prototype",
         "gear_note": "Coming soon, not in this order",
-        "note": "<p>Helmets, saucers and shuttles are coming soon. For now, the bot is what goes in your cart. Ships within Canada only.</p>",
+        "note": "<p>Every bot is printed to order in PLA. Helmets, saucers and shuttles are coming soon, so for now the bot is what goes in your cart. Ships within Canada only.</p>",
         "padding_top": 48,
         "padding_bottom": 72
       }
     }
   },
-  "order": ["print_lab"]
+  "order": [
+    "print_lab"
+  ]
 }

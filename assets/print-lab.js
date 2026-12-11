@@ -1,5 +1,6 @@
 /* Gablaxy Print Lab: pick a bot, filament and gear, print it layer by layer, add the bot to the cart.
-   Markup and config: sections/print-lab.liquid. Needs THREE (r128) and THREE.OrbitControls. */
+   Markup and config: sections/print-lab.liquid (one block per bot, each with its own product).
+   Needs THREE (r128) and THREE.OrbitControls. */
 (function () {
   const root = document.querySelector('[data-print-lab]');
   if (!root || !window.THREE) return;
@@ -7,48 +8,79 @@
   const cfg = JSON.parse($('config').textContent);
 
   const HEX = { Black: '#1d1d22', Yellow: '#f2c51d', Red: '#d0283a', Pink: '#ff4fa3', Blue: '#2f76d8', Teal: '#17a596', White: '#f1f1ec', Orange: '#f2801d', Silver: '#b8bfc8', Gold: '#d6a63a', Green: '#3aa94a', Purple: '#7b4bc4', Grey: '#8a9099', Gray: '#8a9099' };
-  const variants = cfg.variants.filter((v) => v.available && HEX[v.color]);
-  const COLS = variants.length ? variants.map((v) => [v.color, HEX[v.color]]) : Object.entries(HEX).slice(0, 8);
-  const BOTS = [['melvin', 'Melvin', 'Grumpy, frowning'], ['marvella', 'Marvella', 'Happy, smiling']];
+  const GEAR_COLS = Object.entries(HEX).slice(0, 8);
+  const BOTS = (cfg.bots || []).filter((b) => cfg.models[b.model]).map((b) => {
+    const variants = b.variants.filter((v) => v.available && HEX[v.color]);
+    return { ...b, variants, cols: variants.length ? variants.map((v) => [v.color, HEX[v.color]]) : GEAR_COLS };
+  });
+  if (!BOTS.length) return;
   const RIDES = [['none', 'No ride', ''], ['saucer', 'Saucer', '72 mm'], ['shuttle', 'Shuttle', '180 mm']];
-  const GRAMS = { melvin: 22.8, marvella: 22.4, helmet: 19, saucer: 22.5, shuttle: 96.7 };
+  const GEAR = ['helmet', 'saucer', 'shuttle'];
+  const GRAMS = { melvin: 22.8, marvella: 22.4, mindi: 22.8, murt: 22.8, zed: 22.6, luma: 22.8, pro: 23.9, mk2: 4.3, mega: 150.4, helmet: 19, saucer: 22.5, shuttle: 96.7 };
+  const MINUTES = { mega: 420 }; // big prints use sparser infill, so not 7 min per gram
+  const BYTES = { helmet: 25475, saucer: 120059, shuttle: 22428, mk2: 72080, mega: 239985 }; // others ~168 kB
+  const NOFIT = { mk2: 'Mk. II is too tiny for the helmet and the rides.', mega: 'Mega Melvin is too big for the helmet and the rides.', pro: "Melvin Pro's headphones don't fit under the helmet." };
   const HELMET_Z = 40.29;
   const SEAT = { saucer: [0, 0, 12.5], shuttle: [0, -16.5, 26.5] };
-  const first = (n) => (COLS.find((c) => c[0] === n) || COLS[0])[0];
-  const st = { bot: 'marvella', col: first('Pink'), helm: true, ride: 'saucer', gcol: first('Teal') };
+  const ask = new URLSearchParams(location.search).get('bot');
+  const pick = BOTS.find((b) => b.model === ask) || BOTS.find((b) => b.model === 'marvella') || BOTS[0];
+  const st = { bot: pick.model, col: '', helm: true, ride: 'saucer', gcol: 'Teal' };
+  const want = { helm: true, ride: 'saucer' };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let busy = false;
+  let loading = false;
   let anim = null;
+  const bot = () => BOTS.find((b) => b.model === st.bot);
+  const fixCol = () => { const cs = bot().cols; if (!cs.some((c) => c[0] === st.col)) st.col = (cs.find((c) => c[0] === 'Pink') || cs[0])[0]; };
+  function fitGear() {
+    const b = bot();
+    st.helm = b.helmet && want.helm;
+    st.ride = b.rides ? want.ride : 'none';
+  }
+  fixCol();
+  fitGear();
 
   /* ---------- panel ---------- */
-  const opt = (k, v, t, s) => `<button type="button" class="print-lab__opt" data-k="${k}" data-v="${v}" aria-pressed="${st[k] === v}">${t}${s ? `<small>${s}</small>` : ''}</button>`;
-  $('bots').innerHTML = BOTS.map((b) => opt('bot', ...b)).join('');
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const opt = (k, v, t, s) => `<button type="button" class="print-lab__opt" data-k="${k}" data-v="${esc(v)}" aria-pressed="false">${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</button>`;
+  $('bots').innerHTML = BOTS.map((b) => opt('bot', b.model, b.name, b.mood)).join('');
   $('rides').innerHTML = RIDES.map((r) => opt('ride', ...r)).join('');
-  const sws = (k) => COLS.map(([n, h]) => `<button type="button" class="print-lab__sw" data-k="${k}" data-v="${n}" style="background:${h}" aria-label="${n}" aria-pressed="${st[k] === n}"></button>`).join('');
-  $('cols').innerHTML = sws('col');
-  $('gcols').innerHTML = sws('gcol');
-  $('helm').checked = st.helm;
-  root.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
-    if (busy) return;
-    st[b.dataset.k] = b.dataset.v;
+  const sws = (k, cols) => cols.map(([n, h]) => `<button type="button" class="print-lab__sw" data-k="${k}" data-v="${esc(n)}" style="background:${h}" aria-label="${esc(n)}" aria-pressed="false"></button>`).join('');
+  $('gcols').innerHTML = sws('gcol', GEAR_COLS);
+  function drawCols() { $('cols').innerHTML = sws('col', bot().cols); }
+  drawCols();
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]');
+    if (!b || !root.contains(b) || busy || b.disabled) return;
+    const k = b.dataset.k;
+    st[k] = b.dataset.v;
+    if (k === 'ride') want.ride = st.ride;
+    if (k === 'bot') { fixCol(); fitGear(); drawCols(); }
     sync();
-    layout();
-  }));
+    show();
+  });
   $('helm').addEventListener('change', (e) => {
     if (busy) { e.target.checked = st.helm; return; }
-    st.helm = e.target.checked;
+    st.helm = want.helm = e.target.checked;
     sync();
-    layout();
+    show();
   });
   const parts = () => [st.bot, ...(st.helm ? ['helmet'] : []), ...(st.ride !== 'none' ? [st.ride] : [])];
   const hasGear = () => st.helm || st.ride !== 'none';
   function sync() {
-    root.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v));
+    const b = bot();
+    root.querySelectorAll('[data-k]').forEach((x) => x.setAttribute('aria-pressed', st[x.dataset.k] === x.dataset.v));
+    root.querySelectorAll('[data-k="ride"]').forEach((x) => { x.disabled = !b.rides && x.dataset.v !== 'none'; });
+    $('helm').checked = st.helm;
+    $('helm').disabled = !b.helmet;
+    $('gearnote').hidden = b.helmet && b.rides;
+    $('gearnote').textContent = NOFIT[b.model] || `${b.name} doesn't fit all the gear.`;
+    $('bn').textContent = b.name;
     $('cn').textContent = st.col;
     $('gn').textContent = st.gcol;
     $('gearcol').hidden = !hasGear();
     const g = parts().reduce((a, p) => a + GRAMS[p], 0);
-    const m = Math.round(g * 7);
+    const m = Math.round(parts().reduce((a, p) => a + (MINUTES[p] || GRAMS[p] * 7), 0));
     $('grams').textContent = `About ${Math.round(g)} g of PLA`;
     $('time').textContent = `Real print: about ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
   }
@@ -68,7 +100,7 @@
   ctl.target.set(0, 0, 40);
   ctl.enableDamping = true;
   ctl.enableZoom = false;
-  ctl.minDistance = 140;
+  ctl.minDistance = 100;
   ctl.maxDistance = 700;
   ctl.maxPolarAngle = Math.PI * 0.49;
   ctl.autoRotateSpeed = 0.8;
@@ -144,7 +176,7 @@
     g.computeBoundingBox();
     return g;
   }
-  const hex = (n) => (COLS.find((x) => x[0] === n) || COLS[0])[1];
+  const hex = (n) => HEX[n] || '#8a9099';
   function make(name) {
     const grp = new THREE.Group();
     const front = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.45, metalness: 0.05, flatShading: true, clippingPlanes: [plane] });
@@ -169,7 +201,7 @@
     for (const p of parts()) {
       const o = objs[p];
       if (!o) continue;
-      const k = p === 'melvin' || p === 'marvella' ? 'bot' : p;
+      const k = GEAR.includes(p) ? p : 'bot';
       o.visible = true;
       o.position.set(place[k][0], place[k][1], 0);
       const col = new THREE.Color(hex(k === 'bot' ? st.col : st.gcol));
@@ -184,7 +216,21 @@
     $('bar').style.width = '0';
     $('phase').textContent = 'Ready to print';
     gantry.position.z = height() + 30;
+    frame();
     ctl.autoRotate = !reduce;
+  }
+  // point the camera at what is on the bed, keeping the viewer's angle
+  function frame(at) {
+    const bb = new THREE.Box3();
+    parts().forEach((p) => objs[p] && bb.expandByObject(objs[p]));
+    const H = bb.max.z;
+    const span = bb.max.x - bb.min.x;
+    const tz = Math.max(18, H * 0.45);
+    const t = at || new THREE.Vector3((bb.min.x + bb.max.x) / 2, 0, tz);
+    t.z = tz;
+    const dir = cam.position.clone().sub(ctl.target).normalize();
+    ctl.target.copy(t);
+    cam.position.copy(t).addScaledVector(dir, 465 * Math.min(1.3, Math.max(0.45, Math.max(H * 1.6, span * 0.55) / 110)));
   }
 
   /* ---------- print + assemble ---------- */
@@ -204,7 +250,7 @@
     };
   }
   $('go').addEventListener('click', () => {
-    if (busy || !objs[st.bot]) return;
+    if (busy || loading || !parts().every((p) => objs[p])) return;
     busy = true;
     $('go').disabled = true;
     $('order').hidden = true;
@@ -213,10 +259,10 @@
     const L = Math.round(H / 0.15);
     const bb = new THREE.Box3();
     parts().forEach((p) => bb.expandByObject(objs[p]));
-    const bot = objs[st.bot];
+    const me = objs[st.bot];
     const helm = st.helm ? objs.helmet : null;
     const ride = st.ride !== 'none' ? objs[st.ride] : null;
-    const b0 = bot.position.clone();
+    const b0 = me.position.clone();
     const h0 = helm && helm.position.clone();
     const target = ride ? new THREE.Vector3(ride.position.x + SEAT[st.ride][0], ride.position.y + SEAT[st.ride][1], SEAT[st.ride][2]) : b0.clone();
     const steps = [
@@ -238,7 +284,7 @@
       { ms: reduce ? 1 : 700, f: (t) => { plane.constant = 1e4; tip.intensity = 0; gantry.position.z = H + 30 + 60 * ease(t); head.position.set(0, 0, 0); rail.position.y = 40; $('phase').textContent = 'Done printing'; $('nz').textContent = Math.round(215 - 120 * t); } },
     ];
     if (ride || helm) {
-      steps.push({ ms: reduce ? 1 : 1200, f: (t) => { $('phase').textContent = 'Assembling'; bot.position.lerpVectors(b0, target, ease(t)); bot.position.z += Math.sin(Math.PI * t) * 45; } });
+      steps.push({ ms: reduce ? 1 : 1200, f: (t) => { $('phase').textContent = 'Assembling'; me.position.lerpVectors(b0, target, ease(t)); me.position.z += Math.sin(Math.PI * t) * 45; } });
     }
     if (helm) {
       steps.push({ ms: reduce ? 1 : 1200, f: (t) => { const e = ease(t); helm.position.set(h0.x + (target.x - h0.x) * e, h0.y + (target.y - h0.y) * e, (target.z + HELMET_Z) * e + Math.sin(Math.PI * t) * 60); } });
@@ -249,17 +295,17 @@
       $('go').textContent = 'Print again';
       $('phase').textContent = 'Ready';
       $('eta').textContent = '';
-      ctl.target.set(target.x, target.y, 40);
+      frame(target.clone());
       ctl.autoRotate = !reduce;
       showOrder();
     });
   });
 
-  const variant = () => variants.find((v) => v.color === st.col);
-  const botName = () => (st.bot === 'melvin' ? 'Melvin' : 'Marvella');
+  const variant = () => bot().variants.find((v) => v.color === st.col);
+  const botName = () => bot().name;
   function showOrder() {
     const v = variant();
-    const rows = [['Bot', botName()], ['Filament', st.col]];
+    const rows = [['Bot', bot().url ? `<a href="${esc(bot().url)}">${esc(botName())}</a>` : esc(botName())], ['Filament', esc(st.col)]];
     if (st.helm) rows.push(['Helmet', `Mecha · ${cfg.gearNote}`]);
     if (st.ride !== 'none') rows.push(['Ride', `${RIDES.find((r) => r[0] === st.ride)[1]} · ${cfg.gearNote}`]);
     rows.push(['Price', v ? `<span class="print-lab__price">${v.price}</span>` : 'Not available']);
@@ -278,19 +324,19 @@
       const r = await fetch(cfg.cartAdd, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: { Bot: botName(), 'Made in': 'Print Lab' } }] }),
+        body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: { 'Made in': 'Print Lab' } }] }),
       });
       if (!r.ok) throw new Error((await r.json()).description || 'Could not add to cart');
       const cart = await (await fetch(`${cfg.cartUrl}.js`)).json();
       document.querySelectorAll('.cart-count-bubble span[aria-hidden="true"]').forEach((s) => { s.textContent = cart.item_count; });
-      msg.innerHTML = `${botName()} in ${st.col} is in your cart. <a href="${cfg.cartUrl}">View cart</a>`;
+      msg.innerHTML = `${esc(botName())} in ${esc(st.col)} is in your cart. <a href="${cfg.cartUrl}">View cart</a>`;
     } catch (e) {
       msg.textContent = `${e.message}. Please try again.`;
     }
     msg.hidden = false;
     $('cart').disabled = false;
   });
-  $('again').addEventListener('click', () => { if (!busy) layout(); });
+  $('again').addEventListener('click', () => { if (!busy) show(); });
 
   /* ---------- loop + load ---------- */
   function size() {
@@ -310,39 +356,64 @@
     ctl.update();
     R.render(scene, cam);
   }
-  const names = Object.keys(cfg.models);
-  const total = 504000;
-  let got = 0;
-  Promise.all(names.map((n) => fetch(cfg.models[n]).then(async (r) => {
-    if (!r.ok) throw new Error(n);
-    const rd = r.body.getReader();
-    const chunks = [];
-    let len = 0;
-    for (;;) {
-      const { done, value } = await rd.read();
-      if (done) break;
-      chunks.push(value);
-      len += value.length;
-      got += value.length;
-      $('lp').textContent = `${Math.min(99, Math.round((got / total) * 100))}%`;
-    }
-    const raw = new Uint8Array(len);
-    let o = 0;
-    for (const ch of chunks) { raw.set(ch, o); o += ch.length; }
-    const text = new TextDecoder().decode(raw);
-    const b = atob(text.slice(text.indexOf('"') + 1, text.lastIndexOf('"')));
-    const all = new Uint8Array(b.length);
-    for (let i = 0; i < b.length; i++) all[i] = b.charCodeAt(i);
-    geo[n] = parse(all.buffer);
-    objs[n] = make(n);
-  }))).then(() => {
-    $('load').hidden = true;
-    sync();
-    layout();
-  }).catch(() => {
-    $('load').textContent = 'The printer could not load its models. Try refreshing.';
-  });
+  // models load when first needed, so a visit only downloads the bots someone looks at
+  const jobs = {};
+  const got = {};
+  function load(n) {
+    if (jobs[n]) return jobs[n];
+    got[n] = 0;
+    jobs[n] = fetch(cfg.models[n]).then(async (r) => {
+      if (!r.ok) throw new Error(n);
+      const rd = r.body.getReader();
+      const chunks = [];
+      let len = 0;
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        chunks.push(value);
+        len += value.length;
+        got[n] = len;
+        progress();
+      }
+      const raw = new Uint8Array(len);
+      let o = 0;
+      for (const ch of chunks) { raw.set(ch, o); o += ch.length; }
+      const text = new TextDecoder().decode(raw);
+      const b = atob(text.slice(text.indexOf('"') + 1, text.lastIndexOf('"')));
+      const all = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i++) all[i] = b.charCodeAt(i);
+      geo[n] = parse(all.buffer);
+      objs[n] = make(n);
+      objs[n].visible = false;
+    });
+    jobs[n].catch(() => { delete jobs[n]; });
+    return jobs[n];
+  }
+  let need = [];
+  function progress() {
+    const tot = need.reduce((a, n) => a + (BYTES[n] || 168000), 0);
+    const have = need.reduce((a, n) => a + (objs[n] ? BYTES[n] || 168000 : Math.min(got[n] || 0, BYTES[n] || 168000)), 0);
+    $('lp').textContent = `${Math.min(99, Math.round((have / tot) * 100))}%`;
+  }
+  let req = 0;
+  function show() {
+    const ps = parts();
+    const n = ++req;
+    if (ps.every((p) => objs[p])) { loading = false; $('load').hidden = true; $('go').disabled = false; layout(); return; }
+    loading = true;
+    need = ps;
+    $('go').disabled = true;
+    $('load').hidden = false;
+    $('load').innerHTML = `Loading ${esc(bot().name)}… <span data-pl="lp">0%</span>`;
+    progress();
+    Promise.all(ps.map(load)).then(() => { if (n === req) show(); }).catch(() => {
+      if (n !== req) return;
+      loading = false;
+      $('load').textContent = 'The printer could not load this model. Try refreshing.';
+    });
+  }
   sync();
   size();
+  show();
   requestAnimationFrame(tick);
 })();
