@@ -1,0 +1,60 @@
+# The crew as recipes
+
+![The crew](preview.png)
+
+Instead of designing every bot from scratch, `crew.py` builds the whole crew from **one shared Melvin body** and swappable parts: eyes, mouth, arms, antennae, ears and extras. Each bot is one line of settings:
+
+```python
+"mindi": dict(name="MINDI", eyes="worried", mouth="small_frown"),
+"murt":  dict(name="MURT",  eyes="angry",   mouth="teeth"),
+"luma":  dict(name="LUMA",  eyes="hearts",  mouth="smile", cheeks=True, arms="up"),
+```
+
+The script rebuilds Melvin and Marvella to exactly the size and volume of the ones already printed (`../mini-melvin/`, `../mini-marvella/`), which shows the recipes match the real bots.
+
+## The bots
+
+| Bot | Recipe | File | Print at |
+| --- | --- | --- | --- |
+| Melvin | droopy lids, frown | `../mini-melvin/mini_melvin.stl` | 85% |
+| Marvella | closed ^ ^ eyes, smile, cheeks | `../mini-marvella/mini_marvella_v3.stl` | 85% |
+| Mk. II | tiny: half of Melvin, heavier lids, one antenna, a big "II" on the chest | `mk2_tiny.stl` | **100%** |
+| Melvin Pro | headphones with a band, "MELVIN PRO" chest screen | `pro.stl` | 85% |
+| Mega Melvin | 2x Melvin, glowing eyes, hex ear pods, shoulder pads with spikes, shin guards, bracers, belt, backpack with thrusters, head crest | `mega_melvin.stl` | **100%** |
+| Luma | raised heart eyes, smile, cheeks, both arms waving | `luma.stl` | 85% |
+| Mindi | wide worried eyes, raised brows, small frown | `mindi.stl` | 85% |
+| Murt | lids slammed down, V brows, gritted teeth | `murt.stl` | 85% |
+| Zed | nearly closed eyes, a little "o" mouth | `zed.stl` | 85% |
+
+Regular bots are about 7.8 cm tall at 85%. Mk. II is 4 cm, Mega Melvin is 15.5 cm (10 x 7 cm footprint, one piece).
+
+## Printing
+
+- Every bot is one solid, watertight piece, printed upright with **no supports**: every overhang is 45 degrees or less, the same rules as Melvin.
+- The only flat span on Mega Melvin is the 14 mm bridge between his legs.
+- Rough PLA estimates: regular bots about 23 g, Mk. II about 4 g, Mega Melvin about 140 to 150 g and about 7 hours.
+- None of the new bots has been printed yet. Print Melvin Pro (bigger ear cups) and Mega Melvin first as tests.
+
+## Gear
+
+| | Mecha helmet | Saucer | Shuttle |
+| --- | --- | --- | --- |
+| Melvin, Marvella, Luma, Mindi, Murt, Zed | fits | fits | fits |
+| Melvin Pro | no (headphone band) | fits | fits |
+| Mk. II, Mega Melvin | no (different size) | no | no |
+
+Checked by placing each bot in the helmet and in the saucer and shuttle seats and measuring any overlap: every regular bot matches Melvin exactly.
+
+## Previews
+
+`previews/` has a labelled render of each new bot ("3D design preview, printed to order in PLA"). These are used as product images until real prints are photographed.
+
+## Run it
+
+```bash
+pip install manifold3d trimesh numpy matplotlib
+python3 crew.py            # the whole crew
+python3 crew.py zed mega   # just some
+```
+
+Above 2.5x, Mega Melvin no longer fits the Prusa MK4S (22 cm build height), so the script splits him at the neck and adds two pegs (0.10 mm gap, from the boot fit test).
