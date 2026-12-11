@@ -10,8 +10,8 @@
 
 | File | What it is |
 | --- | --- |
-| `gablaxy_shuttle.stl` | 240 × 196 × 80 mm, at print size (print at 100%). Two sets of exact-size boot pockets (0.00 mm gap) for a press fit. |
-| `shuttle.py` | The generator. Change `CLEAR` for the boot gap, `SEATS` for the pocket positions. |
+| `gablaxy_shuttle.stl` | 180 × 160 × 68 mm, at print size (print at 100%). Two sets of exact-size boot pockets (0.00 mm gap) for a press fit. |
+| `shuttle.py` | The generator. `SCALE` sets the size (0.75 now, 1.0 is the original 240 mm), `CLEAR` the boot gap, `SEATS` the pocket positions. |
 
 ## Design
 
@@ -22,8 +22,9 @@
 
 ## Printing
 
-- It is the largest size that prints in one piece on the Prusa MK4S. In PrusaSlicer, rotate it so the nose points left or right, so the 240 mm length runs along the 250 mm side of the bed.
+- The first version was 240 mm long, too big to sit comfortably on the MK4S bed. It is now 75% of that (180 × 160 mm), which fits with room to spare in any direction.
+- Only the length, the wingspan and the tail shrink. The deck width, the deck height and the boot pockets stay true size, so Melvin and Marvella still fit.
 - Flat on the bed, no supports: every shape narrows going up, the wings have chamfered edges, and the nozzle holes are diamonds.
-- About 120 to 150 g at 15% infill, about 10 to 14 hours.
+- About 70 to 90 g at 15% infill, about 6 to 8 hours.
 - The wing tips are thin, so use glue stick, and a brim if they lift.
 - The boot pocket size comes from the [boot fit test](../boot-fit-test/): 0.00 mm was a perfect fit.

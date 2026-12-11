@@ -1,6 +1,6 @@
 """Gablaxy Shuttle: a big swept-wing starship for Mini Melvin and Mini Marvella.
-Print size in mm (no scaling). 236 x 196 mm footprint: fits the MK4S bed (250 x 210)
-with the nose pointing left/right. Flat bottom, no supports: every shape narrows going
+Print size in mm (print at 100%). SCALE sets the size: at 0.75 it is 180 x 160 x 68 mm,
+with the deck and boot pockets kept at true size so the bots still fit. Flat bottom, no supports: every shape narrows going
 up, wing edges are chamfered, the upper engine has a pointed (45 deg) underside,
 nozzle holes are diamonds. Two sets of boot pockets on the spine (same as the saucer,
 for bots printed at 85%), bots ride one behind the other facing the nose."""
@@ -15,7 +15,9 @@ BOOT_W, BOOT_D, BOOT_R = 11.9, 17.0, 2.1       # Melvin's boot at 85 %
 BOOT_X, BOOT_Y = 7.65, -1.28
 POCKET_DEPTH, CLEAR = 3.5, 0.0
 DECK = 30.0
-SEATS = [-22.0, 40.0]                           # bot centres along the spine (nose is -Y)
+SEATS = [-22.0, 40.0]                           # bot centres along the spine at full size (nose is -Y)
+SCALE = 0.75     # shrinks length, wingspan and the tail; the deck width, deck height and boot pockets stay true size
+FUSE_HALF = 25.0 # half-width of the fuselage, never scaled
 
 
 def section(y, hw_b, hw_t, h):
@@ -95,15 +97,26 @@ def build():
         body = body - diamond_hole(sx * 13, 10 * np.cos(np.radians(22.5)), 6.5)
     body = body - diamond_hole(0, 22, 6, 10)
 
+    # ---- shrink: length (y), wings beyond the fuselage (x) and everything above the deck (z)
+    k = SCALE
+    def warp(v):
+        x, y, z = v
+        ax = abs(x)
+        x2 = (ax if ax <= FUSE_HALF else FUSE_HALF + k * (ax - FUSE_HALF)) * (1 if x >= 0 else -1)
+        z2 = z if z <= DECK else DECK + k * (z - DECK)
+        return [x2, y * k, z2]
+    body = body.warp(warp)
+
     # ---- boot pockets on the spine
     w, d, r = BOOT_W + 2 * CLEAR, BOOT_D + 2 * CLEAR, BOOT_R + CLEAR
-    for yc in SEATS:
+    for yc in [y * k for y in SEATS]:
         for sx in (-1, 1):
             body = body - rounded_rect(w, d, r).extrude(POCKET_DEPTH + 1).translate([sx * BOOT_X, yc + BOOT_Y, DECK - POCKET_DEPTH])
 
     # ---- name on the wings
-    body = body - text_top("GABLAXY", 9, -52, 68, 4.6, 0.6)
-    body = body - text_top("G-01", 9, 52, 68, 4.6, 0.6)
+    wx = FUSE_HALF + k * (52 - FUSE_HALF)
+    body = body - text_top("GABLAXY", 9 * k, -wx, 68 * k, 4.6, 0.6)
+    body = body - text_top("G-01", 9 * k, wx, 68 * k, 4.6, 0.6)
     return body ^ Manifold.cube([400, 400, 400]).translate([-200, -200, 0])
 
 
