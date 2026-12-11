@@ -85,12 +85,24 @@ It's a product (`build-your-own-bot`) on its own template, with a Custom liquid 
 
 ## Print Lab
 
-A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pages/print-lab), linked in the header. Visitors pick Melvin or Marvella, a filament colour and gear (the mecha helmet, the saucer or the shuttle), then watch a virtual Prusa bed print it layer by layer and put it together. **Add bot to cart** adds a real $4 Plastic Melvin in that colour, with the choices attached to the order. Gear is shown as coming soon.
+A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pages/print-lab), linked in the header. Visitors pick one of the nine crew bots, a filament colour and gear (the mecha helmet, the saucer or the shuttle), then watch a virtual Prusa bed print it layer by layer and put it together. **Add bot to cart** adds that bot's own product in the chosen colour, printed to order. Gear is shown as coming soon.
 
-- `sections/print-lab.liquid`: markup, styles and editable copy; the filament swatches come from the chosen product's colour variants.
-- `assets/print-lab.js`: the game, built with three.js (`assets/print-lab-three.min.js`, r128) and the cart AJAX API.
-- `assets/print-lab-model-*.js`: the real STLs, simplified and packed as small base64 meshes.
-- `templates/page.print-lab.json`: the page template.
+| Bot | Product | Price | Helmet | Saucer and shuttle |
+| --- | --- | --- | --- | --- |
+| Melvin | Plastic Melvin the Prototype | $4 | yes | yes |
+| Marvella | Plastic Marvella the Merry Bot | $4 | yes | yes |
+| Mindi | Plastic Mindi the Anxious Bot | $4 | yes | yes |
+| Murt | Plastic Murt the Mad Bot | $4 | yes | yes |
+| Zed | Plastic Zed the Sleepy Bot | $4 | yes | yes |
+| Luma | Plastic Luma the Loving Bot | $4 | yes | yes |
+| Melvin Pro | Plastic Melvin Pro the Enhanced Grump | $4 | no, headphones | yes |
+| Mk. II | Plastic Melvin Mk. II | $2 | no, too tiny | no |
+| Mega Melvin | Plastic Mega Melvin the Grandly Disappointed Bot | $25 | no, too big | no |
+
+- `sections/print-lab.liquid`: markup, styles and editable copy. Each bot is a block in the theme editor (name, mood, product, 3D model, which gear fits); the filament swatches come from that bot's product colour variants.
+- `assets/print-lab.js`: the game, built with three.js (`assets/print-lab-three.min.js`, r128) and the cart AJAX API. Models load only when a bot is picked. Link straight to a bot with `?bot=mega` (or `mk2`, `pro`, `luma`, …).
+- `assets/print-lab-model-*.js`: the real STLs from `3d-models/`, simplified and packed as small base64 meshes.
+- `templates/page.print-lab.json`: the page template with the nine bot blocks.
 
 ## Skills on display
 

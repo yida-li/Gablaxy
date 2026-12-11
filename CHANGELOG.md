@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — The whole crew in the Print Lab and the store
+
+- Seven new printable bots in `3d-models/crew/`: Mindi, Murt, Zed, Luma, Melvin Pro, the tiny Mk. II and the armoured Mega Melvin (2x Melvin, one piece). All support-free, with 3D design previews.
+- Eight new made-to-order products in The Crew, eight PLA colours each: Marvella, Mindi, Murt, Zed, Luma and Melvin Pro at $4, Mk. II at $2, Mega Melvin at $25. Photos are labelled 3D design previews until real prints exist (Marvella's are real).
+- The Print Lab now has all nine bots, each adding its own product. The helmet and rides grey out for bots they don't fit (Mk. II, Mega Melvin, Melvin Pro's helmet).
+
 ## 2026-12-11 — Print Lab and gear for the crew
 
 - New **Print Lab** page in the header: a 3D printer game where you pick Melvin or Marvella, a colour and gear, watch it print layer by layer, then add the bot to the cart.
