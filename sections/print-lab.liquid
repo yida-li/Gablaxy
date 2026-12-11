@@ -115,7 +115,8 @@
       "cartUrl": {{ routes.cart_url | json }},
       "gearNote": {{ section.settings.gear_note | json }},
       "models": {
-        {%- for m in "melvin,marvella,mk2,pro,mega,luma,mindi,murt,zed,helmet,saucer,shuttle" | split: "," -%}
+        {%- assign pl_models = 'melvin,marvella,mk2,pro,mega,luma,mindi,murt,zed,helmet,saucer,shuttle' | split: ',' -%}
+        {%- for m in pl_models -%}
           {%- assign asset = 'print-lab-model-' | append: m | append: '.js' -%}
           {{ m | json }}: {{ asset | asset_url | json }}{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
