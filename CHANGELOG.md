@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — Print Lab and gear for the crew
+
+- New **Print Lab** page in the header: a 3D printer game where you pick Melvin or Marvella, a colour and gear, watch it print layer by layer, then add the bot to the cart.
+- Marvella v3 printed successfully: closed happy eyes, smile and cheeks.
+- New gear: Melvin's saucer, the mecha helmet (Version C, thick fins) and the Gablaxy Shuttle G-01 (180 mm).
+- Boot fit test: 0.00 mm pockets are a perfect fit, now used on the saucer and the shuttle.
+
 ## 2026-11-29 — Synced with the live theme
 
 - Brought GitHub up to date with the live Shopify theme (Gablaxy — Mission Control), file by file, verified against Shopify's own checksums.

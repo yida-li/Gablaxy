@@ -83,10 +83,20 @@ The store has a **Build Your Own** page (linked in the header): visitors name th
 
 It's a product (`build-your-own-bot`) on its own template, with a Custom liquid block that renders Shopify's built-in contact form, styled to match Mission Control.
 
+## Print Lab
+
+A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pages/print-lab), linked in the header. Visitors pick Melvin or Marvella, a filament colour and gear (the mecha helmet, the saucer or the shuttle), then watch a virtual Prusa bed print it layer by layer and put it together. **Add bot to cart** adds a real $4 Plastic Melvin in that colour, with the choices attached to the order. Gear is shown as coming soon.
+
+- `sections/print-lab.liquid`: markup, styles and editable copy; the filament swatches come from the chosen product's colour variants.
+- `assets/print-lab.js`: the game, built with three.js (`assets/print-lab-three.min.js`, r128) and the cart AJAX API.
+- `assets/print-lab-model-*.js`: the real STLs, simplified and packed as small base64 meshes.
+- `templates/page.print-lab.json`: the page template.
+
 ## Skills on display
 
 - Shopify theme development: Liquid, section and block schemas, JSON templates, theme settings and color schemes
 - Shopify Admin GraphQL API
+- JavaScript and WebGL (three.js), Shopify cart AJAX API
 - Responsive CSS, accessibility (contrast, focus states, reduced motion)
 - Design systems and UI design
 - Git and GitHub workflow
@@ -99,7 +109,7 @@ It's a product (`build-your-own-bot`) on its own template, with a Custom liquid 
 assets/      CSS and JS (mission-control.css is the redesign layer)
 config/      Theme settings: colors, fonts, cards, buttons
 layout/      theme.liquid wrapper
-sections/    Page sections, including crew-manifest.liquid
+sections/    Page sections, including crew-manifest.liquid and print-lab.liquid
 snippets/    Reusable Liquid pieces
 templates/   JSON templates for each page type
 locales/     Translations
