@@ -1,0 +1,348 @@
+/* Gablaxy Print Lab: pick a bot, filament and gear, print it layer by layer, add the bot to the cart.
+   Markup and config: sections/print-lab.liquid. Needs THREE (r128) and THREE.OrbitControls. */
+(function () {
+  const root = document.querySelector('[data-print-lab]');
+  if (!root || !window.THREE) return;
+  const $ = (k) => root.querySelector(`[data-pl="${k}"]`);
+  const cfg = JSON.parse($('config').textContent);
+
+  const HEX = { Black: '#1d1d22', Yellow: '#f2c51d', Red: '#d0283a', Pink: '#ff4fa3', Blue: '#2f76d8', Teal: '#17a596', White: '#f1f1ec', Orange: '#f2801d', Silver: '#b8bfc8', Gold: '#d6a63a', Green: '#3aa94a', Purple: '#7b4bc4', Grey: '#8a9099', Gray: '#8a9099' };
+  const variants = cfg.variants.filter((v) => v.available && HEX[v.color]);
+  const COLS = variants.length ? variants.map((v) => [v.color, HEX[v.color]]) : Object.entries(HEX).slice(0, 8);
+  const BOTS = [['melvin', 'Melvin', 'Grumpy, frowning'], ['marvella', 'Marvella', 'Happy, smiling']];
+  const RIDES = [['none', 'No ride', ''], ['saucer', 'Saucer', '72 mm'], ['shuttle', 'Shuttle', '180 mm']];
+  const GRAMS = { melvin: 22.8, marvella: 22.4, helmet: 19, saucer: 22.5, shuttle: 96.7 };
+  const HELMET_Z = 40.29;
+  const SEAT = { saucer: [0, 0, 12.5], shuttle: [0, -16.5, 26.5] };
+  const first = (n) => (COLS.find((c) => c[0] === n) || COLS[0])[0];
+  const st = { bot: 'marvella', col: first('Pink'), helm: true, ride: 'saucer', gcol: first('Teal') };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+  let anim = null;
+
+  /* ---------- panel ---------- */
+  const opt = (k, v, t, s) => `<button type="button" class="print-lab__opt" data-k="${k}" data-v="${v}" aria-pressed="${st[k] === v}">${t}${s ? `<small>${s}</small>` : ''}</button>`;
+  $('bots').innerHTML = BOTS.map((b) => opt('bot', ...b)).join('');
+  $('rides').innerHTML = RIDES.map((r) => opt('ride', ...r)).join('');
+  const sws = (k) => COLS.map(([n, h]) => `<button type="button" class="print-lab__sw" data-k="${k}" data-v="${n}" style="background:${h}" aria-label="${n}" aria-pressed="${st[k] === n}"></button>`).join('');
+  $('cols').innerHTML = sws('col');
+  $('gcols').innerHTML = sws('gcol');
+  $('helm').checked = st.helm;
+  root.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
+    if (busy) return;
+    st[b.dataset.k] = b.dataset.v;
+    sync();
+    layout();
+  }));
+  $('helm').addEventListener('change', (e) => {
+    if (busy) { e.target.checked = st.helm; return; }
+    st.helm = e.target.checked;
+    sync();
+    layout();
+  });
+  const parts = () => [st.bot, ...(st.helm ? ['helmet'] : []), ...(st.ride !== 'none' ? [st.ride] : [])];
+  const hasGear = () => st.helm || st.ride !== 'none';
+  function sync() {
+    root.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v));
+    $('cn').textContent = st.col;
+    $('gn').textContent = st.gcol;
+    $('gearcol').hidden = !hasGear();
+    const g = parts().reduce((a, p) => a + GRAMS[p], 0);
+    const m = Math.round(g * 7);
+    $('grams').textContent = `About ${Math.round(g)} g of PLA`;
+    $('time').textContent = `Real print: about ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+  }
+
+  /* ---------- 3D ---------- */
+  const box = $('chamber');
+  const R = new THREE.WebGLRenderer({ antialias: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.localClippingEnabled = true;
+  box.prepend(R.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#05080D');
+  const cam = new THREE.PerspectiveCamera(36, 1, 1, 3000);
+  cam.up.set(0, 0, 1);
+  cam.position.set(230, -330, 240);
+  const ctl = new THREE.OrbitControls(cam, R.domElement);
+  ctl.target.set(0, 0, 40);
+  ctl.enableDamping = true;
+  ctl.enableZoom = false;
+  ctl.minDistance = 140;
+  ctl.maxDistance = 700;
+  ctl.maxPolarAngle = Math.PI * 0.49;
+  ctl.autoRotateSpeed = 0.8;
+  scene.add(new THREE.HemisphereLight('#dff2ff', '#203040', 0.75));
+  const sun = new THREE.DirectionalLight('#ffffff', 0.9);
+  sun.position.set(-150, -200, 300);
+  scene.add(sun);
+  const rim = new THREE.DirectionalLight('#7ff0ea', 0.3);
+  rim.position.set(200, 180, 120);
+  scene.add(rim);
+
+  // bed (250 x 210 mm) with a grid
+  const cv = document.createElement('canvas');
+  cv.width = 1000;
+  cv.height = 840;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#22262c';
+  c.fillRect(0, 0, 1000, 840);
+  c.strokeStyle = 'rgba(255,255,255,.09)';
+  c.lineWidth = 2;
+  for (let x = 0; x <= 1000; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 840); c.stroke(); }
+  for (let y = 0; y <= 840; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(1000, y); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.35)';
+  c.font = '700 34px sans-serif';
+  c.fillText('GABLAXY PRINT LAB', 30, 815);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(250, 210, 3), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cv), roughness: 0.8 }));
+  bed.position.z = -1.5;
+  scene.add(bed);
+  // frame, gantry and hotend
+  const metal = new THREE.MeshStandardMaterial({ color: '#3a4656', roughness: 0.5, metalness: 0.4 });
+  const orange = new THREE.MeshStandardMaterial({ color: '#ff6b2c', roughness: 0.6 });
+  for (const sx of [-1, 1]) {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(14, 24, 250), metal);
+    p.position.set(sx * 150, 40, 125);
+    scene.add(p);
+  }
+  const top = new THREE.Mesh(new THREE.BoxGeometry(314, 24, 16), metal);
+  top.position.set(0, 40, 258);
+  scene.add(top);
+  const gantry = new THREE.Group();
+  scene.add(gantry);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(300, 10, 10), metal);
+  rail.position.set(0, 40, 22);
+  gantry.add(rail);
+  const head = new THREE.Group();
+  gantry.add(head);
+  const hb = new THREE.Mesh(new THREE.BoxGeometry(24, 22, 24), orange);
+  hb.position.set(0, 0, 20);
+  head.add(hb);
+  const noz = new THREE.Mesh(new THREE.ConeGeometry(3, 8, 16), new THREE.MeshStandardMaterial({ color: '#d9b36b', metalness: 0.8, roughness: 0.3 }));
+  noz.rotation.x = -Math.PI / 2;
+  noz.position.z = 5;
+  head.add(noz);
+  const tip = new THREE.PointLight('#ff8a5c', 0, 60);
+  tip.position.z = 2;
+  head.add(tip);
+
+  // models
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);
+  const geo = {};
+  const objs = {};
+  function parse(buf) {
+    const dv = new DataView(buf);
+    const nv = dv.getUint32(0, true);
+    const nt = dv.getUint32(4, true);
+    const q = new Int16Array(buf, 8, nv * 3);
+    const p = new Float32Array(nv * 3);
+    for (let i = 0; i < p.length; i++) p[i] = q[i] * 0.01;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, 8 + nv * 6, nt * 3), 1));
+    g.computeVertexNormals();
+    g.computeBoundingBox();
+    return g;
+  }
+  const hex = (n) => (COLS.find((x) => x[0] === n) || COLS[0])[1];
+  function make(name) {
+    const grp = new THREE.Group();
+    const front = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.45, metalness: 0.05, flatShading: true, clippingPlanes: [plane] });
+    const back = new THREE.MeshBasicMaterial({ color: '#ffb08a', side: THREE.BackSide, clippingPlanes: [plane] });
+    grp.add(new THREE.Mesh(geo[name], back), new THREE.Mesh(geo[name], front));
+    grp.userData = { front, back };
+    scene.add(grp);
+    return grp;
+  }
+  const PLACE = {
+    solo: { bot: [0, 0] },
+    helm: { bot: [-38, 0], helmet: [40, 0] },
+    saucer: { saucer: [-50, 0], bot: [40, 0] },
+    saucerhelm: { saucer: [-70, 0], bot: [0, 0], helmet: [66, 0] },
+    shuttle: { shuttle: [-38, 0], bot: [86, -45] },
+    shuttlehelm: { shuttle: [-38, 0], bot: [86, -45], helmet: [86, 48] },
+  };
+  const height = () => Math.max(...parts().map((p) => (geo[p] ? geo[p].boundingBox.max.z : 0)));
+  function layout() {
+    const place = PLACE[st.ride === 'none' ? (st.helm ? 'helm' : 'solo') : st.ride + (st.helm ? 'helm' : '')];
+    for (const n in objs) objs[n].visible = false;
+    for (const p of parts()) {
+      const o = objs[p];
+      if (!o) continue;
+      const k = p === 'melvin' || p === 'marvella' ? 'bot' : p;
+      o.visible = true;
+      o.position.set(place[k][0], place[k][1], 0);
+      const col = new THREE.Color(hex(k === 'bot' ? st.col : st.gcol));
+      o.userData.front.color.copy(col);
+      o.userData.back.color.copy(col.clone().lerp(new THREE.Color('#ffd0a0'), 0.55));
+    }
+    plane.constant = 1e4;
+    $('order').hidden = true;
+    $('added').hidden = true;
+    $('lt').textContent = Math.round(height() / 0.15);
+    $('ly').textContent = 0;
+    $('bar').style.width = '0';
+    $('phase').textContent = 'Ready to print';
+    gantry.position.z = height() + 30;
+    ctl.autoRotate = !reduce;
+  }
+
+  /* ---------- print + assemble ---------- */
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  function run(steps, done) {
+    let i = 0;
+    let t0 = performance.now();
+    anim = (now) => {
+      const s = steps[i];
+      const t = Math.min(1, (now - t0) / s.ms);
+      s.f(t);
+      if (t >= 1) {
+        i++;
+        t0 = now;
+        if (i >= steps.length) { anim = null; done(); }
+      }
+    };
+  }
+  $('go').addEventListener('click', () => {
+    if (busy || !objs[st.bot]) return;
+    busy = true;
+    $('go').disabled = true;
+    $('order').hidden = true;
+    ctl.autoRotate = false;
+    const H = height();
+    const L = Math.round(H / 0.15);
+    const bb = new THREE.Box3();
+    parts().forEach((p) => bb.expandByObject(objs[p]));
+    const bot = objs[st.bot];
+    const helm = st.helm ? objs.helmet : null;
+    const ride = st.ride !== 'none' ? objs[st.ride] : null;
+    const b0 = bot.position.clone();
+    const h0 = helm && helm.position.clone();
+    const target = ride ? new THREE.Vector3(ride.position.x + SEAT[st.ride][0], ride.position.y + SEAT[st.ride][1], SEAT[st.ride][2]) : b0.clone();
+    const steps = [
+      { ms: reduce ? 1 : 1400, f: (t) => { $('phase').textContent = 'Heating up'; $('nz').textContent = Math.round(25 + 190 * t); $('bd').textContent = Math.round(25 + 35 * t); plane.constant = 0; } },
+      { ms: reduce ? 1 : Math.min(16000, 6000 + H * 80), f: (t) => {
+        const z = H * t;
+        plane.constant = z;
+        $('phase').textContent = 'Printing';
+        $('ly').textContent = Math.round(L * t);
+        $('bar').style.width = `${t * 100}%`;
+        $('eta').textContent = `${Math.round(t * 100)}%`;
+        gantry.position.z = z;
+        const u = t * L * 0.9;
+        head.position.x = bb.min.x + (bb.max.x - bb.min.x) * (0.5 + 0.5 * Math.sin(u * 2.1));
+        head.position.y = bb.min.y + (bb.max.y - bb.min.y) * (0.5 + 0.5 * Math.sin(u * 0.37));
+        rail.position.y = head.position.y;
+        tip.intensity = 1.4;
+      } },
+      { ms: reduce ? 1 : 700, f: (t) => { plane.constant = 1e4; tip.intensity = 0; gantry.position.z = H + 30 + 60 * ease(t); head.position.set(0, 0, 0); rail.position.y = 40; $('phase').textContent = 'Done printing'; $('nz').textContent = Math.round(215 - 120 * t); } },
+    ];
+    if (ride || helm) {
+      steps.push({ ms: reduce ? 1 : 1200, f: (t) => { $('phase').textContent = 'Assembling'; bot.position.lerpVectors(b0, target, ease(t)); bot.position.z += Math.sin(Math.PI * t) * 45; } });
+    }
+    if (helm) {
+      steps.push({ ms: reduce ? 1 : 1200, f: (t) => { const e = ease(t); helm.position.set(h0.x + (target.x - h0.x) * e, h0.y + (target.y - h0.y) * e, (target.z + HELMET_Z) * e + Math.sin(Math.PI * t) * 60); } });
+    }
+    run(steps, () => {
+      busy = false;
+      $('go').disabled = false;
+      $('go').textContent = 'Print again';
+      $('phase').textContent = 'Ready';
+      $('eta').textContent = '';
+      ctl.target.set(target.x, target.y, 40);
+      ctl.autoRotate = !reduce;
+      showOrder();
+    });
+  });
+
+  const variant = () => variants.find((v) => v.color === st.col);
+  const botName = () => (st.bot === 'melvin' ? 'Melvin' : 'Marvella');
+  function showOrder() {
+    const v = variant();
+    const rows = [['Bot', botName()], ['Filament', st.col]];
+    if (st.helm) rows.push(['Helmet', `Mecha · ${cfg.gearNote}`]);
+    if (st.ride !== 'none') rows.push(['Ride', `${RIDES.find((r) => r[0] === st.ride)[1]} · ${cfg.gearNote}`]);
+    rows.push(['Price', v ? `<span class="print-lab__price">${v.price}</span>` : 'Not available']);
+    $('sum').innerHTML = rows.map(([k, val]) => `<dt>${k}</dt><dd>${val}</dd>`).join('');
+    $('cart').disabled = !v;
+    $('order').hidden = false;
+    $('added').hidden = true;
+    $('order').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+  $('cart').addEventListener('click', async () => {
+    const v = variant();
+    if (!v) return;
+    const msg = $('added');
+    $('cart').disabled = true;
+    try {
+      const r = await fetch(cfg.cartAdd, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: { Bot: botName(), 'Made in': 'Print Lab' } }] }),
+      });
+      if (!r.ok) throw new Error((await r.json()).description || 'Could not add to cart');
+      const cart = await (await fetch(`${cfg.cartUrl}.js`)).json();
+      document.querySelectorAll('.cart-count-bubble span[aria-hidden="true"]').forEach((s) => { s.textContent = cart.item_count; });
+      msg.innerHTML = `${botName()} in ${st.col} is in your cart. <a href="${cfg.cartUrl}">View cart</a>`;
+    } catch (e) {
+      msg.textContent = `${e.message}. Please try again.`;
+    }
+    msg.hidden = false;
+    $('cart').disabled = false;
+  });
+  $('again').addEventListener('click', () => { if (!busy) layout(); });
+
+  /* ---------- loop + load ---------- */
+  function size() {
+    const w = box.clientWidth;
+    const h = box.clientHeight;
+    R.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(box);
+  let visible = true;
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(box);
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (anim) anim(now);
+    if (!visible && !anim) return;
+    ctl.update();
+    R.render(scene, cam);
+  }
+  const names = Object.keys(cfg.models);
+  const total = 504000;
+  let got = 0;
+  Promise.all(names.map((n) => fetch(cfg.models[n]).then(async (r) => {
+    if (!r.ok) throw new Error(n);
+    const rd = r.body.getReader();
+    const chunks = [];
+    let len = 0;
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      chunks.push(value);
+      len += value.length;
+      got += value.length;
+      $('lp').textContent = `${Math.min(99, Math.round((got / total) * 100))}%`;
+    }
+    const raw = new Uint8Array(len);
+    let o = 0;
+    for (const ch of chunks) { raw.set(ch, o); o += ch.length; }
+    const text = new TextDecoder().decode(raw);
+    const b = atob(text.slice(text.indexOf('"') + 1, text.lastIndexOf('"')));
+    const all = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) all[i] = b.charCodeAt(i);
+    geo[n] = parse(all.buffer);
+    objs[n] = make(n);
+  }))).then(() => {
+    $('load').hidden = true;
+    sync();
+    layout();
+  }).catch(() => {
+    $('load').textContent = 'The printer could not load its models. Try refreshing.';
+  });
+  sync();
+  size();
+  requestAnimationFrame(tick);
+})();

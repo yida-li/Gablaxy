@@ -1,0 +1,152 @@
+{% comment %}
+  Gablaxy Print Lab: a small 3D printer game.
+  Buyers pick a bot, a filament and gear, watch a virtual printer build it layer by layer,
+  then add the bot to the cart. The filament swatches come from the chosen product's variants,
+  so only colours that can really be ordered are shown.
+  Logic: assets/print-lab.js. 3D: assets/print-lab-three.min.js (three.js r128) and
+  assets/print-lab-orbit-controls.js. Models: assets/print-lab-model-*.js (base64 meshes).
+{% endcomment %}
+
+{%- assign pl_product = section.settings.product -%}
+
+<style>
+  .print-lab{--pl-void:#070A10;--pl-hull:#0F1520;--pl-panel:#172031;--pl-line:rgba(230,237,245,.14);--pl-ink:#E6EDF5;--pl-mute:rgba(230,237,245,.72);--pl-signal:#3FE0D8;--pl-signal-ink:#04161A;--pl-hot:#FF8A5C;
+    background:var(--pl-void);color:var(--pl-ink);padding:{{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px}
+  .print-lab [hidden]{display:none!important}
+  .print-lab__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.8rem 2.4rem;margin-bottom:2rem}
+  .print-lab__top h1{margin:0}
+  .print-lab__intro{margin:0;color:var(--pl-mute);max-width:46ch}
+  .print-lab__intro p{margin:0}
+  .print-lab__grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+  .print-lab__chamber{position:relative;background:#05080D;border:1px solid var(--pl-line);border-radius:.6rem;overflow:hidden;aspect-ratio:4/3.3}
+  .print-lab__chamber canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .print-lab__hud{position:absolute;left:1.4rem;right:1.4rem;bottom:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;font-family:var(--mc-mono,monospace);font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pl-mute);pointer-events:none;font-variant-numeric:tabular-nums}
+  .print-lab__hud b{color:var(--pl-ink);font-weight:400}
+  .print-lab__bar{position:absolute;left:0;bottom:0;height:3px;background:var(--pl-signal);width:0}
+  .print-lab__phase{position:absolute;top:1.2rem;left:1.4rem;font-family:var(--mc-mono,monospace);font-size:1.25rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pl-signal);background:rgba(7,10,16,.8);padding:.4rem 1rem;border-radius:4px}
+  .print-lab__load{position:absolute;inset:0;display:grid;place-items:center;color:var(--pl-mute);font-family:var(--mc-mono,monospace);font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase}
+  .print-lab__panel{background:var(--pl-hull);border:1px solid var(--pl-line);border-radius:.6rem;padding:2rem}
+  .print-lab__step{margin:0 0 1.8rem;border:0;padding:0}
+  .print-lab__step h2,.print-lab__step legend{font-size:1.7rem;margin:0 0 .8rem;padding:0;font-family:var(--font-heading-family);font-weight:700;letter-spacing:0}
+  .print-lab__step h2 span{color:var(--pl-mute);font-family:var(--mc-mono,monospace);font-weight:400;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;margin-left:.6rem}
+  .print-lab__opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .print-lab__opts--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .print-lab__opt{appearance:none;font:inherit;font-size:1.5rem;color:var(--pl-ink);background:var(--pl-panel);border:1px solid var(--pl-line);border-radius:4px;padding:1rem;text-align:left;cursor:pointer;min-height:44px;line-height:1.3}
+  .print-lab__opt small{display:block;color:var(--pl-mute);font-size:1.2rem;font-family:var(--mc-mono,monospace);letter-spacing:.04em}
+  .print-lab__opt[aria-pressed=true]{border-color:var(--pl-signal);box-shadow:inset 0 0 0 1px var(--pl-signal)}
+  .print-lab__sws{display:flex;flex-wrap:wrap;gap:.8rem}
+  .print-lab__sw{appearance:none;width:36px;height:36px;border-radius:50%;border:2px solid rgba(230,237,245,.25);cursor:pointer;padding:0}
+  .print-lab__sw[aria-pressed=true]{border-color:var(--pl-void);box-shadow:0 0 0 2px var(--pl-signal)}
+  .print-lab__opt:focus-visible,.print-lab__sw:focus-visible,.print-lab__btn:focus-visible{outline:2px solid var(--pl-signal);outline-offset:3px}
+  .print-lab__check{display:flex;gap:1rem;align-items:center;cursor:pointer;min-height:44px;font-size:1.5rem;margin-bottom:.6rem}
+  .print-lab__check input{width:20px;height:20px;accent-color:var(--pl-signal)}
+  .print-lab__btn{appearance:none;width:100%;font:inherit;font-weight:600;font-size:1.6rem;color:var(--pl-signal-ink);background:var(--pl-signal);border:0;border-radius:4px;padding:1.4rem;cursor:pointer;min-height:48px;transition:box-shadow .25s cubic-bezier(.22,1,.36,1)}
+  .print-lab__btn:hover{box-shadow:0 0 18px rgba(63,224,216,.35)}
+  .print-lab__btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+  .print-lab__btn--alt{background:transparent;color:var(--pl-ink);border:1px solid var(--pl-ink);margin-top:.8rem}
+  .print-lab__meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;color:var(--pl-mute);font-family:var(--mc-mono,monospace);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin:1rem 0 0}
+  .print-lab__order{margin-top:1.8rem;border-top:1px solid var(--pl-line);padding-top:1.6rem}
+  .print-lab__order h2{font-size:2rem;margin:0 0 1rem}
+  .print-lab__order dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.4rem;margin:0 0 1.4rem;font-size:1.45rem}
+  .print-lab__order dt{color:var(--pl-mute)}
+  .print-lab__order dd{margin:0}
+  .print-lab__price{font-family:var(--mc-mono,monospace)}
+  .print-lab__note{font-size:1.3rem;color:var(--pl-mute);margin:1.2rem 0 0}
+  .print-lab__note p{margin:0}
+  .print-lab__msg{border:1px solid var(--pl-signal);border-radius:4px;padding:1rem 1.2rem;font-size:1.4rem;margin-top:1rem}
+  .print-lab__msg a{color:var(--pl-signal)}
+  @media (max-width:860px){.print-lab__grid{grid-template-columns:minmax(0,1fr)}.print-lab__chamber{aspect-ratio:1/1}}
+</style>
+
+<section class="print-lab" aria-labelledby="PrintLabHeading-{{ section.id }}" data-print-lab>
+  <div class="page-width">
+    <div class="print-lab__top">
+      <h1 id="PrintLabHeading-{{ section.id }}" class="h1">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.intro != blank -%}
+        <div class="print-lab__intro rte">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="print-lab__grid">
+      <div class="print-lab__chamber" data-pl="chamber">
+        <div class="print-lab__load" data-pl="load">Loading the printer… <span data-pl="lp">0%</span></div>
+        <div class="print-lab__phase" data-pl="phase" aria-live="polite">Ready to print</div>
+        <div class="print-lab__hud" aria-hidden="true">
+          <span>Layer <b data-pl="ly">0</b> / <b data-pl="lt">0</b></span>
+          <span>Nozzle <b data-pl="nz">25</b> °C</span>
+          <span>Bed <b data-pl="bd">25</b> °C</span>
+          <span data-pl="eta"></span>
+        </div>
+        <div class="print-lab__bar" data-pl="bar"></div>
+      </div>
+
+      <div class="print-lab__panel">
+        <div class="print-lab__step"><h2>1. Bot</h2><div class="print-lab__opts" data-pl="bots"></div></div>
+        <div class="print-lab__step"><h2>2. Filament <span data-pl="cn"></span></h2><div class="print-lab__sws" data-pl="cols"></div></div>
+        <div class="print-lab__step"><h2>3. Gear</h2>
+          <label class="print-lab__check"><input type="checkbox" data-pl="helm"> Mecha helmet</label>
+          <div class="print-lab__opts print-lab__opts--3" data-pl="rides"></div>
+        </div>
+        <div class="print-lab__step" data-pl="gearcol"><h2>Gear filament <span data-pl="gn"></span></h2><div class="print-lab__sws" data-pl="gcols"></div></div>
+        <button type="button" class="print-lab__btn" data-pl="go">Print it</button>
+        <div class="print-lab__meta"><span data-pl="grams"></span><span data-pl="time"></span></div>
+
+        <div class="print-lab__order" data-pl="order" hidden>
+          <h2>Your bot is ready</h2>
+          <dl data-pl="sum"></dl>
+          <button type="button" class="print-lab__btn" data-pl="cart">Add bot to cart</button>
+          <button type="button" class="print-lab__btn print-lab__btn--alt" data-pl="again">Print another</button>
+          <div class="print-lab__msg" data-pl="added" role="status" hidden></div>
+        </div>
+
+        {%- if section.settings.note != blank -%}
+          <div class="print-lab__note rte">{{ section.settings.note }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-pl="config">
+    {
+      "cartAdd": {{ routes.cart_add_url | append: '.js' | json }},
+      "cartUrl": {{ routes.cart_url | json }},
+      "gearNote": {{ section.settings.gear_note | json }},
+      "models": {
+        "melvin": {{ 'print-lab-model-melvin.js' | asset_url | json }},
+        "marvella": {{ 'print-lab-model-marvella.js' | asset_url | json }},
+        "helmet": {{ 'print-lab-model-helmet.js' | asset_url | json }},
+        "saucer": {{ 'print-lab-model-saucer.js' | asset_url | json }},
+        "shuttle": {{ 'print-lab-model-shuttle.js' | asset_url | json }}
+      },
+      "variants": [
+        {%- if pl_product != blank -%}
+          {%- for v in pl_product.variants -%}
+            {"id": {{ v.id }}, "color": {{ v.option1 | json }}, "available": {{ v.available | json }}, "price": {{ v.price | money | json }}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        {%- endif -%}
+      ]
+    }
+  </script>
+</section>
+
+<script src="{{ 'print-lab-three.min.js' | asset_url }}" defer></script>
+<script src="{{ 'print-lab-orbit-controls.js' | asset_url }}" defer></script>
+<script src="{{ 'print-lab.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Print lab",
+  "tag": "div",
+  "class": "section-print-lab",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gablaxy Print Lab" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Pick a bot, a filament and some gear. The printer builds it layer by layer, just like the one on Earth that makes the real crew.</p>" },
+    { "type": "product", "id": "product", "label": "Bot product", "info": "The bot that is added to the cart. Its colour variants become the filament swatches." },
+    { "type": "text", "id": "gear_note", "label": "Gear note in the summary", "default": "Coming soon, not in this order" },
+    { "type": "richtext", "id": "note", "label": "Note under the panel", "default": "<p>Helmets, saucers and shuttles are coming soon. For now, the bot is what goes in your cart. Ships within Canada only.</p>" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "presets": [{ "name": "Print lab" }]
+}
+{% endschema %}

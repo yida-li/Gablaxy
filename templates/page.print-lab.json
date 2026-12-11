@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "print_lab": {
+      "type": "print-lab",
+      "settings": {
+        "heading": "Gablaxy Print Lab",
+        "intro": "<p>Pick a bot, a filament and some gear. The printer builds it layer by layer, just like the one on Earth that makes the real crew.</p>",
+        "product": "plastic-melvin-the-prototype",
+        "gear_note": "Coming soon, not in this order",
+        "note": "<p>Helmets, saucers and shuttles are coming soon. For now, the bot is what goes in your cart. Ships within Canada only.</p>",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": ["print_lab"]
+}
