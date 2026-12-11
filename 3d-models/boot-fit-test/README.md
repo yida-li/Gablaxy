@@ -19,4 +19,16 @@ Three pairs of Melvin-sized boot pockets with a 0.10, 0.15 and 0.20 mm gap per s
 3. Press Melvin or Marvella into each pair. Pick the pair where the bot pushes in with a little resistance and stays put when tipped.
 4. Rebuild the saucer or the shuttle with that gap: `python3 ../melvins-saucer/saucer.py 0.15`, or set `CLEAR` in `shuttle.py`.
 
-*First tester result: 0.10 mm fits (Melvin in pink PLA Blend). The second tester checks whether 0.05 mm is even better (not printed yet).*
+## Result
+
+![Melvin standing in the 0.00 mm pockets, with both testers](both-testers.jpg)
+
+| Gap per side | Result (pink PLA Blend, MK4S) |
+| --- | --- |
+| 0.30 | First saucer: a tiny bit loose |
+| 0.20, 0.15 | Loose |
+| 0.10 | Fits |
+| 0.05 | Fits |
+| **0.00** | **Perfect fit**: Melvin presses in and stays put |
+
+An exact-size pocket works because the printed boots and the printed pockets both come out a hair off in the same way. **0.00 mm is now the default for the saucer and the shuttle.**

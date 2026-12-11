@@ -3,7 +3,7 @@ Melvin's Saucer: a small flying-saucer stand that Plastic Melvin (85% print) sta
 
 Units are millimetres AT PRINT SIZE: print this STL at 100%.
 The two boot pockets are measured from mini_melvin.stl at 85%: each boot is 11.9 x 17.0 mm
-with 2.1 mm rounded corners, centred at x = +/-7.65, y = -1.28. Pockets add 0.3 mm per side.
+with 2.1 mm rounded corners, centred at x = +/-7.65, y = -1.28. Pockets add the clearance per side (default 0.0 mm: the boot fit test showed an exact-size pocket is a perfect press fit).
 
 Prints flat on the bed with no supports: the lower hull flares out at 45 degrees,
 everything above it steps inward.
@@ -46,7 +46,7 @@ def text_top(text, size, cx, cy, z_top, depth):
     return cs.extrude(depth + 1).translate([0, 0, z_top - depth])
 
 
-def build(clear=0.3):
+def build(clear=0.0):
     # --- hull ---
     R = 36.0
     hull = (cone(R - 8, R, 0, 8)                 # lower hull: 45 degree flare from a flat bottom
@@ -78,7 +78,7 @@ def build(clear=0.3):
 
 
 def main():
-    clear = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3
+    clear = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
     m, deck = build(clear)
     mesh = m.to_mesh()
     import trimesh

@@ -66,10 +66,10 @@ Accessories that fit Melvin and Marvella v3 (same head and boots).
 
 | Gear | Status | Files |
 | --- | --- | --- |
-| [Melvin's Saucer](3d-models/melvins-saucer/) | Success: printed in pink; the bots stand in two boot pockets | STL (printed and snug versions), generator script, photos |
+| [Melvin's Saucer](3d-models/melvins-saucer/) | Success: printed in pink; boot pockets now exact-size for a press fit | STL, generator script, photos |
 | [Mecha Helmet, Version C](3d-models/mini-helmet-mecha/) | Success: printed in pink and fits; thicker fins for the next print | STL, generator script, photos |
 | [Gablaxy Shuttle G-01](3d-models/gablaxy-shuttle/) | Designed, not printed yet (240 mm, one piece on the MK4S) | STL, generator script, preview |
-| [Boot fit test](3d-models/boot-fit-test/) | Printed: 0.10 mm fits; a tighter 0.05 mm tester is next | STL, generator script |
+| [Boot fit test](3d-models/boot-fit-test/) | Done: 0.00 mm (exact size) is a perfect fit, now used by the saucer and the shuttle | STL, generator script |
 
 | Saucer | Helmet | Marvella geared up |
 | --- | --- | --- |

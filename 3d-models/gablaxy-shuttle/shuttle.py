@@ -13,7 +13,7 @@ from matplotlib.font_manager import FontProperties
 OUT = Path(__file__).parent
 BOOT_W, BOOT_D, BOOT_R = 11.9, 17.0, 2.1       # Melvin's boot at 85 %
 BOOT_X, BOOT_Y = 7.65, -1.28
-POCKET_DEPTH, CLEAR = 3.5, 0.15
+POCKET_DEPTH, CLEAR = 3.5, 0.0
 DECK = 30.0
 SEATS = [-22.0, 40.0]                           # bot centres along the spine (nose is -Y)
 

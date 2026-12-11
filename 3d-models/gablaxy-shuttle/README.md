@@ -10,7 +10,7 @@
 
 | File | What it is |
 | --- | --- |
-| `gablaxy_shuttle.stl` | 240 × 196 × 80 mm, at print size (print at 100%). Two sets of boot pockets with a 0.15 mm gap. |
+| `gablaxy_shuttle.stl` | 240 × 196 × 80 mm, at print size (print at 100%). Two sets of exact-size boot pockets (0.00 mm gap) for a press fit. |
 | `shuttle.py` | The generator. Change `CLEAR` for the boot gap, `SEATS` for the pocket positions. |
 
 ## Design
@@ -26,4 +26,4 @@
 - Flat on the bed, no supports: every shape narrows going up, the wings have chamfered edges, and the nozzle holes are diamonds.
 - About 120 to 150 g at 15% infill, about 10 to 14 hours.
 - The wing tips are thin, so use glue stick, and a brim if they lift.
-- Print the [boot fit test](../boot-fit-test/) first to pick the gap.
+- The boot pocket size comes from the [boot fit test](../boot-fit-test/): 0.00 mm was a perfect fit.

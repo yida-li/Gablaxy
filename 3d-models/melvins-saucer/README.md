@@ -14,15 +14,15 @@
 
 | File | What it is |
 | --- | --- |
-| `melvin_saucer.stl` | The printed version: 72 × 72 × 17.2 mm, 0.30 mm gap around each boot. Print at 100%. |
-| `melvin_saucer_snug.stl` | Same saucer with a 0.15 mm gap, for a tighter fit. Not printed yet: check it with the [boot fit test](../boot-fit-test/) first. |
-| `saucer.py` | The generator. `python3 saucer.py 0.15` sets the gap per side in mm. |
+| `melvin_saucer.stl` | The current version: 72 × 72 × 17.2 mm, exact-size boot pockets (0.00 mm gap) for a press fit. Print at 100%. |
+| `melvin_saucer_0.30.stl` | The first printed version, with a 0.30 mm gap (a tiny bit loose). |
+| `saucer.py` | The generator. `python3 saucer.py 0.05` sets the gap per side in mm (default 0.00). |
 
 ## How it fits
 
 The pockets are measured from Melvin's STL at 85%: each boot is 11.9 × 17.0 mm with 2.1 mm rounded corners. The pockets are 3.5 mm deep. Marvella v3 has the same boots, so she fits too.
 
-On the first print, with a 0.30 mm gap, the bots stand fine but feel a tiny bit loose. The snug version and the fit test are there to tighten that.
+On the first print, with a 0.30 mm gap, the bots stood fine but felt a tiny bit loose. The [boot fit test](../boot-fit-test/) showed that exact-size pockets (0.00 mm) give a perfect press fit, so that is the current version.
 
 ## Designed to print without supports
 
