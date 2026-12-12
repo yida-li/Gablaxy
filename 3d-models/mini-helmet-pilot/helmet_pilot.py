@@ -22,12 +22,7 @@ VISOR_LOW = 55.0           # visor bottom edge: just under the eyes (they start 
 VISOR_TOP = 80.0
 FACE_Y = -20.9             # the face details stick out to y = -19.9; this leaves 1 mm
 SCALE = 0.85
-# Snug fit (the mecha helmet's 0.9 / 0.45 left it loose). Model units; x 0.85 at print size.
-CAV = 0.4                  # room around the head: 0.34 mm at print size
-EAR_GAP = 0.15             # room each side of the ears: 0.13 mm, so the slot sides grip the ears
-RIB_IN = 0.12              # crush ribs reach 0.12 into the head's sides (0.1 mm) and squash as it goes on
-RIB_Y, RIB_W = 9.4, 1.6    # on the flat of the head's sides, just behind and in front of the ear slots
-RIB_Z0, RIB_Z1 = RIM_Z, 70.0
+CAV, EAR_GAP = v1.SNUG_CAV, v1.SNUG_EAR_GAP   # snug fit with crush ribs, shared with the mecha helmet
 
 
 def rbox(hw, hd, r, z, t=0.01):
@@ -41,24 +36,6 @@ def face_pocket(g):
         return Manifold.cube([2 * (hw + g), depth + g, 0.01], center=True).translate([0, y - g / 2, z + (g if z > 70 else 0)])
     return Manifold.batch_hull([plate(22.4, RIM_Z - 1), plate(22.4, 73.5), plate(19.5, 79.5),
                                 plate(14.0, 85.0, 0.5, -18.0)])     # ceiling steeper than 45 deg
-
-
-def crush_ribs():
-    """Four thin vertical ribs on the inside side walls. Each is a triangle in plan with its tip
-    RIB_IN into the head; it grows from nothing at the rim (a 45 deg lead-in) so it slides on."""
-    wall = v1.HEAD_W / 2 + CAV + 0.3            # rooted 0.3 into the wall
-    tip = v1.HEAD_W / 2 - RIB_IN
-    depth = wall - tip
-    ribs = Manifold()
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            tri = [(wall, -RIB_W / 2), (wall, RIB_W / 2), (tip, 0)]
-            r = CrossSection([np.array(tri if sx > 0 else [(-x, y) for x, y in tri[::-1]], float)])
-            rib = r.extrude(RIB_Z1 - RIB_Z0 - depth).translate([0, sy * RIB_Y, RIB_Z0 + depth])
-            foot = Manifold.batch_hull([Manifold.cube([0.01, RIB_W, 0.01], center=True).translate([sx * wall, sy * RIB_Y, RIB_Z0]),
-                                        r.extrude(0.01).translate([0, sy * RIB_Y, RIB_Z0 + depth])])
-            ribs = ribs + rib + foot
-    return ribs
 
 
 def outside(d=0.0):
@@ -96,7 +73,7 @@ def build():
         h = h + piv
 
     h = h - inner     # hollow it out after everything is added to the outside
-    h = h + crush_ribs()
+    h = h + v1.crush_ribs(CAV)
 
     # ---- the mouth opening under the visor, with a nose notch (45 deg sides)
     m = [(-20.5, RIM_Z - 10), (20.5, RIM_Z - 10), (20.5, VISOR_LOW), (6, VISOR_LOW), (0, VISOR_LOW + 6), (-6, VISOR_LOW), (-20.5, VISOR_LOW)]

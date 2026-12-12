@@ -22,6 +22,32 @@ EAR_GAP = 0.45 # gap ear -> slot
 WALL = 2.2
 RIM_Z = 48     # bottom of the helmet in bot coordinates
 
+# Snug fit, used by the mecha and pilot helmets (CAV / EAR_GAP above left the mecha helmet loose).
+# Model units; x 0.85 at print size.
+SNUG_CAV = 0.4             # room around the head: 0.34 mm at print size
+SNUG_EAR_GAP = 0.15        # room each side of the ears: 0.13 mm, so the slot sides grip the ears
+RIB_IN = 0.12              # crush ribs reach 0.12 into the head's sides (0.1 mm) and squash as it goes on
+RIB_Y, RIB_W = 9.4, 1.6    # on the flat of the head's sides, just in front of and behind the ear slots
+RIB_Z1 = 70.0              # the head's sides are flat from the rim up to here on every regular bot
+
+
+def crush_ribs(cav=SNUG_CAV):
+    """Four thin vertical ribs on the inside side walls. Each is a triangle in plan with its tip
+    RIB_IN into the head; it grows from nothing at the rim (a 45 deg lead-in) so it slides on."""
+    wall = HEAD_W / 2 + cav + 0.3            # rooted 0.3 into the wall
+    tip = HEAD_W / 2 - RIB_IN
+    depth = wall - tip
+    ribs = Manifold()
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            tri = [(wall, -RIB_W / 2), (wall, RIB_W / 2), (tip, 0)]
+            r = CrossSection([np.array(tri if sx > 0 else [(-x, y) for x, y in tri[::-1]], float)])
+            rib = r.extrude(RIB_Z1 - RIM_Z - depth).translate([0, sy * RIB_Y, RIM_Z + depth])
+            foot = Manifold.batch_hull([Manifold.cube([0.01, RIB_W, 0.01], center=True).translate([sx * wall, sy * RIB_Y, RIM_Z]),
+                                        r.extrude(0.01).translate([0, sy * RIB_Y, RIM_Z + depth])])
+            ribs = ribs + rib + foot
+    return ribs
+
 
 def sphere(r, c):
     return Manifold.sphere(r, 48).translate(c)
