@@ -5,8 +5,8 @@ Built in the bots' base coordinates; the print file is scaled to 85 %, like the 
 Same proven inside as the mecha helmet (rests on the ears, antennae hidden in two pockets in
 the crown), plus room in front for the face details, since the visor is closed.
 Prints upright, rim on the bed, no supports: the dome narrows going up, the inside roof is
-45 deg, the visor and side pods have 45 deg undersides, and the two short spans over the
-mouth opening are small bridges (about 12 mm at print size)."""
+45 deg, the visor and side pods have 45 deg undersides, and the mouth opening has 45 deg edges
+(no bridges)."""
 import sys
 from pathlib import Path
 import numpy as np
@@ -20,6 +20,7 @@ from helmet_bubble import gothic
 RIM_Z = v1.RIM_Z           # 48: bottom of the helmet
 VISOR_LOW = 55.0           # visor bottom edge: just under the eyes (they start at 56)
 VISOR_TOP = 80.0
+MOUTH_X = 6.0              # half-width of the opening at the visor edge; 13 at the rim
 FACE_Y = -20.9             # the face details stick out to y = -19.9; this leaves 1 mm
 SCALE = 0.85
 CAV, EAR_GAP = v1.SNUG_CAV, v1.SNUG_EAR_GAP   # snug fit with crush ribs, shared with the mecha helmet
@@ -75,8 +76,11 @@ def build():
     h = h - inner     # hollow it out after everything is added to the outside
     h = h + v1.crush_ribs(CAV)
 
-    # ---- the mouth opening under the visor, with a nose notch (45 deg sides)
-    m = [(-20.5, RIM_Z - 10), (20.5, RIM_Z - 10), (20.5, VISOR_LOW), (6, VISOR_LOW), (0, VISOR_LOW + 6), (-6, VISOR_LOW), (-20.5, VISOR_LOW)]
+    # ---- the mouth opening under the visor: a nose notch, then 45 deg edges down to the cheeks.
+    # No flat top, so nothing has to bridge (the first print sagged over a flat-topped opening).
+    lo = RIM_Z - 10
+    side = MOUTH_X + (VISOR_LOW - lo)            # where the 45 deg edge meets the cut's bottom
+    m = [(-side, lo), (side, lo), (MOUTH_X, VISOR_LOW), (0, VISOR_LOW + MOUTH_X), (-MOUTH_X, VISOR_LOW)]
     h = h - CrossSection([np.array(m, float)]).extrude(60).rotate([90, 0, 0]).translate([0, -17, 0])
 
     # ---- ear slots and the antenna pockets (as on the mecha helmet)

@@ -22,7 +22,7 @@ These pictures are 3D renders. The helmet hasn't been printed yet.
   - about 0.13 mm each side of the ears, so the slot sides grip the ears;
   - four thin crush ribs inside, on the flat of the head's sides just in front of and behind the ears. They reach about 0.1 mm into the head and squash a little as the helmet goes on, which holds it in place. Each rib starts at nothing at the rim, so it still slides on.
 - The visor is closed, so there's an extra pocket inside the front for the face details (they stand about 2 mm proud of the head). It is full width up to the eyes and narrower above them.
-- The visor comes down to just under the eyes. The mouth shows through the opening below it, with a small notch over the nose.
+- The visor comes down to just under the eyes. The mouth shows through a pointed opening below it: a notch over the nose, then edges sloping down at 45° to the cheeks.
 - Checked by sliding the model down onto Melvin, Marvella, Mindi, Murt, Zed and Luma in 0.25 mm steps: only the ribs touch on the way down, and it comes to rest on the ears. Melvin Pro's headphones don't fit, the same as with the mecha helmet.
 - Every wall is at least 1.6 mm thick before scaling (about 1.4 mm at print size).
 - If it's too tight on your printer, sand the ribs a little. If it's still loose, the ribs are the part to make bigger (`RIB_IN` in the script).
@@ -36,4 +36,11 @@ These pictures are 3D renders. The helmet hasn't been printed yet.
 
 ## Designed to print without supports
 
-It prints upright with the rim on the bed. The dome narrows going up, the inside roof is at 45°, the visor and pivots have 45° undersides, and the ear slots have pointed tops. The only flat spans are the two short bridges over the mouth opening, about 12 mm each at print size.
+It prints upright with the rim on the bed. The dome narrows going up, the inside roof is at 45°, the visor and pivots have 45° undersides, and the ear slots and the mouth opening have pointed tops, so nothing has to bridge.
+
+## Version history
+
+| Version | Change |
+| --- | --- |
+| 2 (not printed yet) | The mouth opening has 45° edges instead of a flat top. On the first print the flat top had to bridge in mid-air and came out stringy and sagging. |
+| 1 (printed) | First print, pink PLA. Clean except the bridged edge over the mouth opening. |

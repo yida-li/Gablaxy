@@ -22,7 +22,7 @@
   const isHat = (p) => p === 'helmet' || p === 'pilot';
   const GRAMS = { melvin: 22.8, marvella: 22.4, mindi: 22.8, murt: 22.8, zed: 22.6, luma: 22.8, pro: 23.9, mk2: 4.3, mega: 150.4, helmet: 19, pilot: 27, saucer: 22.5, shuttle: 96.7 };
   const MINUTES = { mega: 420 }; // big prints use sparser infill, so not 7 min per gram
-  const BYTES = { helmet: 25475, pilot: 29410, saucer: 120059, shuttle: 22428, mk2: 72080, mega: 239985 }; // others ~168 kB
+  const BYTES = { helmet: 25475, pilot: 29146, saucer: 120059, shuttle: 22428, mk2: 72080, mega: 239985 }; // others ~168 kB
   const NOFIT = { mk2: 'Mk. II is too tiny for the helmets and the rides.', mega: 'Mega Melvin is too big for the helmets and the rides.', pro: "Melvin Pro's headphones don't fit under the helmets." };
   const HELMET_Z = 40.29;
   const SEAT = { saucer: [0, 0, 12.5], shuttle: [0, -16.5, 26.5] };

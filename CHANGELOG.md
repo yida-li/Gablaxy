@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Pilot helmet: no more bridge over the mouth
+
+- First print of the Space Pilot Helmet: clean, except the flat edge over the mouth opening, which had to bridge and came out stringy. The opening now has 45° edges (a nose notch sloping down to the cheeks), so nothing bridges. New renders, store pictures and Print Lab model.
+
 ## 2026-12-12 — Snug mecha helmet, pilot helmet in the Print Lab
 
 - The mecha helmet now has the same snug fit as the Space Pilot Helmet: less room around the head and ears, and four crush ribs inside. The first print was a little loose. The new version hasn't been printed yet.
