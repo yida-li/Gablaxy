@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — Every colour has its own picture
+
+- Each bot's eight colours now show a 3D design preview in that colour, so picking a colour on a product page changes the picture (`3d-models/crew/previews/colours/`).
+- Marvella's product now uses her 3D design previews, like the rest of the crew.
+- Plastic Mew and Plastic Miao now come in all eight colours and are printed to order, like the crew. Real photos stay for the colours already printed.
+
 ## 2026-12-11 — The whole crew in the Print Lab and the store
 
 - Seven new printable bots in `3d-models/crew/`: Mindi, Murt, Zed, Luma, Melvin Pro, the tiny Mk. II and the armoured Mega Melvin (2x Melvin, one piece). All support-free, with 3D design previews.

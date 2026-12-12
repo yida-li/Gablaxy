@@ -58,3 +58,8 @@ python3 crew.py zed mega   # just some
 ```
 
 Above 2.5x, Mega Melvin no longer fits the Prusa MK4S (22 cm build height), so the script splits him at the neck and adds two pegs (0.10 mm gap, from the boot fit test).
+
+## Colour previews
+
+`previews/colours/` has one 3D design preview per bot and PLA colour (`zed-teal.jpg`, `mega-black.jpg`, …), plus the Mew colours that haven't been printed yet and an orange Miao. Each one is the image for that colour's variant in the store, so picking a colour on a product page shows the bot in that colour. Black is rendered a shade lighter (#44464e) so the faces stay readable, the way black PLA looks under light.
+
