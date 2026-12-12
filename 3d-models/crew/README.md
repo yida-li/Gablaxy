@@ -47,7 +47,7 @@ Checked by placing each bot in the helmet and in the saucer and shuttle seats an
 
 ## Previews
 
-`previews/` has a labelled render of each new bot ("3D design preview, printed to order in PLA"). These are used as product images until real prints are photographed.
+`previews/` has a render of each new bot. These are used as product images until real prints are photographed. The pictures carry no text; the store says they are 3D renders in the image alt text and the product description.
 
 ## Run it
 
@@ -61,5 +61,5 @@ Above 2.5x, Mega Melvin no longer fits the Prusa MK4S (22 cm build height), so t
 
 ## Colour previews
 
-`previews/colours/` has one 3D design preview per bot and PLA colour (`zed-teal.jpg`, `mega-black.jpg`, …), plus the Mew colours that haven't been printed yet and an orange Miao. Each one is the image for that colour's variant in the store, so picking a colour on a product page shows the bot in that colour. Black is rendered a shade lighter (#44464e) so the faces stay readable, the way black PLA looks under light.
+`previews/colours/` has one 3D design preview per bot and PLA colour (`zed-teal.jpg`, `mega-black.jpg`, …), plus the Mew colours that haven't been printed yet, an orange Miao, and the mecha helmet, saucer and shuttle in all eight colours. Each one is the image for that colour's variant in the store, so picking a colour on a product page shows the bot in that colour. Black is rendered a shade lighter (#44464e) so the faces stay readable, the way black PLA looks under light.
 

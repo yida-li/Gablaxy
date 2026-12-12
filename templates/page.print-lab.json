@@ -126,8 +126,8 @@
       "settings": {
         "heading": "Gablaxy Print Lab",
         "intro": "<p>Pick a bot, a filament and some gear. The printer builds it layer by layer, just like the one on Earth that makes the real crew.</p>",
-        "gear_note": "Coming soon, not in this order",
-        "note": "<p>Every bot is printed to order in PLA. Helmets, saucers and shuttles are coming soon, so for now the bot is what goes in your cart. Ships within Canada only.</p>",
+        "gear_note": "Not available in this colour",
+        "note": "<p>Every bot and every piece of gear is printed to order in PLA. The bot, helmet and ride you pick all go in your cart together. Ships within Canada only.</p>",
         "padding_top": 48,
         "padding_bottom": 72
       }

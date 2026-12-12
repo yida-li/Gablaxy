@@ -1,4 +1,4 @@
-/* Gablaxy Print Lab: pick a bot, filament and gear, print it layer by layer, add the bot to the cart.
+/* Gablaxy Print Lab: pick a bot, filament and gear, print it layer by layer, add the bot and its gear to the cart.
    Markup and config: sections/print-lab.liquid (one block per bot, each with its own product).
    Needs THREE (r128) and THREE.OrbitControls. */
 (function () {
@@ -9,6 +9,8 @@
 
   const HEX = { Black: '#1d1d22', Yellow: '#f2c51d', Red: '#d0283a', Pink: '#ff4fa3', Blue: '#2f76d8', Teal: '#17a596', White: '#f1f1ec', Orange: '#f2801d', Silver: '#b8bfc8', Gold: '#d6a63a', Green: '#3aa94a', Purple: '#7b4bc4', Grey: '#8a9099', Gray: '#8a9099' };
   const GEAR_COLS = Object.entries(HEX).slice(0, 8);
+  const GEARP = cfg.gear || {};
+  const GEAR_NAME = { helmet: 'Mecha helmet', saucer: 'Saucer', shuttle: 'Shuttle' };
   const BOTS = (cfg.bots || []).filter((b) => cfg.models[b.model]).map((b) => {
     const variants = b.variants.filter((v) => v.available && HEX[v.color]);
     return { ...b, variants, cols: variants.length ? variants.map((v) => [v.color, HEX[v.color]]) : GEAR_COLS };
@@ -303,12 +305,22 @@
 
   const variant = () => bot().variants.find((v) => v.color === st.col);
   const botName = () => bot().name;
+  const gearVariant = (k) => ((GEARP[k] && GEARP[k].variants) || []).find((v) => v.available && v.color === st.gcol);
+  const gearPicked = () => parts().filter((p) => GEAR.includes(p));
+  let money = (c) => (c / 100).toFixed(2);
+  try { const f = new Intl.NumberFormat(document.documentElement.lang || 'en-CA', { style: 'currency', currency: cfg.currency || 'CAD' }); money = (c) => f.format(c / 100); } catch (e) { /* plain numbers */ }
+  const link = (url, text) => (url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text));
   function showOrder() {
     const v = variant();
-    const rows = [['Bot', bot().url ? `<a href="${esc(bot().url)}">${esc(botName())}</a>` : esc(botName())], ['Filament', esc(st.col)]];
-    if (st.helm) rows.push(['Helmet', `Mecha · ${cfg.gearNote}`]);
-    if (st.ride !== 'none') rows.push(['Ride', `${RIDES.find((r) => r[0] === st.ride)[1]} · ${cfg.gearNote}`]);
-    rows.push(['Price', v ? `<span class="print-lab__price">${v.price}</span>` : 'Not available']);
+    const rows = [['Bot', `${link(bot().url, botName())} · ${esc(st.col)}${v ? ` · ${esc(v.price)}` : ''}`]];
+    let cents = v ? v.cents : 0;
+    gearPicked().forEach((k) => {
+      const gv = gearVariant(k);
+      const g = GEARP[k] || {};
+      rows.push([k === 'helmet' ? 'Helmet' : 'Ride', `${link(g.url, GEAR_NAME[k])} · ${esc(st.gcol)} · ${gv ? esc(gv.price) : esc(cfg.gearNote)}`]);
+      if (gv) cents += gv.cents;
+    });
+    rows.push(['Total', v ? `<span class="print-lab__price">${esc(money(cents))}</span>` : 'Not available']);
     $('sum').innerHTML = rows.map(([k, val]) => `<dt>${k}</dt><dd>${val}</dd>`).join('');
     $('cart').disabled = !v;
     $('order').hidden = false;
@@ -319,17 +331,20 @@
     const v = variant();
     if (!v) return;
     const msg = $('added');
+    const gear = gearPicked().filter((k) => gearVariant(k));
+    const items = [v.id, ...gear.map((k) => gearVariant(k).id)];
     $('cart').disabled = true;
     try {
       const r = await fetch(cfg.cartAdd, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ items: [{ id: v.id, quantity: 1, properties: { 'Made in': 'Print Lab' } }] }),
+        body: JSON.stringify({ items: items.map((id) => ({ id, quantity: 1, properties: { 'Made in': 'Print Lab' } })) }),
       });
       if (!r.ok) throw new Error((await r.json()).description || 'Could not add to cart');
       const cart = await (await fetch(`${cfg.cartUrl}.js`)).json();
       document.querySelectorAll('.cart-count-bubble span[aria-hidden="true"]').forEach((s) => { s.textContent = cart.item_count; });
-      msg.innerHTML = `${esc(botName())} in ${esc(st.col)} is in your cart. <a href="${cfg.cartUrl}">View cart</a>`;
+      const extra = gear.length ? `, ${gear.map((k) => GEAR_NAME[k].toLowerCase()).join(' and ')} in ${esc(st.gcol)}` : '';
+      msg.innerHTML = `Added to your cart: ${esc(botName())} in ${esc(st.col)}${extra}. <a href="${cfg.cartUrl}">View cart</a>`;
     } catch (e) {
       msg.textContent = `${e.message}. Please try again.`;
     }

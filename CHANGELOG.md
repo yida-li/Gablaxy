@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12 — Gear in the store and in the Print Lab
+
+- The pictures no longer carry a "3D design preview" label. Alt text and product descriptions still say which images are 3D renders.
+- Three new made-to-order products in The Crew, eight PLA colours each: Plastic Mecha Helmet ($4), Plastic Melvin's Saucer ($4) and Plastic Gablaxy Shuttle G-01 ($15). The helmet and saucer also show photos of the first real prints.
+- The Print Lab now sells gear: the bot, helmet and ride you pick go in the cart together, with each price and a total in the summary.
+- The homepage PLA crew lineup uses the new unlabelled picture.
+
 ## 2026-12-12 — Every colour has its own picture
 
 - Each bot's eight colours now show a 3D design preview in that colour, so picking a colour on a product page changes the picture (`3d-models/crew/previews/colours/`).
