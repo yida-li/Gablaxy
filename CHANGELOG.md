@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Pilot helmet v4 printed: perfect fit
+
+- The zero-clearance Space Pilot Helmet was printed and is a perfect fit on Melvin, riding the shuttle. The mecha helmet uses the same fit and hasn't been printed yet.
+
 ## 2026-12-12 — Yida: hands on hips
 
 - Yida's arms redone from the user's sketch: hands on hips, with the elbows out and a gap next to the body. The crossed forearms are gone and his name is back on his chest.

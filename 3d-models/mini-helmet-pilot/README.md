@@ -39,7 +39,7 @@ It prints upright with the rim on the bed. The dome narrows going up, the inside
 
 | Version | Change |
 | --- | --- |
-| 4 (not printed yet) | Zero clearance round the head and ears, no ribs. Both helmets were still loose. |
+| 4 (printed) | Zero clearance round the head and ears, no ribs. Both helmets were still loose. Printed in pink PLA: a perfect fit on Melvin, and he still fits the shuttle with it on. |
 | 3 | Bigger ribs (0.26 mm) and tighter ear slots. Not printed. |
 | 2 | The mouth opening has 45° edges instead of a flat top. On the first print the flat top had to bridge in mid-air and came out stringy and sagging. |
 | 1 (printed) | First print, pink PLA. Clean except the bridged edge over the mouth opening, and a bit loose on the head. |
