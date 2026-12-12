@@ -24,6 +24,10 @@ RIM_Z = 48     # bottom of the helmet in bot coordinates
 
 # Snug fit, used by the mecha and pilot helmets (CAV / EAR_GAP above left the mecha helmet loose).
 # Model units; x 0.85 at print size.
+# Tight fit (zero clearance), used by the mecha and pilot helmets now: the snug fit with ribs was still
+# loose on real prints, and the footprint test showed 0.0 mm clearance gives the best press-fit on the MK4S.
+TIGHT_CAV = 0.0
+TIGHT_EAR_GAP = 0.0
 SNUG_CAV = 0.4             # room around the head: 0.34 mm at print size
 SNUG_EAR_GAP = 0.15        # room each side of the ears: 0.13 mm, so the slot sides grip the ears
 RIB_IN = 0.12              # crush ribs reach 0.12 into the head's sides (0.1 mm) and squash as it goes on

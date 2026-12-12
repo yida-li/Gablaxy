@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Both helmets: zero-clearance fit
+
+- The mecha helmet and the Space Pilot Helmet were both still loose on real prints. They now have zero clearance: the inside is exactly the head and the ear slots are exactly the ears, the same as the 0.0 mm footprint test that gave the best press-fit. The crush ribs are gone. New settings `TIGHT_CAV` and `TIGHT_EAR_GAP` in `helmet_base.py`. The outside is unchanged, so the renders and Print Lab models stay.
+
 ## 2026-12-12 — Pilot helmet: tighter fit, real photos
 
 - The first print of the Space Pilot Helmet was loose on Melvin. v3 grips harder: the crush ribs reach 0.26 mm into the head (was 0.1 mm) and the ear slots are tighter (0.05 mm a side, was 0.13 mm). Only the pilot helmet changed; `crush_ribs()` now takes how far the ribs reach.

@@ -31,7 +31,7 @@ def blade(p0, p1, w0, w1, t=2.2):
 
 
 def build(variant):
-    inner, _ = v1.shell(v1.SNUG_CAV, 0)        # snug fit (was v1.CAV, which left it loose)
+    inner, _ = v1.shell(v1.TIGHT_CAV, 0)        # zero-clearance fit (snug + ribs was still loose)
     outer = Manifold.batch_hull([
         octa(RIM_Z, 28.5, 23.5, 7),          # rim / neck guard
         octa(RIM_Z + 4, 27.5, 22.5, 7),
@@ -70,7 +70,7 @@ def build(variant):
     # face opening with an M-shaped brow (dips to a point under the crest)
     m_top = [(-21, RIM_Z - 10), (21, RIM_Z - 10), (21, 72), (11, 82), (6, 87), (0, 81), (-6, 87), (-11, 82), (-21, 72)]
     h = h - CrossSection([np.array(m_top, float)]).extrude(60).rotate([90, 0, 0]).translate([0, -17, 0])
-    er = v1.EAR_R + v1.SNUG_EAR_GAP
+    er = v1.EAR_R + v1.TIGHT_EAR_GAP
     for sx in (-1, 1):
         s = CrossSection([np.array(gothic(er, v1.EAR_Z, RIM_Z - 10), float)]).extrude(30).rotate([90, 0, 90])
         h = h - s.translate([19 if sx > 0 else -49, 0, 0])
@@ -82,10 +82,9 @@ def build(variant):
         for k in range(3):
             vent = Manifold.cube([3, 1.2, 9], center=True).rotate([45, 0, 0]).translate([sx * 28, -9 + k * 4.5, 80])
             h = h - vent
-    h = h + v1.crush_ribs()
     h = h ^ Manifold.cube([200, 200, 200]).translate([-100, -100, RIM_Z])
     # wall check: the inside grown by 1.8 must stay inside the armour
-    thin = (v1.shell(v1.SNUG_CAV + 1.8, 0)[0] ^ Manifold.cube([200, 200, 200]).translate([-100, -100, 79])) - (outer)
+    thin = (v1.shell(v1.TIGHT_CAV + 1.8, 0)[0] ^ Manifold.cube([200, 200, 200]).translate([-100, -100, 79])) - (outer)
     for sx in (-1, 1):
         pr = v1.ANT_R + 0.7 + 1.8
         g = (Manifold.cylinder(92.4 - 79, pr, pr, 64) + Manifold.cylinder(pr, pr, 0.01, 64).translate([0, 0, 92.4 - 79])).translate([sx * v1.ANT_X, v1.ANT_Y, 79])
