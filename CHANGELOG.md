@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Pilot helmet: tighter fit, real photos
+
+- The first print of the Space Pilot Helmet was loose on Melvin. v3 grips harder: the crush ribs reach 0.26 mm into the head (was 0.1 mm) and the ear slots are tighter (0.05 mm a side, was 0.13 mm). Only the pilot helmet changed; `crush_ribs()` now takes how far the ribs reach.
+- Three real photos of the first print, on Melvin in the saucer and the shuttle, added to the product page and to `3d-models/mini-helmet-pilot/photos/`.
+
 ## 2026-12-12 — Pilot helmet: no more bridge over the mouth
 
 - First print of the Space Pilot Helmet: clean, except the flat edge over the mouth opening, which had to bridge and came out stringy. The opening now has 45° edges (a nose notch sloping down to the cheeks), so nothing bridges. New renders, store pictures and Print Lab model.

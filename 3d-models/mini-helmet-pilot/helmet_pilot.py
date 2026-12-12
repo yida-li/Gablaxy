@@ -23,7 +23,9 @@ VISOR_TOP = 80.0
 MOUTH_X = 6.0              # half-width of the opening at the visor edge; 13 at the rim
 FACE_Y = -20.9             # the face details stick out to y = -19.9; this leaves 1 mm
 SCALE = 0.85
-CAV, EAR_GAP = v1.SNUG_CAV, v1.SNUG_EAR_GAP   # snug fit with crush ribs, shared with the mecha helmet
+CAV = v1.SNUG_CAV            # room around the head, shared with the mecha helmet
+EAR_GAP = 0.06               # v3: tighter ear slots (0.05 mm a side at print size)
+RIB_IN = 0.30                # v3: ribs reach 0.26 mm into the head at print size (v2 was 0.1, too loose)
 
 
 def rbox(hw, hd, r, z, t=0.01):
@@ -74,7 +76,7 @@ def build():
         h = h + piv
 
     h = h - inner     # hollow it out after everything is added to the outside
-    h = h + v1.crush_ribs(CAV)
+    h = h + v1.crush_ribs(CAV, RIB_IN)
 
     # ---- the mouth opening under the visor: a nose notch, then 45 deg edges down to the cheeks.
     # No flat top, so nothing has to bridge (the first print sagged over a flat-topped opening).

@@ -31,11 +31,11 @@ RIB_Y, RIB_W = 9.4, 1.6    # on the flat of the head's sides, just in front of a
 RIB_Z1 = 70.0              # the head's sides are flat from the rim up to here on every regular bot
 
 
-def crush_ribs(cav=SNUG_CAV):
+def crush_ribs(cav=SNUG_CAV, rib_in=RIB_IN):
     """Four thin vertical ribs on the inside side walls. Each is a triangle in plan with its tip
     RIB_IN into the head; it grows from nothing at the rim (a 45 deg lead-in) so it slides on."""
     wall = HEAD_W / 2 + cav + 0.3            # rooted 0.3 into the wall
-    tip = HEAD_W / 2 - RIB_IN
+    tip = HEAD_W / 2 - rib_in
     depth = wall - tip
     ribs = Manifold()
     for sx in (-1, 1):
