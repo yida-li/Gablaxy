@@ -10,24 +10,26 @@
   const HEX = { Black: '#1d1d22', Yellow: '#f2c51d', Red: '#d0283a', Pink: '#ff4fa3', Blue: '#2f76d8', Teal: '#17a596', White: '#f1f1ec', Orange: '#f2801d', Silver: '#b8bfc8', Gold: '#d6a63a', Green: '#3aa94a', Purple: '#7b4bc4', Grey: '#8a9099', Gray: '#8a9099' };
   const GEAR_COLS = Object.entries(HEX).slice(0, 8);
   const GEARP = cfg.gear || {};
-  const GEAR_NAME = { helmet: 'Mecha helmet', saucer: 'Saucer', shuttle: 'Shuttle' };
+  const GEAR_NAME = { helmet: 'Mecha helmet', pilot: 'Space pilot helmet', saucer: 'Saucer', shuttle: 'Shuttle' };
   const BOTS = (cfg.bots || []).filter((b) => cfg.models[b.model]).map((b) => {
     const variants = b.variants.filter((v) => v.available && HEX[v.color]);
     return { ...b, variants, cols: variants.length ? variants.map((v) => [v.color, HEX[v.color]]) : GEAR_COLS };
   });
   if (!BOTS.length) return;
   const RIDES = [['none', 'No ride', ''], ['saucer', 'Saucer', '72 mm'], ['shuttle', 'Shuttle', '180 mm']];
-  const GEAR = ['helmet', 'saucer', 'shuttle'];
-  const GRAMS = { melvin: 22.8, marvella: 22.4, mindi: 22.8, murt: 22.8, zed: 22.6, luma: 22.8, pro: 23.9, mk2: 4.3, mega: 150.4, helmet: 19, saucer: 22.5, shuttle: 96.7 };
+  const HATS = [['none', 'No helmet', ''], ['helmet', 'Mecha helmet', 'open face'], ['pilot', 'Pilot helmet', 'visor down']];
+  const GEAR = ['helmet', 'pilot', 'saucer', 'shuttle'];
+  const isHat = (p) => p === 'helmet' || p === 'pilot';
+  const GRAMS = { melvin: 22.8, marvella: 22.4, mindi: 22.8, murt: 22.8, zed: 22.6, luma: 22.8, pro: 23.9, mk2: 4.3, mega: 150.4, helmet: 19, pilot: 27, saucer: 22.5, shuttle: 96.7 };
   const MINUTES = { mega: 420 }; // big prints use sparser infill, so not 7 min per gram
-  const BYTES = { helmet: 25475, saucer: 120059, shuttle: 22428, mk2: 72080, mega: 239985 }; // others ~168 kB
-  const NOFIT = { mk2: 'Mk. II is too tiny for the helmet and the rides.', mega: 'Mega Melvin is too big for the helmet and the rides.', pro: "Melvin Pro's headphones don't fit under the helmet." };
+  const BYTES = { helmet: 25475, pilot: 29410, saucer: 120059, shuttle: 22428, mk2: 72080, mega: 239985 }; // others ~168 kB
+  const NOFIT = { mk2: 'Mk. II is too tiny for the helmets and the rides.', mega: 'Mega Melvin is too big for the helmets and the rides.', pro: "Melvin Pro's headphones don't fit under the helmets." };
   const HELMET_Z = 40.29;
   const SEAT = { saucer: [0, 0, 12.5], shuttle: [0, -16.5, 26.5] };
   const ask = new URLSearchParams(location.search).get('bot');
   const pick = BOTS.find((b) => b.model === ask) || BOTS.find((b) => b.model === 'marvella') || BOTS[0];
-  const st = { bot: pick.model, col: '', helm: true, ride: 'saucer', gcol: 'Teal' };
-  const want = { helm: true, ride: 'saucer' };
+  const st = { bot: pick.model, col: '', hat: 'helmet', ride: 'saucer', gcol: 'Teal' };
+  const want = { hat: 'helmet', ride: 'saucer' };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let busy = false;
   let loading = false;
@@ -36,7 +38,7 @@
   const fixCol = () => { const cs = bot().cols; if (!cs.some((c) => c[0] === st.col)) st.col = (cs.find((c) => c[0] === 'Pink') || cs[0])[0]; };
   function fitGear() {
     const b = bot();
-    st.helm = b.helmet && want.helm;
+    st.hat = b.helmet ? want.hat : 'none';
     st.ride = b.rides ? want.ride : 'none';
   }
   fixCol();
@@ -46,6 +48,7 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const opt = (k, v, t, s) => `<button type="button" class="print-lab__opt" data-k="${k}" data-v="${esc(v)}" aria-pressed="false">${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</button>`;
   $('bots').innerHTML = BOTS.map((b) => opt('bot', b.model, b.name, b.mood)).join('');
+  $('hats').innerHTML = HATS.map((h) => opt('hat', ...h)).join('');
   $('rides').innerHTML = RIDES.map((r) => opt('ride', ...r)).join('');
   const sws = (k, cols) => cols.map(([n, h]) => `<button type="button" class="print-lab__sw" data-k="${k}" data-v="${esc(n)}" style="background:${h}" aria-label="${esc(n)}" aria-pressed="false"></button>`).join('');
   $('gcols').innerHTML = sws('gcol', GEAR_COLS);
@@ -57,24 +60,18 @@
     const k = b.dataset.k;
     st[k] = b.dataset.v;
     if (k === 'ride') want.ride = st.ride;
+    if (k === 'hat') want.hat = st.hat;
     if (k === 'bot') { fixCol(); fitGear(); drawCols(); }
     sync();
     show();
   });
-  $('helm').addEventListener('change', (e) => {
-    if (busy) { e.target.checked = st.helm; return; }
-    st.helm = want.helm = e.target.checked;
-    sync();
-    show();
-  });
-  const parts = () => [st.bot, ...(st.helm ? ['helmet'] : []), ...(st.ride !== 'none' ? [st.ride] : [])];
-  const hasGear = () => st.helm || st.ride !== 'none';
+  const parts = () => [st.bot, ...(st.hat !== 'none' ? [st.hat] : []), ...(st.ride !== 'none' ? [st.ride] : [])];
+  const hasGear = () => st.hat !== 'none' || st.ride !== 'none';
   function sync() {
     const b = bot();
     root.querySelectorAll('[data-k]').forEach((x) => x.setAttribute('aria-pressed', st[x.dataset.k] === x.dataset.v));
     root.querySelectorAll('[data-k="ride"]').forEach((x) => { x.disabled = !b.rides && x.dataset.v !== 'none'; });
-    $('helm').checked = st.helm;
-    $('helm').disabled = !b.helmet;
+    root.querySelectorAll('[data-k="hat"]').forEach((x) => { x.disabled = !b.helmet && x.dataset.v !== 'none'; });
     $('gearnote').hidden = b.helmet && b.rides;
     $('gearnote').textContent = NOFIT[b.model] || `${b.name} doesn't fit all the gear.`;
     $('bn').textContent = b.name;
@@ -198,14 +195,16 @@
   };
   const height = () => Math.max(...parts().map((p) => (geo[p] ? geo[p].boundingBox.max.z : 0)));
   function layout() {
-    const place = PLACE[st.ride === 'none' ? (st.helm ? 'helm' : 'solo') : st.ride + (st.helm ? 'helm' : '')];
+    const hat = st.hat !== 'none';
+    const place = PLACE[st.ride === 'none' ? (hat ? 'helm' : 'solo') : st.ride + (hat ? 'helm' : '')];
     for (const n in objs) objs[n].visible = false;
     for (const p of parts()) {
       const o = objs[p];
       if (!o) continue;
       const k = GEAR.includes(p) ? p : 'bot';
+      const at = place[isHat(k) ? 'helmet' : k];
       o.visible = true;
-      o.position.set(place[k][0], place[k][1], 0);
+      o.position.set(at[0], at[1], 0);
       const col = new THREE.Color(hex(k === 'bot' ? st.col : st.gcol));
       o.userData.front.color.copy(col);
       o.userData.back.color.copy(col.clone().lerp(new THREE.Color('#ffd0a0'), 0.55));
@@ -262,7 +261,7 @@
     const bb = new THREE.Box3();
     parts().forEach((p) => bb.expandByObject(objs[p]));
     const me = objs[st.bot];
-    const helm = st.helm ? objs.helmet : null;
+    const helm = st.hat !== 'none' ? objs[st.hat] : null;
     const ride = st.ride !== 'none' ? objs[st.ride] : null;
     const b0 = me.position.clone();
     const h0 = helm && helm.position.clone();
@@ -317,7 +316,7 @@
     gearPicked().forEach((k) => {
       const gv = gearVariant(k);
       const g = GEARP[k] || {};
-      rows.push([k === 'helmet' ? 'Helmet' : 'Ride', `${link(g.url, GEAR_NAME[k])} · ${esc(st.gcol)} · ${gv ? esc(gv.price) : esc(cfg.gearNote)}`]);
+      rows.push([isHat(k) ? 'Helmet' : 'Ride', `${link(g.url, GEAR_NAME[k])} · ${esc(st.gcol)} · ${gv ? esc(gv.price) : esc(cfg.gearNote)}`]);
       if (gv) cents += gv.cents;
     });
     rows.push(['Total', v ? `<span class="print-lab__price">${esc(money(cents))}</span>` : 'Not available']);

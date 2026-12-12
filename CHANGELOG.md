@@ -4,6 +4,7 @@
 
 - The mecha helmet now has the same snug fit as the Space Pilot Helmet: less room around the head and ears, and four crush ribs inside. The first print was a little loose. The new version hasn't been printed yet.
 - The snug fit lives in `helmet_base.py` and both helmets use it.
+- Print Lab: the helmet is now a choice (no helmet, mecha helmet or pilot helmet) instead of a mecha-helmet checkbox, and the pilot helmet goes in the cart with the bot. New model asset `assets/print-lab-model-pilot.js`.
 
 ## 2026-12-12 — Space Pilot Helmet
 

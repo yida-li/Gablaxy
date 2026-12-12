@@ -86,8 +86,8 @@
         <div class="print-lab__step"><h2>1. Bot <span data-pl="bn"></span></h2><div class="print-lab__opts print-lab__opts--3" data-pl="bots"></div></div>
         <div class="print-lab__step"><h2>2. Filament <span data-pl="cn"></span></h2><div class="print-lab__sws" data-pl="cols"></div></div>
         <div class="print-lab__step"><h2>3. Gear</h2>
-          <label class="print-lab__check"><input type="checkbox" data-pl="helm"> Mecha helmet</label>
-          <div class="print-lab__opts print-lab__opts--3" data-pl="rides"></div>
+          <div class="print-lab__opts print-lab__opts--3" data-pl="hats" role="group" aria-label="Helmet"></div>
+          <div class="print-lab__opts print-lab__opts--3" data-pl="rides" role="group" aria-label="Ride"></div>
           <p class="print-lab__gearnote" data-pl="gearnote" hidden></p>
         </div>
         <div class="print-lab__step" data-pl="gearcol"><h2>Gear filament <span data-pl="gn"></span></h2><div class="print-lab__sws" data-pl="gcols"></div></div>
@@ -116,13 +116,14 @@
       "gearNote": {{ section.settings.gear_note | json }},
       "currency": {{ cart.currency.iso_code | json }},
       "gear": {
-        {%- assign pl_gear = 'helmet,saucer,shuttle' | split: ',' -%}
+        {%- assign pl_gear = 'helmet,pilot,saucer,shuttle' | split: ',' -%}
         {%- for g in pl_gear -%}
           {%- assign gs = g | append: '_product' -%}
           {%- assign gp = section.settings[gs] -%}
           {%- if gp == blank -%}
             {%- case g -%}
               {%- when 'helmet' -%}{%- assign gp = all_products['plastic-mecha-helmet'] -%}
+              {%- when 'pilot' -%}{%- assign gp = all_products['plastic-space-pilot-helmet'] -%}
               {%- when 'saucer' -%}{%- assign gp = all_products['plastic-melvins-saucer'] -%}
               {%- when 'shuttle' -%}{%- assign gp = all_products['plastic-gablaxy-shuttle-g-01'] -%}
             {%- endcase -%}
@@ -141,7 +142,7 @@
         {%- endfor -%}
       },
       "models": {
-        {%- assign pl_models = 'melvin,marvella,mk2,pro,mega,luma,mindi,murt,zed,helmet,saucer,shuttle' | split: ',' -%}
+        {%- assign pl_models = 'melvin,marvella,mk2,pro,mega,luma,mindi,murt,zed,helmet,pilot,saucer,shuttle' | split: ',' -%}
         {%- for m in pl_models -%}
           {%- assign asset = 'print-lab-model-' | append: m | append: '.js' -%}
           {{ m | json }}: {{ asset | asset_url | json }}{% unless forloop.last %},{% endunless %}
@@ -184,6 +185,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Gablaxy Print Lab" },
     { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Pick a bot, a filament and some gear. The printer builds it layer by layer, just like the one on Earth that makes the real crew.</p>" },
     { "type": "product", "id": "helmet_product", "label": "Mecha helmet product", "info": "Its colour variants are the gear filaments. Empty uses Plastic Mecha Helmet." },
+    { "type": "product", "id": "pilot_product", "label": "Pilot helmet product", "info": "Empty uses Plastic Space Pilot Helmet." },
     { "type": "product", "id": "saucer_product", "label": "Saucer product", "info": "Empty uses Plastic Melvin's Saucer." },
     { "type": "product", "id": "shuttle_product", "label": "Shuttle product", "info": "Empty uses Plastic Gablaxy Shuttle G-01." },
     { "type": "text", "id": "gear_note", "label": "Shown when a gear colour can't be ordered", "default": "Not available in this colour" },
@@ -209,7 +211,7 @@
             { "value": "mega", "label": "Mega Melvin (2x)" }
           ]
         },
-        { "type": "checkbox", "id": "helmet", "label": "Fits the mecha helmet", "default": true },
+        { "type": "checkbox", "id": "helmet", "label": "Fits the helmets", "default": true },
         { "type": "checkbox", "id": "rides", "label": "Fits the saucer and shuttle", "default": true }
       ]
     }
