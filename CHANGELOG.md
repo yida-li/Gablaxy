@@ -2,7 +2,9 @@
 
 ## 2026-12-12 — Space Pilot Helmet
 
-- New model in `3d-models/mini-helmet-pilot/`: a rounded flight helmet with the visor down over the eyes, for Melvin and the regular crew bots. Not printed yet, and not in the store yet.
+- New model in `3d-models/mini-helmet-pilot/`: a rounded flight helmet with the visor down over the eyes, for Melvin and the regular crew bots. Not printed yet.
+- It fits snugly, unlike the mecha helmet: less room around the head and ears, and four crush ribs inside that grip the head.
+- New product, Plastic Space Pilot Helmet ($4), in eight colours.
 
 ## 2026-12-12 — The Repair Bay, and both in the store
 

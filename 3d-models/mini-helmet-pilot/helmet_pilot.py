@@ -22,6 +22,12 @@ VISOR_LOW = 55.0           # visor bottom edge: just under the eyes (they start 
 VISOR_TOP = 80.0
 FACE_Y = -20.9             # the face details stick out to y = -19.9; this leaves 1 mm
 SCALE = 0.85
+# Snug fit (the mecha helmet's 0.9 / 0.45 left it loose). Model units; x 0.85 at print size.
+CAV = 0.4                  # room around the head: 0.34 mm at print size
+EAR_GAP = 0.15             # room each side of the ears: 0.13 mm, so the slot sides grip the ears
+RIB_IN = 0.12              # crush ribs reach 0.12 into the head's sides (0.1 mm) and squash as it goes on
+RIB_Y, RIB_W = 9.4, 1.6    # on the flat of the head's sides, just behind and in front of the ear slots
+RIB_Z0, RIB_Z1 = RIM_Z, 70.0
 
 
 def rbox(hw, hd, r, z, t=0.01):
@@ -37,6 +43,24 @@ def face_pocket(g):
                                 plate(14.0, 85.0, 0.5, -18.0)])     # ceiling steeper than 45 deg
 
 
+def crush_ribs():
+    """Four thin vertical ribs on the inside side walls. Each is a triangle in plan with its tip
+    RIB_IN into the head; it grows from nothing at the rim (a 45 deg lead-in) so it slides on."""
+    wall = v1.HEAD_W / 2 + CAV + 0.3            # rooted 0.3 into the wall
+    tip = v1.HEAD_W / 2 - RIB_IN
+    depth = wall - tip
+    ribs = Manifold()
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            tri = [(wall, -RIB_W / 2), (wall, RIB_W / 2), (tip, 0)]
+            r = CrossSection([np.array(tri if sx > 0 else [(-x, y) for x, y in tri[::-1]], float)])
+            rib = r.extrude(RIB_Z1 - RIB_Z0 - depth).translate([0, sy * RIB_Y, RIB_Z0 + depth])
+            foot = Manifold.batch_hull([Manifold.cube([0.01, RIB_W, 0.01], center=True).translate([sx * wall, sy * RIB_Y, RIB_Z0]),
+                                        r.extrude(0.01).translate([0, sy * RIB_Y, RIB_Z0 + depth])])
+            ribs = ribs + rib + foot
+    return ribs
+
+
 def outside(d=0.0):
     """The helmet's outer surface, grown by d: a rounded neck band, full cheeks and a rounded dome."""
     return Manifold.batch_hull([rbox(28.3 + d, 25.0 + d, 11 + d, RIM_Z), rbox(28.6 + d, 25.3 + d, 11 + d, RIM_Z + 6),
@@ -47,7 +71,7 @@ def outside(d=0.0):
 
 def build():
     # ---- the inside: the mecha helmet's cavity plus a shallow pocket for the face details
-    inner = v1.shell(v1.CAV, 0)[0] + face_pocket(0)
+    inner = v1.shell(CAV, 0)[0] + face_pocket(0)
 
     # ---- the outside: a rounded dome on a rounded neck band
     outer = outside()
@@ -72,13 +96,14 @@ def build():
         h = h + piv
 
     h = h - inner     # hollow it out after everything is added to the outside
+    h = h + crush_ribs()
 
     # ---- the mouth opening under the visor, with a nose notch (45 deg sides)
     m = [(-20.5, RIM_Z - 10), (20.5, RIM_Z - 10), (20.5, VISOR_LOW), (6, VISOR_LOW), (0, VISOR_LOW + 6), (-6, VISOR_LOW), (-20.5, VISOR_LOW)]
     h = h - CrossSection([np.array(m, float)]).extrude(60).rotate([90, 0, 0]).translate([0, -17, 0])
 
     # ---- ear slots and the antenna pockets (as on the mecha helmet)
-    er = v1.EAR_R + v1.EAR_GAP
+    er = v1.EAR_R + EAR_GAP
     for sx in (-1, 1):
         s = CrossSection([np.array(gothic(er, v1.EAR_Z, RIM_Z - 10), float)]).extrude(30).rotate([90, 0, 90])
         h = h - s.translate([19 if sx > 0 else -49, 0, 0])
@@ -92,7 +117,7 @@ def build():
 
 def wall_check(outer):
     """Volume of the inside grown by 1.6 mm that pokes out of the outside (0 = walls are all >= 1.6)."""
-    g = v1.shell(v1.CAV + 1.6, 0)[0] + face_pocket(1.6)
+    g = v1.shell(CAV + 1.6, 0)[0] + face_pocket(1.6)
     return ((g ^ Manifold.cube([200, 200, 200]).translate([-100, -100, RIM_Z + 8])) - outer).volume()
 
 
