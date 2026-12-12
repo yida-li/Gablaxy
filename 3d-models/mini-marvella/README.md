@@ -1,5 +1,7 @@
 # Mini Marvella the Merry Bot
 
+> **To print: load `mini_marvella_v3_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 77.7 mm**. The full-size STL needs 85% scale; forget it and the helmets, saucer and shuttle won't fit.
+
 > The first of the **PLA editions**: the metal Marvella is stuck on Gablaxy Prime, so this one is printed on Earth, in pink.
 
 ## v3: printed, success

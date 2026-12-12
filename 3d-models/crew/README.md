@@ -16,17 +16,21 @@ The script rebuilds Melvin and Marvella to exactly the size and volume of the on
 
 | Bot | Recipe | File | Print at |
 | --- | --- | --- | --- |
-| Melvin | droopy lids, frown | `../mini-melvin/mini_melvin.stl` | 85% |
-| Marvella | closed ^ ^ eyes, smile, cheeks | `../mini-marvella/mini_marvella_v3.stl` | 85% |
+| Melvin | droopy lids, frown | `../mini-melvin/mini_melvin_print.stl` | 100% |
+| Marvella | closed ^ ^ eyes, smile, cheeks | `../mini-marvella/mini_marvella_v3_print.stl` | 100% |
 | Mk. II | tiny: half of Melvin, heavier lids, one antenna, a big "II" on the chest | `mk2_tiny.stl` | **100%** |
-| Melvin Pro | headphones with a band, "MELVIN PRO" chest screen | `pro.stl` | 85% |
+| Melvin Pro | headphones with a band, "MELVIN PRO" chest screen | `pro_print.stl` | 100% |
 | Mega Melvin | 2x Melvin, glowing eyes, hex ear pods, shoulder pads with spikes, shin guards, bracers, belt, backpack with thrusters, head crest | `mega_melvin.stl` | **100%** |
-| Luma | raised heart eyes, smile, cheeks, both arms waving | `luma.stl` | 85% |
-| Mindi | wide worried eyes, raised brows, small frown | `mindi.stl` | 85% |
-| Murt | lids slammed down, V brows, gritted teeth | `murt.stl` | 85% |
-| Zed | nearly closed eyes, a little "o" mouth | `zed.stl` | 85% |
+| Luma | raised heart eyes, smile, cheeks, both arms waving | `luma_print.stl` | 100% |
+| Mindi | wide worried eyes, raised brows, small frown | `mindi_print.stl` | 100% |
+| Murt | lids slammed down, V brows, gritted teeth | `murt_print.stl` | 100% |
+| Zed | nearly closed eyes, a little "o" mouth | `zed_print.stl` | 100% |
+| Yida | hands on hips, small eyes, square glasses, smirk (own script in `../mini-yida/`) | `../mini-yida/yida_print.stl` | 100% |
 
-Regular bots are about 7.8 cm tall at 85%. Mk. II is 4 cm, Mega Melvin is 15.5 cm (10 x 7 cm footprint, one piece).
+Every file in the table is at print size: load it at 100%. Regular bots are 77.7 mm tall (check Z in PrusaSlicer).
+The full-size files without `_print` (91.4 mm tall) are the design files and need 85% scale.
+`python3 crew/make_print_files.py` (from `3d-models/`) rewrites the `_print` files after a change, and checks every regular bot is 77.7 mm tall.
+Mk. II is 4 cm, Mega Melvin is 15.5 cm (10 x 7 cm footprint, one piece).
 
 ## Printing
 

@@ -1,5 +1,7 @@
 # Mini Melvin the Morose Bot
 
+> **To print: load `mini_melvin_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 77.7 mm**. The full-size STL needs 85% scale; forget it and the helmets, saucer and shuttle won't fit.
+
 > In the store as **Plastic Melvin the Prototype**: the first Melvin printed on Earth, while the metal crew waits for Gablaxy Prime to come back online.
 
 ![Plastic Melvin, store photo](plastic-melvin.jpg)

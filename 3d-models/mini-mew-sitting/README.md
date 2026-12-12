@@ -1,5 +1,7 @@
 # Mini Mew the Rat Robot, sitting
 
+> **To print: load `mini_mew_sitting_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 72.7 mm**. The full-size STL needs 85% scale; forget it and the helmets, saucer and shuttle won't fit.
+
 > Mini Mew, sitting down to enjoy her cheese. The third PLA edition, printed in pink.
 
 ![The first printed sitting Mew](first-print.jpg)

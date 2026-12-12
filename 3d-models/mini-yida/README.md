@@ -1,5 +1,7 @@
 # Yida (crew bot)
 
+> **To print: load `yida_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 77.7 mm**. The full-size STL needs 85% scale; forget it and the saucer and shuttle won't fit.
+
 A crew bot with his hands on his hips, small eyes behind square glasses and a little smirk.
 
 ![Yida](preview.jpg)

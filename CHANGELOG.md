@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Print-size files for every bot
+
+- Yida was printed at full size by mistake: every crew file is drawn full size (91.4 mm) and needs 85%. Every regular bot, plus Mew, now has a `_print.stl` that's already at 85%: load it at 100%, and PrusaSlicer should show Z = 77.7 mm (72.7 for Mew). `crew/make_print_files.py` rewrites them and checks the height. Each README now says this at the top. New bots will always come with a `_print.stl`.
+
 ## 2026-12-12 — Pilot helmet v4 printed: perfect fit
 
 - The zero-clearance Space Pilot Helmet was printed and is a perfect fit on Melvin, riding the shuttle. The mecha helmet uses the same fit and hasn't been printed yet.
