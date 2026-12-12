@@ -44,3 +44,7 @@ It prints upright with the rim on the bed. The dome narrows going up, the inside
 | --- | --- |
 | 2 (not printed yet) | The mouth opening has 45° edges instead of a flat top. On the first print the flat top had to bridge in mid-air and came out stringy and sagging. |
 | 1 (printed) | First print, pink PLA. Clean except the bridged edge over the mouth opening. |
+
+## Real photos
+
+`photos/` holds photos of the first real print (v1, pink PLA, mouth bridge trimmed off by hand), worn by Melvin in the saucer and the shuttle. Cropped to the toy, camera data removed.
