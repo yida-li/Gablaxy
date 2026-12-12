@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — The War Tank
+
+- New model in `3d-models/war-tank/`: the Gablaxy War Tank T-1, with an open turret hatch that a regular bot stands in, almost half inside. Not printed yet.
+- New product, Plastic Gablaxy War Tank T-1 ($50), in eight colours. The bot is sold separately.
+
 ## 2026-12-12 — The Omega Warship
 
 - New model in `3d-models/omega-warship/`: the Gablaxy Omega Warship O-1, a 238 mm flagship with three rising decks and boot pockets for all six regular bots. Not printed yet.
