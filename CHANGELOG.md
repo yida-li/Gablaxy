@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Space Pilot Helmet
+
+- New model in `3d-models/mini-helmet-pilot/`: a rounded flight helmet with the visor down over the eyes, for Melvin and the regular crew bots. Not printed yet, and not in the store yet.
+
 ## 2026-12-12 — The Repair Bay, and both in the store
 
 - New model in `3d-models/repair-bay/`: the Gablaxy Repair Bay R-1, a repair table with a drill arm, a gripper arm, a tool wall, a toolbox, an oil can, a spare gear and a wrench. Not printed yet.
