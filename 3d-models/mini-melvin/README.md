@@ -1,6 +1,6 @@
 # Mini Melvin the Morose Bot
 
-> **To print: load `mini_melvin_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 77.7 mm**. The full-size STL needs 85% scale; forget it and the helmets, saucer and shuttle won't fit.
+> **To print: load `mini_melvin.stl` at 100%.** Every file in this repo is already at print size: PrusaSlicer should show **Z = 77.7 mm**. Never scale it.
 
 > In the store as **Plastic Melvin the Prototype**: the first Melvin printed on Earth, while the metal crew waits for Gablaxy Prime to come back online.
 
@@ -28,7 +28,7 @@ Your pocket-sized mechanical companion who's not thrilled about much, but still 
 
 | File | What it is |
 | --- | --- |
-| `mini_melvin.stl` | The current model (v2) at full size (55.6 × 37.9 × 91.4 mm). Open it in PrusaSlicer or any slicer. |
+| `mini_melvin.stl` | The current model (v2) at print size (47.3 × 32.2 × 77.7 mm). Load it at 100% in PrusaSlicer. |
 | `mini_melvin_v1_0.4n_0.15mm_PLA_MK4S_1h6m.bgcode` | The file used for the first print (v1 model), for an Original Prusa MK4S (0.4 mm HF nozzle) at 85% scale. |
 | `melvin.py` | The script that generates the model. Change the numbers, run it, get a new STL. |
 | `render.py` | Makes a quick preview image of an STL. |
@@ -49,7 +49,7 @@ Your pocket-sized mechanical companion who's not thrilled about much, but still 
 | Printer | Original Prusa MK4S, HF 0.4 mm nozzle |
 | Filament | Prusament PLA |
 | Profile | 0.15mm SPEED |
-| Scale | 85% (77 mm tall) |
+| Scale | 100% (the STL is already at print size: 77.7 mm tall) |
 | Supports | None |
 | Infill | 15% |
 | Filament used | 18.5 g (PrusaSlicer estimate) |
@@ -77,7 +77,7 @@ pip install manifold3d trimesh numpy matplotlib
 ```
 
 ```bash
-python3 melvin.py 0.85
+python3 melvin.py
 ```
 
-The number is the scale: `0.85` makes him 77 mm tall, `1.5` makes him 137 mm tall.
+With no number it writes him at print size (85%, 77.7 mm tall). A number sets another scale: `1.5` makes him 137 mm tall.

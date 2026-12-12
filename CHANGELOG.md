@@ -1,8 +1,11 @@
 # Changelog
 
-## 2026-12-12 — Print-size files for every bot
+## 2026-12-12 — Every file at print size: load everything at 100%
 
-- Yida was printed at full size by mistake: every crew file is drawn full size (91.4 mm) and needs 85%. Every regular bot, plus Mew, now has a `_print.stl` that's already at 85%: load it at 100%, and PrusaSlicer should show Z = 77.7 mm (72.7 for Mew). `crew/make_print_files.py` rewrites them and checks the height. Each README now says this at the top. New bots will always come with a `_print.stl`.
+- The bots used to be saved full size (91.4 mm) and needed 85% in the slicer; Yida got printed too big when that was missed. Now every bot STL is written at print size (77.7 mm tall; Mew 72.7, old Marvella v2 78.5), the same as the helmets, saucer, shuttle and everything else. Load every file at 100% and never scale.
+- The scripts default to print size (`melvin.py`, `marvella.py`, `marvella_v3.py`, `mew_sitting.py`, `crew.py`, `yida.py`). The bots are still drawn full size inside the scripts.
+- The short-lived `_print.stl` copies are gone: the plain file names are now the print files.
+- New `check_sizes.py` checks every bot is 77.7 mm tall, that no full-size file slipped in, and that everything fits the MK4S bed.
 
 ## 2026-12-12 — Pilot helmet v4 printed: perfect fit
 

@@ -1,6 +1,6 @@
 # Mini Marvella the Merry Bot
 
-> **To print: load `mini_marvella_v3_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 77.7 mm**. The full-size STL needs 85% scale; forget it and the helmets, saucer and shuttle won't fit.
+> **To print: load `mini_marvella_v3.stl` at 100%.** Every file in this repo is already at print size: PrusaSlicer should show **Z = 77.7 mm**. Never scale it.
 
 > The first of the **PLA editions**: the metal Marvella is stuck on Gablaxy Prime, so this one is printed on Earth, in pink.
 
@@ -27,8 +27,8 @@ Because she has Melvin's boots, she fits his saucer, the shuttle and the helmets
 
 | v3 file | What it is |
 | --- | --- |
-| `mini_marvella_v3.stl` | v3 at full size (55.6 × 36.7 × 91.4 mm). Print it at 85% (78 mm tall), upright, no supports. |
-| `marvella_v3.py` | The script for v3 (`python3 marvella_v3.py 0.85` writes it at print size). |
+| `mini_marvella_v3.stl` | v3 at print size (47.3 × 31.2 × 77.7 mm). Load it at 100%, upright, no supports. |
+| `marvella_v3.py` | The script for v3 (`python3 marvella_v3.py` writes it at print size). |
 
 The v1 and v2 notes below are kept as the log of how she got here.
 
@@ -46,7 +46,7 @@ The happiest bot in the galaxy: always smiling, always cheering, always ready to
 
 | File | What it is |
 | --- | --- |
-| `mini_marvella.stl` | The current model (v2) at full size (73.2 × 35.5 × 92.4 mm). Print it at 85%. |
+| `mini_marvella.stl` | The older v2 at print size (62.2 × 30.2 × 78.5 mm). Load it at 100%. |
 | `marvella.py` | The script that generates the model. Change the numbers, run it, get a new STL. |
 | `render.py` | Makes a quick preview image of an STL. |
 
@@ -107,7 +107,7 @@ Failures are part of the process, so they stay in the log.
 | Printer | Original Prusa MK4S, HF 0.4 mm nozzle |
 | Filament | Prusament PLA Blend (Ms. Pink) |
 | Profile | 0.15mm SPEED |
-| Scale | 85% (78.5 mm tall) |
+| Scale | 100% (the STL is already at print size: 78.5 mm tall) |
 | Supports | None |
 | Infill | 15% |
 | Brim | Optional, recommended: she stands on two boots |
@@ -127,7 +127,7 @@ pip install manifold3d trimesh numpy matplotlib
 ```
 
 ```bash
-python3 marvella.py 0.85
+python3 marvella.py
 ```
 
-The number is the scale: `0.85` makes her 78.5 mm tall, `1.2` makes her 111 mm tall.
+With no number it writes her at print size (85%, 78.5 mm tall). A number sets another scale: `1.2` makes her 111 mm tall.

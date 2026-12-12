@@ -201,7 +201,7 @@ def build():
 
 
 def main():
-    scale = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
+    scale = float(sys.argv[1]) if len(sys.argv) > 1 else 0.85   # default: print size, load at 100%
     m = build().scale([scale, scale, scale])
     mesh = m.to_mesh()
     import trimesh

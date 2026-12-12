@@ -2,7 +2,7 @@
 Yida: a crew bot with his hands on his hips, small eyes and square glasses.
 
 Built on the shared crew body (../crew/crew.py): same boots, head, ears and antennae as Melvin.
-Units are millimetres, full size; print at 85% like the other regular bots.
+Drawn full size in millimetres; yida.stl is written at 85%, the print size of every crew bot. Load it at 100%.
 Everything that sticks out has a 45-degree underside, so it prints upright with no supports.
 
 Run:  python3 yida.py
@@ -124,6 +124,4 @@ def build():
 
 
 if __name__ == "__main__":
-    m = build()
-    c.report("yida", m)                                  # full size, like the other crew files (print at 85%)
-    c.report("yida_print", m.scale([0.85, 0.85, 0.85]))  # already at print size: load and print at 100%
+    c.report("yida", build().scale([0.85, 0.85, 0.85]))   # print size, like every crew file: load at 100%

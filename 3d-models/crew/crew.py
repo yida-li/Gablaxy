@@ -7,9 +7,8 @@ helmet fit them all (except Melvin Pro, whose headphone band covers the antenna 
 Units are millimetres; Z is up, feet at Z=0. Every overhang is kept at 45 degrees or less,
 so each bot prints upright without supports.
 
-Scale: regular bots are written full size; print them at 85% like Melvin.
-mk2_tiny.stl (half of Melvin) and mega_melvin.stl (2x Melvin) are written at their final size:
-print them at 100%. Above 2.5x Mega no longer fits the MK4S and is split at the neck with pegs.
+Scale: the model is drawn full size (Melvin 91.4 mm tall), but every STL is written at print size:
+regular bots at 85% (77.7 mm tall), Mk. II at half that, Mega Melvin at twice. Load every file at 100%. Above 2.5x Mega no longer fits the MK4S and is split at the neck with pegs.
 
 Run:  python3 crew.py [name ...]      (no names = the whole crew)
 """
@@ -395,7 +394,7 @@ def build(r):
 
 # Print scale, relative to the full-size model. Regular bots print at 85% (scale it in the slicer).
 # Mk. II and Mega Melvin are written at their final size: print them at 100%.
-PRINT_SCALE = {"mk2": 0.85 * 0.5, "mega": 0.85 * 2}
+PRINT_SCALE = {"mk2": 0.85 * 0.5, "mega": 0.85 * 2}   # everything else: 0.85
 FILES = {"mk2": "mk2_tiny", "mega": "mega_melvin"}
 NECK_CUT = 45.5      # above 2.5x Mega no longer fits the MK4S, so he splits at the neck with pegs
 PEG_R, PEG_H, PEG_GAP = 8.0, 10.0, 0.10   # print mm; 0.10 mm matched the boot fit test
@@ -431,9 +430,7 @@ def socket(x, z):
 
 def export(key):
     m = build(CREW[key])
-    k = PRINT_SCALE.get(key)
-    if not k:
-        return report(key, m)
+    k = PRINT_SCALE.get(key, 0.85)
     m = m.scale([k, k, k])
     if key != "mega" or k < 2.5:
         return report(FILES.get(key, key), m)

@@ -1,6 +1,6 @@
 # Yida (crew bot)
 
-> **To print: load `yida_print.stl` at 100%.** It's already at 85%, so PrusaSlicer should show **Z = 77.7 mm**. The full-size STL needs 85% scale; forget it and the saucer and shuttle won't fit.
+> **To print: load `yida.stl` at 100%.** Every file in this repo is already at print size: PrusaSlicer should show **Z = 77.7 mm**. Never scale it.
 
 A crew bot with his hands on his hips, small eyes behind square glasses and a little smirk.
 
@@ -8,8 +8,7 @@ A crew bot with his hands on his hips, small eyes behind square glasses and a li
 
 | File | What it is |
 | --- | --- |
-| `yida_print.stl` | **Easiest to print:** already at print size (54.1 × 32.8 × 77.7 mm). Load it and print at **100%**. |
-| `yida.stl` | Full size (63.6 × 38.6 × 91.4 mm), like the other crew files: print at **85%**. |
+| `yida.stl` | Ready to print at print size (54.1 × 32.8 × 77.7 mm). Load it at **100%**. |
 | `yida.py` | The script that builds him, on top of the shared crew body in `../crew/crew.py`. |
 | `preview.jpg`, `preview-back.jpg`, `preview-rides.jpg` | 3D renders. The last one shows him in the saucer and on the shuttle with Melvin. |
 
@@ -23,7 +22,7 @@ A crew bot with his hands on his hips, small eyes behind square glasses and a li
 
 ## Printing
 
-Upright, feet on the bed, no supports. The arms slope at about 45° and the fists have a 45° fill under them. The bottom of the glasses and their arms have 45° undersides too. One solid body, watertight. Same settings as the other bots.
+Upright, feet on the bed, no supports. The arms slope at about 45° and the fists have a 45° fill under them. The bottom of the glasses and their arms have 45° undersides too. One solid body, watertight. Same settings as the other bots. (The script draws him full size, 91.4 mm, and writes the STL at 85%, like every crew bot.)
 
 ## Version history
 
