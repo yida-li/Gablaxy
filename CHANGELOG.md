@@ -1,8 +1,13 @@
 # Changelog
 
+## 2026-12-12 — The Repair Bay, and both in the store
+
+- New model in `3d-models/repair-bay/`: the Gablaxy Repair Bay R-1, a repair table with a drill arm, a gripper arm, a tool wall, a toolbox, an oil can, a spare gear and a wrench. Not printed yet.
+- New products, Plastic Gablaxy Sleep Pod Z-1 and Plastic Gablaxy Repair Bay R-1, $20 each, in eight colours. The bot is sold separately.
+
 ## 2026-12-12 — The Sleep Pod
 
-- New model in `3d-models/sleep-pod/`: the Gablaxy Sleep Pod Z-1, a horizontal pod a regular bot lies down in, with a hood over his head. Not printed yet, and not in the store yet.
+- New model in `3d-models/sleep-pod/`: the Gablaxy Sleep Pod Z-1, a horizontal pod a regular bot lies down in, with a hood over his head. Not printed yet.
 
 ## 2026-12-12 — War Tank gun lowered
 
