@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — The Omega Warship
+
+- New model in `3d-models/omega-warship/`: the Gablaxy Omega Warship O-1, a 238 mm flagship with three rising decks and boot pockets for all six regular bots. Not printed yet.
+- New product, Plastic Gablaxy Omega Warship O-1 ($100): the warship in the colour you pick with Melvin, Marvella, Mindi, Murt, Zed and Luma, each in their own colour.
+- Mew's cover picture is now a pink render that matches the rest of the crew, and every colour on every Plastic product has its picture linked again.
+
 ## 2026-12-12 — Gear in the store and in the Print Lab
 
 - The pictures no longer carry a "3D design preview" label. Alt text and product descriptions still say which images are 3D renders.
