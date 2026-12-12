@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — New crew bot: Yida
+
+- `3d-models/mini-yida/`: a crew bot with his arms crossed, small eyes behind square glasses and a smirk, built on the shared crew body. Name on his back. Prints upright with no supports at 85%. Not printed yet, not in the store yet.
+
 ## 2026-12-12 — Both helmets: zero-clearance fit
 
 - The mecha helmet and the Space Pilot Helmet were both still loose on real prints. They now have zero clearance: the inside is exactly the head and the ear slots are exactly the ears, the same as the 0.0 mm footprint test that gave the best press-fit. The crush ribs are gone. New settings `TIGHT_CAV` and `TIGHT_EAR_GAP` in `helmet_base.py`. The outside is unchanged, so the renders and Print Lab models stay.
