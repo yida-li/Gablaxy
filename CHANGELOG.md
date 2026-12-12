@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — Yida: hands on hips
+
+- Yida's arms redone from the user's sketch: hands on hips, with the elbows out and a gap next to the body. The crossed forearms are gone and his name is back on his chest.
+
 ## 2026-12-12 — New crew bot: Yida
 
 - `3d-models/mini-yida/`: a crew bot with his arms crossed, small eyes behind square glasses and a smirk, built on the shared crew body. Name on his back. Prints upright with no supports at 85%. Not printed yet, not in the store yet.

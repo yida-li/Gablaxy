@@ -1,18 +1,18 @@
 # Yida (crew bot)
 
-A crew bot with his arms crossed, small eyes behind square glasses and a little smirk. His name is on his back, because his arms cover his chest.
+A crew bot with his hands on his hips, small eyes behind square glasses and a little smirk.
 
 ![Yida](preview.jpg)
 
 | File | What it is |
 | --- | --- |
-| `yida.stl` | Ready to print. Full size (59.6 × 38.6 × 91.4 mm): print at **85%**, like the other regular bots. |
+| `yida.stl` | Ready to print. Full size (63.6 × 38.6 × 91.4 mm): print at **85%**, like the other regular bots. |
 | `yida.py` | The script that builds him, on top of the shared crew body in `../crew/crew.py`. |
 | `preview.jpg`, `preview-back.jpg` | 3D renders. |
 
 ## What's different from the rest of the crew
 
-- **Crossed arms, elbows out:** seen from the front each arm is a triangle. The upper arm runs from the shoulder out to a pointed elbow, then the forearm comes back in and folds across the chest, the right one over the left, with the fists tucked in.
+- **Hands on hips:** each arm is an open triangle at the side. The upper arm runs out and down to a pointed elbow, and the forearm comes back in to the fist on the hip, with a gap next to the body.
 - **Small eyes** (about half the size of Melvin's) behind **square glasses** with a bridge over the nose and arms running back to the sides of the head.
 - **A smirk:** a flat mouth that curls up on one side.
 - Same boots, head, ears and antennae as Melvin, so he stands in the saucer and the shuttle.
@@ -20,11 +20,12 @@ A crew bot with his arms crossed, small eyes behind square glasses and a little 
 
 ## Printing
 
-Upright, feet on the bed, no supports. Everything that sticks out has a 45° underside: the elbow triangles, the forearms, the fists, the bottom of the glasses and their arms. One solid body, watertight. Same settings as the other bots.
+Upright, feet on the bed, no supports. The arms slope at about 45° and the fists have a 45° fill under them. The bottom of the glasses and their arms have 45° undersides too. One solid body, watertight. Same settings as the other bots.
 
 ## Version history
 
 | Version | Change |
 | --- | --- |
-| 2 (not printed yet) | Elbows stick out to the sides, so the arms make triangles, like the sketch. |
+| 3 (not printed yet) | Hands on hips, from the second sketch: the crossed forearms are gone and the arms are open triangles. Name back on the chest. |
+| 2 | Elbows out with the forearms crossed over the chest. Not printed. |
 | 1 | First design: upper arms hanging straight down. Not printed. |

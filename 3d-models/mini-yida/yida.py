@@ -1,5 +1,5 @@
 """
-Yida: a crew bot with his arms crossed, small eyes and square glasses.
+Yida: a crew bot with his hands on his hips, small eyes and square glasses.
 
 Built on the shared crew body (../crew/crew.py): same boots, head, ears and antennae as Melvin.
 Units are millimetres, full size; print at 85% like the other regular bots.
@@ -26,52 +26,33 @@ def under45(part, d):
     return Manifold.batch_hull([part, part.translate([0, d, -d])])
 
 
-# ---------- body: name on the back (the crossed arms cover the chest) ----------
-
-def text_on_back(text, size, cz, depth):
-    t = text_on_front(text, size, 0, cz, BF + 0.8, depth)          # made on the front...
-    return t.rotate([0, 0, 180])                                    # ...turned round to the back
-
+# ---------- body: the same chest panel and name as the rest of the crew ----------
 
 def body():
-    lo = slab(0, 0, c.BODY_Z0, 2 * (c.LEG_X + c.LEG_R), 2 * c.LEG_R, 4.9)
-    b = Manifold.batch_hull([lo, slab(0, 0, c.BODY_Z0 + 8, c.BODY_W, c.BODY_D, 5), slab(0, 0, c.BODY_Z1, c.BODY_W, c.BODY_D, 5)])
-    return b + text_on_back("YIDA", 6.6, 32.0, 1.3)
+    return c.body("YIDA")
 
 
-# ---------- crossed arms ----------
-# Seen from the front each arm is a triangle: the upper arm runs from the shoulder out to a pointed elbow,
-# then the forearm comes back in and folds across the chest, one over the other.
-# The space inside each triangle is filled, with its underside at 45 degrees down into the body,
-# so the elbows don't hang in the air.
+# ---------- arms: hands on hips ----------
+# Each arm is an open triangle at the side: the upper arm runs from the shoulder out and down to a pointed
+# elbow, and the forearm comes back in and down to the fist on the hip, leaving a gap next to the body.
+# Both slope at about 45 degrees, so they print without supports.
 
-FORE_R = 3.6
-ARM_X = c.BODY_W / 2 + 3.2      # 20.2, same shoulders as the crew
-ELBOW_X, ELBOW_Z = 26.0, 36.0   # elbows stick out past the body sides
-FILL = 5.9                      # 45-degree fill under the forearms across the chest
+SHOULDER = (c.BODY_W / 2 + 3.2, 0.0, c.BODY_Z1 - 5)   # (20.2, 0, 37), same shoulders as the crew
+ELBOW = (29.0, 0.0, 27.5)
+HIP = (18.0, -0.5, 17.5)
 
 
-def capsule(a, b, r):
-    return Manifold.batch_hull([sphere(r, a), sphere(r, b)])
-
-
-def crossed_arms():
+def arms_on_hips():
     parts = []
-    y = BF - FORE_R + 2.0        # forearm centre across the chest: sunk 2 mm into it
-    for sx, z, out in ((-1, 31.0, 0.0), (1, 33.5, 1.8)):   # left forearm low and behind, right high and in front
-        shoulder = [sx * ARM_X, 0, c.BODY_Z1 - 5]
-        eb = [sx * ELBOW_X, -2.0, ELBOW_Z]               # elbow, back
-        ef = [sx * (ELBOW_X - 1.0), -9.0, z]             # elbow, front, where the forearm starts
-        pts = [sphere(5, shoulder), sphere(3.8, eb), sphere(3.8, ef)]
-        # copies 14 in, 7 back and 16.5 down: steeper than 45 degrees, and they end inside the body and legs
-        pts += [p.translate([-sx * 14.0, 7.0, -16.5]) for p in (sphere(3.8, eb), sphere(3.8, ef))]
-        parts.append(Manifold.batch_hull(pts))           # upper arm + filled triangle
-        hand_x = -sx * 13.0
-        yy = y - out
-        parts.append(under45(capsule(ef, [hand_x, yy, z], FORE_R), FILL))
-        parts.append(under45(sphere(4.0, [hand_x, yy, z + 0.6]), FILL))        # fist
-        for dx in (-1.6, 1.6):                                                  # knuckles on top
-            parts.append(sphere(1.5, [hand_x + dx, yy - 1.0, z + 4.0]))
+    for sx in (-1, 1):
+        sh = [sx * SHOULDER[0], SHOULDER[1], SHOULDER[2]]
+        el = [sx * ELBOW[0], ELBOW[1], ELBOW[2]]
+        hp = [sx * HIP[0], HIP[1], HIP[2]]
+        parts.append(sphere(5, sh))                                              # shoulder
+        parts.append(Manifold.batch_hull([sphere(3.8, sh), sphere(2.8, el)]))    # upper arm, narrowing to the elbow
+        parts.append(Manifold.batch_hull([sphere(2.8, el), sphere(3.6, hp)]))    # forearm
+        fist = sphere(4.2, hp)
+        parts.append(Manifold.batch_hull([fist, fist.translate([-sx * 3.5, 0, -3.5])]))   # fist, 45-degree fill under it
     return parts
 
 
@@ -131,7 +112,7 @@ def build():
     c.BIG, c.TINY = False, False
     parts = c.feet_and_legs()
     parts.append(body())
-    parts += crossed_arms()
+    parts += arms_on_hips()
     parts.append(Manifold.cylinder(4, 8, 8).translate([0, 0, c.BODY_Z1 - 1]))  # neck collar
     head = c.head_shell()
     for cut in smirk():
