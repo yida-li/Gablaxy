@@ -40,12 +40,15 @@ def body():
 
 
 # ---------- crossed arms ----------
-# Upper arms hang at the sides to the elbows; the forearms fold across the chest, one over the other.
-# Each forearm has a 45-degree fill behind and under it that ends inside the body, so nothing hangs in the air.
+# Seen from the front each arm is a triangle: the upper arm runs from the shoulder out to a pointed elbow,
+# then the forearm comes back in and folds across the chest, one over the other.
+# The space inside each triangle is filled, with its underside at 45 degrees down into the body,
+# so the elbows don't hang in the air.
 
 FORE_R = 3.6
 ARM_X = c.BODY_W / 2 + 3.2      # 20.2, same shoulders as the crew
-FILL = 5.7                      # how far back and down the 45-degree fill goes
+ELBOW_X, ELBOW_Z = 26.0, 36.0   # elbows stick out past the body sides
+FILL = 5.9                      # 45-degree fill under the forearms across the chest
 
 
 def capsule(a, b, r):
@@ -54,17 +57,18 @@ def capsule(a, b, r):
 
 def crossed_arms():
     parts = []
-    y = BF - FORE_R + 2.0        # forearm centre: sunk 2 mm into the chest
-    for sx, z, out in ((-1, 29.5, 0.0), (1, 34.5, 1.8)):   # left arm low, right arm high and in front
-        x = sx * ARM_X
-        parts.append(sphere(5, [x, 0, c.BODY_Z1 - 5]))                         # shoulder
-        elbow = [x, -2.0, z]
-        parts.append(capsule([x, 0, c.BODY_Z1 - 5], elbow, 3.8))                # upper arm
-        parts.append(Manifold.batch_hull([sphere(3.8, elbow),                    # elbow: cone down and in
-                                          sphere(0.6, [sx * (c.BODY_W / 2 - 3.3), -1.7, z - 9.2])]))
+    y = BF - FORE_R + 2.0        # forearm centre across the chest: sunk 2 mm into it
+    for sx, z, out in ((-1, 31.0, 0.0), (1, 33.5, 1.8)):   # left forearm low and behind, right high and in front
+        shoulder = [sx * ARM_X, 0, c.BODY_Z1 - 5]
+        eb = [sx * ELBOW_X, -2.0, ELBOW_Z]               # elbow, back
+        ef = [sx * (ELBOW_X - 1.0), -9.0, z]             # elbow, front, where the forearm starts
+        pts = [sphere(5, shoulder), sphere(3.8, eb), sphere(3.8, ef)]
+        # copies 14 in, 7 back and 16.5 down: steeper than 45 degrees, and they end inside the body and legs
+        pts += [p.translate([-sx * 14.0, 7.0, -16.5]) for p in (sphere(3.8, eb), sphere(3.8, ef))]
+        parts.append(Manifold.batch_hull(pts))           # upper arm + filled triangle
         hand_x = -sx * 13.0
         yy = y - out
-        parts.append(under45(capsule([x, -2.0, z], [hand_x, yy, z], FORE_R), FILL))
+        parts.append(under45(capsule(ef, [hand_x, yy, z], FORE_R), FILL))
         parts.append(under45(sphere(4.0, [hand_x, yy, z + 0.6]), FILL))        # fist
         for dx in (-1.6, 1.6):                                                  # knuckles on top
             parts.append(sphere(1.5, [hand_x + dx, yy - 1.0, z + 4.0]))
