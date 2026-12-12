@@ -8,14 +8,14 @@ A crew bot with his hands on his hips, small eyes behind square glasses and a li
 | --- | --- |
 | `yida.stl` | Ready to print. Full size (63.6 × 38.6 × 91.4 mm): print at **85%**, like the other regular bots. |
 | `yida.py` | The script that builds him, on top of the shared crew body in `../crew/crew.py`. |
-| `preview.jpg`, `preview-back.jpg` | 3D renders. |
+| `preview.jpg`, `preview-back.jpg`, `preview-rides.jpg` | 3D renders. The last one shows him in the saucer and on the shuttle with Melvin. |
 
 ## What's different from the rest of the crew
 
 - **Hands on hips:** each arm is an open triangle at the side. The upper arm runs out and down to a pointed elbow, and the forearm comes back in to the fist on the hip, with a gap next to the body.
 - **Small eyes** (about half the size of Melvin's) behind **square glasses** with a bridge over the nose and arms running back to the sides of the head.
 - **A smirk:** a flat mouth that curls up on one side.
-- Same boots, head, ears and antennae as Melvin, so he stands in the saucer and the shuttle.
+- Same boots, head, ears and antennae as Melvin. Checked by fitting the models: he stands in the saucer and in either seat on the shuttle, and his elbows touch nothing (his only contact is his boots in the pockets, the same as Melvin). He also fits on the shuttle next to another bot. See `preview-rides.jpg`.
 - The mecha and pilot helmets don't fit him: the arms of his glasses run into the helmet walls (checked by fitting the models).
 
 ## Printing
