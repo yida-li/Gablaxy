@@ -6,7 +6,8 @@ A crew bot with his hands on his hips, small eyes behind square glasses and a li
 
 | File | What it is |
 | --- | --- |
-| `yida.stl` | Ready to print. Full size (63.6 × 38.6 × 91.4 mm): print at **85%**, like the other regular bots. |
+| `yida_print.stl` | **Easiest to print:** already at print size (54.1 × 32.8 × 77.7 mm). Load it and print at **100%**. |
+| `yida.stl` | Full size (63.6 × 38.6 × 91.4 mm), like the other crew files: print at **85%**. |
 | `yida.py` | The script that builds him, on top of the shared crew body in `../crew/crew.py`. |
 | `preview.jpg`, `preview-back.jpg`, `preview-rides.jpg` | 3D renders. The last one shows him in the saucer and on the shuttle with Melvin. |
 

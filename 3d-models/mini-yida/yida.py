@@ -124,4 +124,6 @@ def build():
 
 
 if __name__ == "__main__":
-    c.report("yida", build())
+    m = build()
+    c.report("yida", m)                                  # full size, like the other crew files (print at 85%)
+    c.report("yida_print", m.scale([0.85, 0.85, 0.85]))  # already at print size: load and print at 100%
