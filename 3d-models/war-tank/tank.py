@@ -1,7 +1,7 @@
 """Gablaxy War Tank T-1: a battle tank with an open turret hatch that a crew bot stands in,
 a bit more than half his body inside. Print size in mm (print at 100%). Flat bottom, no supports:
 every block has vertical walls or narrows going up, the track ends lean out less than 30 deg,
-the gun is raised 45 deg. Boot pockets in the hatch floor are the same as on the saucer (bots at 85%)."""
+the gun lies level on the deck, held over the glacis by a thin fin. Boot pockets in the hatch floor are the same as on the saucer (bots at 85%)."""
 from pathlib import Path
 import numpy as np
 from manifold3d import Manifold, CrossSection, FillRule
@@ -77,11 +77,16 @@ def build():
     # ---- turret: an octagon that narrows going up, a bit behind the middle
     tc = (0.0, 12.0)
     body = body + octagon(38, tc[0], tc[1], DECK - 0.01, TURRET_TOP, 32)
-    # gun mantlet and the main gun, raised 45 deg toward the front
-    body = body + frustum(rect(-11, 11, -28, -14), DECK - 0.01, rect(-8, 8, -24, -16), 60)
-    gun = Manifold.cylinder(60, 4.2, 3.6, 8).rotate([0, 0, 22.5]).rotate([45, 0, 0])     # tips toward -Y, up 45 deg
-    brake = Manifold.cylinder(9, 5.6, 5.6, 8).rotate([0, 0, 22.5]).translate([0, 0, 54]).rotate([45, 0, 0])
-    body = body + (gun + brake).translate([0, -20, 50])
+    # gun mantlet and the main gun, level and lying on the deck (prints without supports)
+    body = body + frustum(rect(-11, 11, -28, -14), DECK - 0.01, rect(-8, 8, -24, -16), 56)
+    GR = 4.0                                   # barrel radius; a flat octagon face rests on the deck
+    gz = DECK + GR * np.cos(np.pi / 8)         # barrel axis height
+    gun = Manifold.cylinder(64, GR, GR, 8).rotate([0, 0, 22.5]).rotate([90, 0, 0]).translate([0, -20, gz])
+    brake = Manifold.cylinder(9, 5.4, 5.4, 8).rotate([0, 0, 22.5]).rotate([90, 0, 0]).translate([0, -75, gz])
+    # where the barrel runs past the deck over the glacis, a thin travel-lock fin holds it up
+    pts = [(x, y, z) for x in (-2.1, 2.1) for (y, z) in ((-57, DECK - 0.5), (-57, DECK + 0.5), (-84, 25.5), (-84, DECK + 0.5))]
+    fin = Manifold.hull_points(pts)
+    body = body + gun + brake + fin
     # periscope and a small sensor block on the turret roof, beside the hatch
     body = body + frustum(rect(18, 27, -4, 4), TURRET_TOP - 0.01, rect(19.5, 25.5, -2.5, 2.5), TURRET_TOP + 6)
     body = body + frustum(rect(-27, -18, -4, 4), TURRET_TOP - 0.01, rect(-26, -19, -3, 3), TURRET_TOP + 4)
@@ -98,7 +103,7 @@ def build():
 
     # ---- names on the rear deck and the turret sides
     body = body - text_top("GABLAXY", 6, 0, 52, DECK, 0.6)
-    body = body - text_top("T-1", 6, 0, -40, DECK, 0.6)
+    body = body - text_top("T-1", 6, -28, -40, DECK, 0.6)
     return body ^ Manifold.cube([400, 400, 400]).translate([-200, -200, 0])
 
 

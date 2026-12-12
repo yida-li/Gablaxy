@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12 — War Tank gun lowered
+
+- The War Tank's main gun now lies level on the deck instead of being raised 45°. It looks cleaner and prints without supports; a thin fin holds it over the sloped front. New renders for every colour.
+
 ## 2026-12-12 — The War Tank
 
 - New model in `3d-models/war-tank/`: the Gablaxy War Tank T-1, with an open turret hatch that a regular bot stands in, almost half inside. Not printed yet.
