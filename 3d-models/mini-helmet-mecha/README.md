@@ -41,7 +41,7 @@ It prints upright with the rim on the bed. The armour narrows going up, the insi
 
 | Version | Change |
 | --- | --- |
-| C, tight (not printed yet) | Zero clearance round the head and ears, no ribs. The snug version was still loose. |
+| C, tight (printed) | Zero clearance round the head and ears, no ribs. The snug version was still loose. Printed in pink PLA: a tight fit that stays on. Photo: `../mini-helmet-pilot/photos/helmets-shuttle-front.jpg`, worn by Yida next to Melvin in the pilot helmet. |
 | C, snug | Less room around the head and ears, plus four crush ribs inside, because the first print was a little loose. |
 | C, thick fins | The fin tips came out fuzzy on the first print because they were very thin (1.2 mm). The fins are now about 4 times thicker: 4.8 mm at the tip, 5 mm at the base. |
 | C (printed) | First print. The helmet fits well. The fin tips were rough and stringy. |

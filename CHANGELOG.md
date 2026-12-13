@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 — Both tight helmets printed, Yida printed
+
+- The tight (zero-clearance) mecha helmet is printed and fits: Yida wears it, next to Melvin in the tight pilot helmet, both riding the shuttle. Two new photos in `3d-models/mini-helmet-pilot/photos/`, also added to both helmet product pages.
+- Yida v3 is printed. The mecha helmet fits him even though the model check said his glasses might rub.
+
 ## 2026-12-12 — Every file at print size: load everything at 100%
 
 - The bots used to be saved full size (91.4 mm) and needed 85% in the slicer; Yida got printed too big when that was missed. Now every bot STL is written at print size (77.7 mm tall; Mew 72.7, old Marvella v2 78.5), the same as the helmets, saucer, shuttle and everything else. Load every file at 100% and never scale.

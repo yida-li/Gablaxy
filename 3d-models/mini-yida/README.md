@@ -18,7 +18,7 @@ A crew bot with his hands on his hips, small eyes behind square glasses and a li
 - **Small eyes** (about half the size of Melvin's) behind **square glasses** with a bridge over the nose and arms running back to the sides of the head.
 - **A smirk:** a flat mouth that curls up on one side.
 - Same boots, head, ears and antennae as Melvin. Checked by fitting the models: he stands in the saucer and in either seat on the shuttle, and his elbows touch nothing (his only contact is his boots in the pockets, the same as Melvin). He also fits on the shuttle next to another bot. See `preview-rides.jpg`.
-- The mecha and pilot helmets don't fit him: the arms of his glasses run into the helmet walls (checked by fitting the models).
+- **Helmets:** the model check said the arms of his glasses would rub on the helmet walls, but the real print wears the tight mecha helmet fine (see `../mini-helmet-pilot/photos/helmets-shuttle-front.jpg`). The pilot helmet hasn't been tried on him yet.
 
 ## Printing
 
@@ -28,6 +28,6 @@ Upright, feet on the bed, no supports. The arms slope at about 45° and the fist
 
 | Version | Change |
 | --- | --- |
-| 3 (not printed yet) | Hands on hips, from the second sketch: the crossed forearms are gone and the arms are open triangles. Name back on the chest. |
+| 3 (printed) | Hands on hips, from the second sketch: the crossed forearms are gone and the arms are open triangles. Name back on the chest. Printed in pink PLA: rides the shuttle and wears the mecha helmet. |
 | 2 | Elbows out with the forearms crossed over the chest. Not printed. |
 | 1 | First design: upper arms hanging straight down. Not printed. |

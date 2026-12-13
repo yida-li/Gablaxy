@@ -46,4 +46,7 @@ It prints upright with the rim on the bed. The dome narrows going up, the inside
 
 ## Real photos
 
-`photos/` holds photos of the first real print (v1, pink PLA, mouth bridge trimmed off by hand), worn by Melvin in the saucer and the shuttle. Cropped to the toy, camera data removed.
+`photos/` holds real photos, cropped to the toys with the camera data removed:
+
+- `pilot-real-*.jpg`: the first print (v1, pink PLA, mouth bridge trimmed off by hand), worn by Melvin in the saucer and the shuttle.
+- `helmets-shuttle-*.jpg`: the tight v4 on Melvin and the tight mecha helmet on Yida, riding the shuttle together. Both are pink PLA.
