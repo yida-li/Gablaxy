@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — Yida in the store, free with any order
+
+- New product **Plastic Yida the Cool Bot** ($4, 8 colours, in The Crew), with colour renders in `3d-models/mini-yida/previews/`.
+- Automatic discount "Free Yida bot with any order": buy any other product and one Yida is free, Dec 13 to Dec 31, 2026 (11:59 pm Eastern). One per order.
+- Announcement bar: "Free Yida bot with every order, until Dec 31. Add him to your cart.", linking to Yida, shown first. Remove it after Dec 31.
+
 ## 2026-12-13 — Both tight helmets printed, Yida printed
 
 - The tight (zero-clearance) mecha helmet is printed and fits: Yida wears it, next to Melvin in the tight pilot helmet, both riding the shuttle. Two new photos in `3d-models/mini-helmet-pilot/photos/`, also added to both helmet product pages.

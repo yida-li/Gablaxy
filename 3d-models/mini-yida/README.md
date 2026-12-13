@@ -4,6 +4,8 @@
 
 A crew bot with his hands on his hips, small eyes behind square glasses and a little smirk.
 
+In the store as **Plastic Yida the Cool Bot** ($4, 8 colours). Free with any order until December 31, 2026.
+
 ![Yida](preview.jpg)
 
 | File | What it is |

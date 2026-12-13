@@ -5,6 +5,13 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_free_yida": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free Yida bot with every order, until Dec 31. Add him to your cart.",
+            "link": "shopify://products/plastic-yida-the-cool-bot"
+          }
+        },
         "announcement_series3": {
           "type": "announcement",
           "settings": {
@@ -21,6 +28,7 @@
         }
       },
       "block_order": [
+        "announcement_free_yida",
         "announcement_series3",
         "announcement_w9twLR"
       ],
