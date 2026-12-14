@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Battle Mech MX-1
+
+- `3d-models/battle-mech/`: MX-1, a 21 cm battle robot with a cockpit in its chest that a bot climbs into (105 × 61 × 213 mm). Shield, shoulder cannon, back thrusters, visor head with antennae. Fits Melvin, Marvella, Yida, Pro, Mindi, Murt and Zed. Prints standing up without supports. Build script, README and 3D renders. Not printed yet. Not in the store yet.
+
 ## 2026-12-14 — Robot dog Sprocket
 
 - `3d-models/robot-dog/`: Sprocket, a blocky robot dog with floppy ears, a snout, square paws and an antenna tail (27 × 62 × 44 mm). Prints standing on its paws without supports. Build script, README and 3D renders. Renders in all eight PLA colours. Not printed yet.
