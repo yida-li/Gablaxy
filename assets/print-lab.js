@@ -230,33 +230,14 @@
     const qs = [mode === 'build' ? 'mode=build' : '', items.length ? `scene=${encodeURIComponent(toString())}` : ''].filter(Boolean).join('&');
     try { history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}`); } catch (e) { /* ignore */ }
   }
-  // how many MK4S plates the scene needs (simple shelf packing, pieces may turn 90 degrees)
-  function plates() {
-    const fp = items.map((i) => { const s = CAT[i.key].size; return [Math.max(s[0], s[1]), Math.min(s[0], s[1])]; }).sort((a, b) => b[1] - a[1]);
-    const P = [];
-    fp.forEach(([w, d]) => {
-      if (w > BED[0]) { w = Math.min(w, BED[0]); }
-      let placed = false;
-      for (const p of P) {
-        for (const row of p.rows) if (row.x + w <= BED[0] && d <= row.d) { row.x += w + 4; placed = true; break; }
-        if (placed) break;
-        if (p.y + d <= BED[1]) { p.rows.push({ x: w + 4, d }); p.y += d + 4; placed = true; break; }
-      }
-      if (!placed) P.push({ rows: [{ x: w + 4, d }], y: d + 4 });
-    });
-    return P.length;
-  }
   function drawStats() {
     if (!items.length) { $('stats').innerHTML = ''; return; }
     const g = items.reduce((a, i) => a + CAT[i.key].grams, 0);
     const m = items.reduce((a, i) => a + CAT[i.key].minutes, 0);
     const est = items.some((i) => CAT[i.key].estimated) ? '~' : '';
     const L = Math.max(...items.map((i) => CAT[i.key].layers));
-    const n = plates();
-    const cents = items.reduce((a, i) => a + ((variant(i) || {}).cents || 0), 0);
     const cell = (k, v) => `<div class="print-lab__stat"><span>${k}</span><b>${v}</b></div>`;
-    $('stats').innerHTML = cell('PLA', `${est}${Math.round(g)} g`) + cell('Print time', `${est}${hm(m)}`) + cell('Layers', `${L} × 0.15 mm`)
-      + cell('Filament', `${est}${money(Math.round(g * (cfg.filamentPerKg || 30) / 10))}`) + cell('MK4S plates', `${n}`) + cell('Scene price', money(cents));
+    $('stats').innerHTML = cell('PLA', `${est}${Math.round(g)} g`) + cell('Print time', `${est}${hm(m)}`) + cell('Layers', `${L} × 0.15 mm`);
   }
   function drawPhotos() {
     const seen = new Set();
