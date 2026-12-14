@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Robot dog Sprocket
+
+- `3d-models/robot-dog/`: Sprocket, a blocky robot dog with floppy ears, a snout, square paws and an antenna tail (27 × 62 × 44 mm). Prints standing on its paws without supports. Build script, README and 3D renders. Not printed yet, not in the store yet.
+
 ## 2026-12-14 — Two new alien pets: Pip and Gloop
 
 - `3d-models/alien-pip/`: Pip, a tiny one-eyed alien with two bobble antennae (17 × 17 × 24 mm).
