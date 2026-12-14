@@ -14,6 +14,7 @@ The pictures are 3D renders. Not printed yet.
 |---|---|
 | `sprocket.stl` | 27 × 62 × 44 mm, at print size (print at 100%). |
 | `sprocket.py` | The script that builds the model (manifold3d). Run `python3 sprocket.py` to rebuild the STL. |
+| `previews/` | Renders in the eight PLA colours (Orange, Black, Yellow, Red, Pink, Blue, Teal, White). |
 | `preview-side.jpg`, `preview-back.jpg` | The side and the back. |
 | `preview-extra.jpg` | Next to Yida, for size. |
 
