@@ -5,7 +5,7 @@ Built in the bots' base coordinates; the print file is scaled to 85 %, like the 
 Same proven inside as the mecha helmet (rests on the ears, antennae hidden in two pockets in
 the crown), plus room in front for the face details, since the visor is closed.
 Prints upright, rim on the bed, no supports: the dome narrows going up, the inside roof is
-45 deg, the visor and side pods have 45 deg undersides, and the mouth opening has 45 deg edges
+45 deg, the visor and side pods have 45 deg undersides, and the mouth opening has 60 deg edges
 (no bridges)."""
 import sys
 from pathlib import Path
@@ -20,7 +20,8 @@ from helmet_bubble import gothic
 RIM_Z = v1.RIM_Z           # 48: bottom of the helmet
 VISOR_LOW = 55.0           # visor bottom edge: just under the eyes (they start at 56)
 VISOR_TOP = 80.0
-MOUTH_X = 6.0              # half-width of the opening at the visor edge; 13 at the rim
+MOUTH_X = 3.5              # half-width of the opening at the visor edge; 7.5 at the rim
+NOTCH_ANGLE = 60.0         # v5: notch edges rise at 60 deg (45 deg printed wavy on the real helmet)
 FACE_Y = -20.9             # the face details stick out to y = -19.9; this leaves 1 mm
 SCALE = 0.85
 CAV = v1.TIGHT_CAV           # v4: zero clearance round the head, shared with the mecha helmet
@@ -76,11 +77,13 @@ def build():
 
     h = h - inner     # hollow it out after everything is added to the outside
 
-    # ---- the mouth opening under the visor: a nose notch, then 45 deg edges down to the cheeks.
+    # ---- the mouth opening under the visor: a nose notch, then steep edges down to the cheeks.
     # No flat top, so nothing has to bridge (the first print sagged over a flat-topped opening).
+    # v5: the edges rise at 60 deg, not 45: at 45 the real print came out wavy along the visor's bottom edge.
     lo = RIM_Z - 10
-    side = MOUTH_X + (VISOR_LOW - lo)            # where the 45 deg edge meets the cut's bottom
-    m = [(-side, lo), (side, lo), (MOUTH_X, VISOR_LOW), (0, VISOR_LOW + MOUTH_X), (-MOUTH_X, VISOR_LOW)]
+    k = np.tan(np.radians(NOTCH_ANGLE))
+    side = MOUTH_X + (VISOR_LOW - lo) / k        # where the edge meets the cut's bottom
+    m = [(-side, lo), (side, lo), (MOUTH_X, VISOR_LOW), (0, VISOR_LOW + MOUTH_X * k), (-MOUTH_X, VISOR_LOW)]
     h = h - CrossSection([np.array(m, float)]).extrude(60).rotate([90, 0, 0]).translate([0, -17, 0])
 
     # ---- ear slots and the antenna pockets (as on the mecha helmet)

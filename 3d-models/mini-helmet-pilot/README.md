@@ -19,7 +19,7 @@ These pictures are 3D renders. The helmet hasn't been printed yet.
 - It slides straight down. The ears go through two slots that are open at the bottom, and the antennae go up into two hidden pockets in the crown, like on the mecha helmet.
 - **It's tight, so it stays on.** The inside is exactly the size of the head and the ear slots are exactly the size of the ears: zero clearance, the same as the 0.0 mm footprint test that gave the best press-fit on the MK4S (printed holes come out slightly small). The earlier versions with room and crush ribs were still loose on real prints.
 - The visor is closed, so there's an extra pocket inside the front for the face details (they stand about 2 mm proud of the head). It is full width up to the eyes and narrower above them.
-- The visor comes down to just under the eyes. The mouth shows through a pointed opening below it: a notch over the nose, then edges sloping down at 45° to the cheeks.
+- The visor comes down to just under the eyes. The mouth shows through a pointed opening below it: a narrow notch over the nose, then edges sloping down at 60° to the cheeks.
 - Checked by sliding the model down onto Melvin, Marvella, Mindi, Murt, Zed and Luma in 0.25 mm steps: it touches the head all round (surface contact only) and sits on the ears. Melvin Pro's headphones don't fit, the same as with the mecha helmet.
 - Every wall is at least 1.6 mm thick before scaling (about 1.4 mm at print size).
 - It's a press-fit: push it on firmly. If it's too tight on your printer, sand the inside walls a little. `TIGHT_CAV` and `TIGHT_EAR_GAP` in `../mini-helmet-mecha/helmet_base.py` set the room.
@@ -33,12 +33,13 @@ These pictures are 3D renders. The helmet hasn't been printed yet.
 
 ## Designed to print without supports
 
-It prints upright with the rim on the bed. The dome narrows going up, the inside roof is at 45°, the visor and pivots have 45° undersides, and the ear slots and the mouth opening have pointed tops, so nothing has to bridge.
+It prints upright with the rim on the bed. The dome narrows going up, the inside roof is at 45°, the visor and pivots have 45° undersides, and the ear slots and the mouth opening have pointed tops, so nothing has to bridge. The mouth opening's edges are at 60°: at 45° they printed wavy.
 
 ## Version history
 
 | Version | Change |
 | --- | --- |
+| 5 | The mouth opening's edges rise at 60° instead of 45°, with a narrower notch over the nose. On the v4 print the 45° edges along the visor's bottom came out wavy, with a ragged lip on one side. The inside is unchanged, so the fit is the same as v4. Not printed yet. |
 | 4 (printed) | Zero clearance round the head and ears, no ribs. Both helmets were still loose. Printed in pink PLA: a perfect fit on Melvin, and he still fits the shuttle with it on. |
 | 3 | Bigger ribs (0.26 mm) and tighter ear slots. Not printed. |
 | 2 | The mouth opening has 45° edges instead of a flat top. On the first print the flat top had to bridge in mid-air and came out stringy and sagging. |

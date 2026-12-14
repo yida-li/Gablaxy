@@ -8,6 +8,10 @@ In the store as **Plastic Yida the Cool Bot** ($4, 8 colours). Free with any ord
 
 ![Yida](preview.jpg)
 
+![Yida printed in pink PLA](photos/yida-pink-print.jpg)
+
+The first picture is a 3D render; the second is the real print in pink PLA.
+
 | File | What it is |
 | --- | --- |
 | `yida.stl` | Ready to print at print size (54.1 × 32.8 × 77.7 mm). Load it at **100%**. |

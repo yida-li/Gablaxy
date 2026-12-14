@@ -1,9 +1,15 @@
 # Changelog
 
+## 2026-12-14 — Pilot helmet v5, Yida photo
+
+- Pilot helmet v5: the mouth opening's edges rise at 60° instead of 45° (the v4 print came out wavy along the visor's bottom edge). Inside unchanged, same fit. `pilot_helmet.stl` regenerated; not printed yet.
+- Correction to the entry below: the rough edge in the Sleep Pod photo was the pilot helmet's visor.
+- New photo of the pink Yida print: `3d-models/mini-yida/photos/yida-pink-print.jpg`.
+
 ## 2026-12-14 — Sleep Pod printed, Yida fits
 
 - The Sleep Pod is printed (pink PLA). Yida fits it standing in the tub and lying in the bed. Two photos in `3d-models/sleep-pod/photos/`, also added to the Sleep Pod and Yida product pages.
-- No model change: the rough edge seen on top of the pod in the photo is the mecha helmet's visor, not the pod's hood.
+- No model change: the rough edge seen on top of the pod in the photo is a helmet's visor, not the pod's hood.
 
 ## 2026-12-13 — Yida in the store, free with any order
 
