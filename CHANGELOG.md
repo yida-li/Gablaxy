@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Two new alien pets: Pip and Gloop
+
+- `3d-models/alien-pip/`: Pip, a tiny one-eyed alien with two bobble antennae (17 × 17 × 24 mm).
+- `3d-models/alien-gloop/`: Gloop, a big jelly alien with eyes on stalks, waving arms, drips and spots (72 × 51 × 62 mm).
+- Both print standing up without supports. Build scripts, READMEs and 3D renders included. Not printed yet, not in the store yet.
+
 ## 2026-12-14 — Print Lab: Build your own mode
 
 - The Print Lab has two modes. **Quick scenes** works as before: ready-made scenes you can change. **Build your own** starts empty, and you choose each piece: 1. a ride or home (or just the desk), 2. the crew, 3. gear and extras, 4. colours.
