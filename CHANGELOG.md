@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-14 — Six new galaxy products
+
+- New models, each with a build script, README and renders in the eight PLA colours (not printed yet):
+  - `3d-models/escape-pod/`: Escape Pod E-1, a one-bot capsule with a doorway and boot pockets.
+  - `3d-models/jetpack/`: Jetpack J-1, twin thrusters that clip on a bot's back.
+  - `3d-models/moon-base/`: Moon Base M-1, a dome on a cratered plate with a doorway and boot pockets.
+  - `3d-models/launch-pad/`: Launch Pad L-1, a pad with a service tower and boot pockets.
+  - `3d-models/planet-pals/`: Planet Pals, three little planets with faces.
+  - `3d-models/alien-blip/`: Alien Pet Blip, a three-eyed alien pet.
+- Every regular bot (Melvin, Marvella, Yida, Melvin Pro, Luma, Mindi, Murt, Zed) was checked in the pod, base, pad and jetpack.
+- Shared helpers: `3d-models/shared/gx.py` and `3d-models/shared/round.py`.
+- All six are in the store, 8 colours each.
+
 ## 2026-12-14 — Shuttle marked as printed
 
 - Photo of the pink shuttle print in `3d-models/gablaxy-shuttle/photos/shuttle-pink-print.jpg`; the README no longer says "Not printed yet".
