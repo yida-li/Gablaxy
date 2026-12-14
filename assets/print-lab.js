@@ -26,6 +26,7 @@
     ['Repair day', 'bay.Black,murt.Red,mk2.Orange'],
     ['Launch day', 'pad.Red,pod.Orange,luma.Pink,marvella.Yellow'],
     ['Full warship', 'warship.Black,melvin.Black,marvella.Pink,mindi.Teal,murt.Red,zed.White,luma.Yellow'],
+    ['Mech battle', 'mech.Blue,melvin.Yellow'],
     ['Pets', 'gloop.Pink,sprocket.Orange,blip.Blue,pip.Teal,mew.Yellow,miao.Red,melvin.White'],
   ];
 

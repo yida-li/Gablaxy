@@ -16,6 +16,7 @@ The pictures are 3D renders. Not printed yet.
 |---|---|
 | `mech.stl` | 124 × 64 × 214 mm, at print size (print at 100%). One piece. |
 | `mech.py` | The script that builds the model (manifold3d). Run `python3 mech.py` to rebuild the STL and check which bots fit the cockpit. |
+| `previews/` | Renders in the eight PLA colours, with a bot in the cockpit. |
 | `preview-side.jpg`, `preview-back.jpg` | The side and the back. |
 
 ## What's on it
