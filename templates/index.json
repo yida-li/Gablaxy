@@ -11,148 +11,158 @@
 {
   "sections": {
     "hero": {
-      "type": "image-banner",
+      "type": "print-hero",
       "blocks": {
-        "hero_heading": {
-          "type": "heading",
+        "f1": {
+          "type": "fact",
           "settings": {
-            "heading": "Companions for the long way home",
-            "heading_size": "h0"
+            "value": "14",
+            "label": "bots & pets"
           }
         },
-        "hero_text": {
-          "type": "text",
+        "f2": {
+          "type": "fact",
           "settings": {
-            "text": "Small robots with very big feelings. Collect the whole crew, one mood at a time.",
-            "text_style": "body"
+            "value": "13",
+            "label": "ships, helmets & bases"
           }
         },
-        "hero_buttons": {
-          "type": "buttons",
+        "f3": {
+          "type": "fact",
           "settings": {
-            "button_label_1": "Meet the crew",
-            "button_link_1": "shopify://collections/the-crew",
-            "button_style_secondary_1": false,
-            "button_label_2": "Series III just landed",
-            "button_link_2": "shopify://collections/gablaxy-companion-series-three",
-            "button_style_secondary_2": true
+            "value": "8",
+            "label": "PLA colours"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "value": "0.15 mm",
+            "label": "layers"
           }
         }
       },
       "block_order": [
-        "hero_heading",
-        "hero_text",
-        "hero_buttons"
+        "f1",
+        "f2",
+        "f3",
+        "f4"
       ],
       "settings": {
-        "image": "shopify://shop_images/mini-melvin-morose-robot-figure.png",
-        "image_overlay_opacity": 100,
-        "image_height": "large",
-        "image_behavior": "none",
-        "desktop_content_position": "middle-left",
-        "desktop_content_alignment": "left",
-        "show_text_box": false,
+        "kicker": "3D-printed in Montreal",
+        "heading": "Real robots, printed one at a time",
+        "text": "<p>Little PLA bots, and the helmets, ships and bases they live in. Every piece is modelled here, printed to order on a Prusa MK4S and shipped across Canada.</p><p>Every photo on this page is a real print, layer lines and all.</p>",
+        "button_label_1": "Meet the crew",
+        "button_link_1": "shopify://collections/the-crew",
+        "button_label_2": "Open the Print Lab",
+        "button_link_2": "shopify://pages/print-lab",
+        "stamp": "Real print, not a render",
+        "image_1": "shopify://shop_images/real-print-melvin-yida-shuttle-helmets.jpg",
+        "caption_1": "Melvin & Yida on the Shuttle",
+        "image_2": "shopify://shop_images/real-print-yida.jpg",
+        "caption_2": "Yida",
+        "image_3": "shopify://shop_images/real-print-yida-sleep-pod.jpg",
+        "caption_3": "Sleep Pod",
         "color_scheme": "background-1",
-        "stack_images_on_mobile": false,
-        "mobile_content_alignment": "left",
-        "show_text_below": false
+        "padding_top": 56,
+        "padding_bottom": 72
       }
     },
     "crew": {
       "type": "crew-manifest",
       "blocks": {
-        "crew_mega": {
+        "crew_yida": {
           "type": "crew_member",
           "settings": {
-            "product": "mega-melvin-the-grandly-disappointed-bot",
-            "unit_code": "Unit 08 · Series III",
-            "mood": "Imposing, robust, and completely overwhelmed by the banality of existence."
-          }
-        },
-        "crew_luma": {
-          "type": "crew_member",
-          "settings": {
-            "product": "mini-luma-the-loving-bot",
-            "unit_code": "Unit 11 · Series II",
-            "mood": "Glows when you are near. Unironically believes in you."
-          }
-        },
-        "crew_mindi": {
-          "type": "crew_member",
-          "settings": {
-            "product": "mini-mindi-the-anxious-bot",
-            "unit_code": "Unit 03 · Series II",
-            "mood": "What if something goes wrong? Oh no… what if it goes right?"
-          }
-        },
-        "crew_zed": {
-          "type": "crew_member",
-          "settings": {
-            "product": "mini-zed-the-sleepy-bot",
-            "unit_code": "Unit 04 · Series II",
-            "mood": "Wake me when the universe resets."
-          }
-        },
-        "crew_murt": {
-          "type": "crew_member",
-          "settings": {
-            "product": "mini-murt-the-mad-bot",
-            "unit_code": "Unit 10 · Series II",
-            "mood": "A pocket-sized storm of fury. Has opinions about your Wi-Fi."
-          }
-        },
-        "crew_miao": {
-          "type": "crew_member",
-          "settings": {
-            "product": "mini-miao-the-cosmic-cat-companion",
-            "unit_code": "Unit 05 · Series III",
-            "mood": "May or may not be from another dimension. Will sit on your keyboard."
-          }
-        },
-        "crew_melvin_pro": {
-          "type": "crew_member",
-          "settings": {
-            "product": "melvin-pro-the-enhanced-grump",
-            "unit_code": "Unit 07 · Series III",
-            "mood": "More processing power. A more refined sense of existential dread."
-          }
-        },
-        "crew_marvella": {
-          "type": "crew_member",
-          "settings": {
-            "product": "mini-marvella-the-merry-bot",
-            "unit_code": "Unit 09 · Series II",
-            "mood": "Everything is probably fine. Statistically speaking."
+            "product": "plastic-yida-the-cool-bot",
+            "unit_code": "Unit 12 · Series 3",
+            "mood": "Cool, calm and a little smug. The first bot photographed in the wild."
           }
         },
         "crew_melvin": {
           "type": "crew_member",
           "settings": {
-            "product": "mini-melvin-the-morose-bot",
-            "unit_code": "Unit 01 · Series I",
-            "mood": "Not thrilled about much, but loyal to the end."
+            "product": "plastic-melvin-the-prototype",
+            "unit_code": "Unit 01 · Series 1",
+            "mood": "The original grump. Not thrilled about much, but loyal to the end."
+          }
+        },
+        "crew_marvella": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-marvella-the-merry-bot",
+            "unit_code": "Unit 09 · Series 2",
+            "mood": "Everything is probably fine. Statistically speaking."
+          }
+        },
+        "crew_mindi": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-mindi-the-anxious-bot",
+            "unit_code": "Unit 03 · Series 2",
+            "mood": "What if something goes wrong? Oh no… what if it goes right?"
+          }
+        },
+        "crew_murt": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-murt-the-mad-bot",
+            "unit_code": "Unit 10 · Series 2",
+            "mood": "A pocket-sized storm. Has opinions about your Wi-Fi."
+          }
+        },
+        "crew_zed": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-zed-the-sleepy-bot",
+            "unit_code": "Unit 04 · Series 2",
+            "mood": "Wake me when the universe resets."
+          }
+        },
+        "crew_luma": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-luma-the-loving-bot",
+            "unit_code": "Unit 11 · Series 2",
+            "mood": "Unironically believes in you."
+          }
+        },
+        "crew_mew": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-mew-the-cheese-lover",
+            "unit_code": "Unit 06 · Series 3",
+            "mood": "Will trade anything for cheese. Anything."
+          }
+        },
+        "crew_miao": {
+          "type": "crew_member",
+          "settings": {
+            "product": "plastic-miao-the-napping-cat",
+            "unit_code": "Unit 05 · Series 3",
+            "mood": "Asleep. Do not disturb. Was already asleep before you arrived."
           }
         }
       },
       "block_order": [
-        "crew_mega",
-        "crew_luma",
-        "crew_mindi",
-        "crew_zed",
-        "crew_murt",
-        "crew_miao",
-        "crew_melvin_pro",
+        "crew_yida",
+        "crew_melvin",
         "crew_marvella",
-        "crew_melvin"
+        "crew_mindi",
+        "crew_murt",
+        "crew_zed",
+        "crew_luma",
+        "crew_mew",
+        "crew_miao"
       ],
       "settings": {
         "heading": "Meet the crew",
-        "text": "<p>Every Gablaxy companion ships with one mood, permanently installed. Pick the one that matches yours, or the one that balances it out.</p>",
+        "text": "<p>Every bot is about 7.8 cm tall and printed in the colour you pick. One mood each, permanently installed.</p>",
         "feature_first": true,
-        "button_label": "See every companion",
+        "button_label": "See the whole crew",
         "button_link": "shopify://collections/the-crew",
         "color_scheme": "background-1",
-        "padding_top": 80,
+        "padding_top": 64,
         "padding_bottom": 64
       }
     },
@@ -176,18 +186,25 @@
           "settings": {
             "collection": "gablaxy-companion-series-three"
           }
+        },
+        "hangar": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "the-hangar"
+          }
         }
       },
       "block_order": [
         "series_one",
         "series_two",
-        "series_three"
+        "series_three",
+        "hangar"
       ],
       "settings": {
-        "title": "Choose your series",
+        "title": "Three series and a hangar",
         "heading_size": "h1",
-        "image_ratio": "square",
-        "columns_desktop": 3,
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
         "color_scheme": "background-2",
         "show_view_all": false,
         "columns_mobile": "1",
@@ -196,95 +213,73 @@
         "padding_bottom": 72
       }
     },
-    "story": {
-      "type": "image-with-text",
-      "blocks": {
-        "story_heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Life, the universe, and everything you didn’t know you needed",
-            "heading_size": "h1"
-          }
-        },
-        "story_text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>A store that celebrates curiosity, humour, and the adventure of being a traveller through space — or just through daily life. Every companion is designed to sit on a desk, judge you a little, and keep you company anyway.</p>",
-            "text_style": "body"
-          }
-        },
-        "story_button": {
-          "type": "button",
-          "settings": {
-            "button_label": "Shop all companions",
-            "button_link": "shopify://collections/the-crew",
-            "button_style_secondary": false
-          }
-        }
-      },
-      "block_order": [
-        "story_heading",
-        "story_text",
-        "story_button"
-      ],
+    "hangar": {
+      "type": "featured-collection",
       "settings": {
-        "image": "shopify://shop_images/mini-melvin-the-morose-bot-your-pocket-sized-mechanical-companion-who-s-not-thrilled-about-much-but-still-loyal-to-the-end-he-s-small-shiny-and-mildly-unimpressed-by-everything-just-l_c33b67d3-be9a-48bf-ab1a-e6ff3a774c6c.png",
-        "height": "medium",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "image_behavior": "none",
-        "content_layout": "no-overlap",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "background-1",
+        "title": "From the Hangar",
+        "heading_size": "h1",
+        "collection": "the-hangar",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
         "color_scheme": "background-1",
-        "padding_top": 72,
-        "padding_bottom": 96
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
-    "pla_crew": {
+    "made": {
       "type": "image-with-text",
       "blocks": {
-        "pla_caption": {
+        "c": {
           "type": "caption",
           "settings": {
-            "caption": "Transmission from Earth",
+            "caption": "How it's made",
             "text_style": "subtitle",
             "text_size": "small"
           }
         },
-        "pla_heading": {
+        "h": {
           "type": "heading",
           "settings": {
-            "heading": "Printed on Earth, one bot at a time",
+            "heading": "From code to your desk",
             "heading_size": "h1"
           }
         },
-        "pla_text": {
+        "t": {
           "type": "text",
           "settings": {
-            "text": "<p>Gablaxy Prime is still offline, so the crew is being rebuilt here on Earth: modelled in code, printed in PLA on a Prusa MK4S in Montreal. The whole PLA crew, from tiny Mk. II to Mega Melvin, comes in eight colours, and every print is a little different from the last.</p>",
+            "text": "<ol><li><strong>Modelled in code.</strong> Every bot and every ship is built from scratch, then checked so each bot really fits each helmet, seat and doorway.</li><li><strong>Printed to order.</strong> PLA on a Prusa MK4S, 0.15 mm layers, no supports, in the colour you pick.</li><li><strong>Shipped in 3 to 5 days.</strong> Anywhere in Canada. Visible layer lines and small quirks mean no two prints are exactly alike.</li></ol>",
             "text_style": "body"
           }
         },
-        "pla_button": {
+        "b": {
           "type": "button",
           "settings": {
-            "button_label": "Meet the PLA crew",
-            "button_link": "shopify://collections/the-crew",
-            "button_style_secondary": false
+            "button_label": "Build your own bot",
+            "button_link": "shopify://products/build-your-own-bot",
+            "button_style_secondary": true
           }
         }
       },
       "block_order": [
-        "pla_caption",
-        "pla_heading",
-        "pla_text",
-        "pla_button"
+        "c",
+        "h",
+        "t",
+        "b"
       ],
       "settings": {
-        "image": "shopify://shop_images/pla-crew-lineup-v2.jpg",
+        "image": "shopify://shop_images/real-print-pilot-saucer.jpg",
         "height": "medium",
         "desktop_image_width": "medium",
         "layout": "image_first",
@@ -298,13 +293,70 @@
         "padding_top": 56,
         "padding_bottom": 56
       }
+    },
+    "lab": {
+      "type": "image-with-text",
+      "blocks": {
+        "c": {
+          "type": "caption",
+          "settings": {
+            "caption": "Print Lab",
+            "text_style": "subtitle",
+            "text_size": "small"
+          }
+        },
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Print it before you buy it",
+            "heading_size": "h1"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pick a bot, a colour and some gear, then watch a virtual printer build it layer by layer. Everything you print in the lab can go straight to your cart.</p>",
+            "text_style": "body"
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Open the Print Lab",
+            "button_link": "shopify://pages/print-lab",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "c",
+        "h",
+        "t",
+        "b"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/pla-crew-lineup-v2.jpg",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "background-2",
+        "color_scheme": "background-2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
     "hero",
     "crew",
-    "pla_crew",
     "series",
-    "story"
+    "hangar",
+    "made",
+    "lab"
   ]
 }
