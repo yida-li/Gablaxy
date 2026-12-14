@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Shuttle marked as printed
+
+- Photo of the pink shuttle print in `3d-models/gablaxy-shuttle/photos/shuttle-pink-print.jpg`; the README no longer says "Not printed yet".
+- Shuttle G-01 product page: the print photo is now the first picture, plus the two photos of Melvin and Yida riding it in their helmets.
+
 ## 2026-12-14 — Pilot helmet v5, Yida photo
 
 - Pilot helmet v5: the mouth opening's edges rise at 60° instead of 45° (the v4 print came out wavy along the visor's bottom edge). Inside unchanged, same fit. `pilot_helmet.stl` regenerated; not printed yet.

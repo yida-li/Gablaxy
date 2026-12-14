@@ -4,12 +4,17 @@
 
 ![Model preview: with the crew, from the back and from above](preview.png)
 
-*Not printed yet.*
+The picture above is a 3D render. The shuttle has been printed in pink PLA:
+
+![The printed shuttle in pink PLA](photos/shuttle-pink-print.jpg)
+
+Melvin and Yida have ridden it in their helmets: see `../mini-helmet-pilot/photos/helmets-shuttle-side.jpg` and `helmets-shuttle-front.jpg`.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
+| `photos/` | Photo of the real print. |
 | `gablaxy_shuttle.stl` | 180 × 160 × 68 mm, at print size (print at 100%). Two sets of exact-size boot pockets (0.00 mm gap) for a press fit. |
 | `shuttle.py` | The generator. `SCALE` sets the size (0.75 now, 1.0 is the original 240 mm), `CLEAR` the boot gap, `SEATS` the pocket positions. |
 
