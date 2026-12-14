@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Print Lab: Build your own mode
+
+- The Print Lab has two modes. **Quick scenes** works as before: ready-made scenes you can change. **Build your own** starts empty, and you choose each piece: 1. a ride or home (or just the desk), 2. the crew, 3. gear and extras, 4. colours.
+- The choices show what fits: how many seats are left, which bots fit the ride (others stand beside it), and which helmets fit the crew you picked.
+- Each mode keeps its own scene when you switch. Links to a built scene open in Build your own mode (`?mode=build&scene=…`).
+
 ## 2026-12-14 — Print Lab: every product, scene builder
 
 - The Print Lab (`sections/print-lab.liquid`, `assets/print-lab.js`) now has all 26 products: the 13 bots and pets plus every helmet, ride, base and bed.

@@ -91,6 +91,18 @@
   .print-lab__photos img{width:100%;height:100%;object-fit:cover;display:block}
   .print-lab__photos span{position:absolute;left:.3rem;bottom:.3rem;font-family:var(--mc-mono,monospace);font-size:.95rem;background:rgba(7,10,16,.8);color:var(--pl-ink);padding:.1rem .4rem;border-radius:3px}
   .print-lab__count{color:var(--pl-mute);font-family:var(--mc-mono,monospace);font-size:1.2rem;font-weight:400;letter-spacing:.08em}
+  .print-lab__modes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 2rem;border:1px solid var(--pl-line);border-radius:6px;padding:.4rem;background:var(--pl-void)}
+  .print-lab__mode{appearance:none;font:inherit;font-weight:600;font-size:1.5rem;color:var(--pl-mute);background:transparent;border:0;border-radius:4px;padding:1rem;cursor:pointer;min-height:44px}
+  .print-lab__mode[aria-selected=true]{color:var(--pl-signal-ink);background:var(--pl-signal)}
+  .print-lab__mode:focus-visible,.print-lab__tab:focus-visible,.print-lab__x:focus-visible{outline:2px solid var(--pl-signal);outline-offset:2px}
+  .print-lab__lead{color:var(--pl-mute);font-size:1.4rem;margin:0 0 1.6rem}
+  .print-lab__choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.6rem}
+  .print-lab__choices .print-lab__opt{position:relative;padding:.8rem 1rem .8rem 3.4rem}
+  .print-lab__choices .print-lab__opt::before{content:"";position:absolute;left:1rem;top:1.1rem;width:1.5rem;height:1.5rem;border:1.5px solid var(--pl-mute);border-radius:3px}
+  .print-lab__choices[data-pl=bhome] .print-lab__opt::before{border-radius:50%}
+  .print-lab__choices .print-lab__opt[aria-pressed=true]::before{background:var(--pl-signal);border-color:var(--pl-signal);box-shadow:inset 0 0 0 3px var(--pl-hull)}
+  .print-lab__clear{margin:0 0 1.8rem;font-size:1.3rem;padding:.8rem;min-height:40px}
+  .print-lab__plain{color:inherit!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important;margin:0!important}
   @media (max-width:860px){.print-lab__grid{grid-template-columns:minmax(0,1fr)}.print-lab__chamber{aspect-ratio:1/1}}
   @media (max-width:520px){.print-lab__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -125,17 +137,42 @@
       </div>
 
       <div class="print-lab__panel">
-        <div class="print-lab__step">
-          <h2>Quick scenes</h2>
-          <div class="print-lab__presets" data-pl="presets"></div>
+        <div class="print-lab__modes" role="tablist" aria-label="How to build">
+          <button type="button" class="print-lab__mode" role="tab" data-mode="quick" aria-selected="true">Quick scenes</button>
+          <button type="button" class="print-lab__mode" role="tab" data-mode="build" aria-selected="false">Build your own</button>
         </div>
-        <div class="print-lab__step">
-          <h2>1. Add to the scene <span data-pl="room"></span></h2>
-          <div class="print-lab__tabs" role="tablist" data-pl="tabs"></div>
-          <div class="print-lab__add" data-pl="add"></div>
+
+        <div data-pl="quick">
+          <div class="print-lab__step">
+            <h2>Quick scenes</h2>
+            <div class="print-lab__presets" data-pl="presets"></div>
+          </div>
+          <div class="print-lab__step">
+            <h2>1. Add to the scene <span data-pl="room"></span></h2>
+            <div class="print-lab__tabs" role="tablist" data-pl="tabs"></div>
+            <div class="print-lab__add" data-pl="add"></div>
+          </div>
         </div>
+
+        <div data-pl="build" hidden>
+          <p class="print-lab__lead">Pick each piece yourself. Start with where the crew goes, then who's in it, then the gear.</p>
+          <div class="print-lab__step">
+            <h2>1. Ride or home <span>pick one</span></h2>
+            <div class="print-lab__choices" data-pl="bhome"></div>
+          </div>
+          <div class="print-lab__step">
+            <h2>2. The crew <span data-pl="broom"></span></h2>
+            <div class="print-lab__choices" data-pl="bcrew"></div>
+          </div>
+          <div class="print-lab__step">
+            <h2>3. Gear and extras <span>optional</span></h2>
+            <div class="print-lab__choices" data-pl="bgear"></div>
+          </div>
+          <button type="button" class="print-lab__btn print-lab__btn--alt print-lab__clear" data-pl="bclear">Start over</button>
+        </div>
+
         <div class="print-lab__step">
-          <h2>2. Your scene <span class="print-lab__count" data-pl="count"></span></h2>
+          <h2><span data-pl="scenehead" class="print-lab__plain">2. Your scene</span> <span class="print-lab__count" data-pl="count"></span></h2>
           <ul class="print-lab__scene" data-pl="scene" role="list"></ul>
         </div>
         <button type="button" class="print-lab__btn" data-pl="go">Print it</button>

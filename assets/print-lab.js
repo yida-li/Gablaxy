@@ -53,6 +53,9 @@
   let loading = false;
   let printed = false;
   let anim = null;
+  let mode = 'quick';
+  const saved = { quick: [], build: [] }; // each mode keeps its own scene
+  const pick = { home: '', crew: [], gear: [] }; // build-your-own choices, as catalog keys
   function nextColour(k) {
     const cs = colours(k);
     const used = items.map((i) => i.col);
@@ -68,6 +71,81 @@
     String(s || '').split(',').forEach((p) => { const [k, c] = p.split('.'); if (k) add(k.trim(), (c || '').trim()); });
   }
   const toString = () => items.map((i) => `${i.key}.${i.col}`).join(',');
+
+  /* ---------- build your own: choices -> scene ---------- */
+  const isHome = (k) => (CAT[k].seats || []).length > 0;
+  const fitsHome = (k) => !pick.home || (CAT[pick.home].seats || []).some((s) => s[k]);
+  const seatsFree = () => (pick.home ? CAT[pick.home].seats.length : 4) - pick.crew.filter(fitsHome).length;
+  function pickToItems() {
+    const old = items.slice();
+    const keys = [...(pick.home ? [pick.home] : []), ...pick.crew, ...pick.gear];
+    const next = [];
+    keys.forEach((k) => {
+      const i = old.findIndex((x) => x.key === k);
+      if (i >= 0) { next.push(old.splice(i, 1)[0]); return; }
+      items = next;
+      next.push({ uid: ++uid, key: k, col: nextColour(k) });
+    });
+    items = next;
+  }
+  function itemsToPick() {
+    pick.home = (items.find((i) => isHome(i.key)) || {}).key || '';
+    pick.crew = [...new Set(items.filter((i) => CAT[i.key].kind === 'bot').map((i) => i.key))];
+    pick.gear = [...new Set(items.filter((i) => !isHome(i.key) && CAT[i.key].kind !== 'bot').map((i) => i.key))];
+    pickToItems();
+  }
+  function drawBuild() {
+    const price = (k) => { const v = product(k).variants.find((x) => x.available); return v ? v.price : ''; };
+    const full = items.length >= MAX;
+    const homes = ITEMS.filter(isHome);
+    $('bhome').innerHTML = opt(`data-b="home" data-k="" aria-pressed="${!pick.home}"`, 'On the desk<small>no ride</small>')
+      + homes.map((k) => {
+        const n = CAT[k].seats.length;
+        const lying = CAT[k].kind === 'bed';
+        return opt(`data-b="home" data-k="${k}" aria-pressed="${pick.home === k}" ${!pick.home && full ? 'disabled' : ''}`,
+          `${esc(CAT[k].name)}<small>${n} ${lying ? 'bed' : n > 1 ? 'seats' : 'seat'} · ${esc(price(k))}</small>`);
+      }).join('');
+    const free = seatsFree();
+    $('broom').textContent = pick.home ? (free > 0 ? `${free} ${free > 1 ? 'seats' : 'seat'} left` : 'all seats taken') : 'pick one or more';
+    $('bcrew').innerHTML = ITEMS.filter((k) => CAT[k].kind === 'bot').map((k) => {
+      const on = pick.crew.includes(k);
+      const fits = fitsHome(k);
+      const off = !on && (full || (fits && pick.home && free <= 0));
+      const sub = pick.home ? (fits ? (off && !full ? 'no seat left' : 'fits') : 'stands beside it') : `${CAT[k].group.replace('Series ', 'S. ')}`;
+      return opt(`data-b="crew" data-k="${k}" aria-pressed="${on}" ${off ? 'disabled' : ''}`, `${esc(CAT[k].name)}<small>${esc(sub)} · ${esc(price(k))}</small>`);
+    }).join('');
+    $('bgear').innerHTML = ITEMS.filter((k) => !isHome(k) && CAT[k].kind !== 'bot').map((k) => {
+      const on = pick.gear.includes(k);
+      const c = CAT[k];
+      let sub = c.kind === 'hat' ? 'helmet' : c.kind === 'pack' ? 'clips on a back' : 'extra';
+      if (c.wornBy) {
+        const who = pick.crew.filter((b) => c.wornBy.includes(b));
+        if (pick.crew.length) sub = who.length ? `fits ${CAT[who[0]].name}${who.length > 1 ? ` +${who.length - 1}` : ''}` : 'fits no one picked';
+      }
+      return opt(`data-b="gear" data-k="${k}" aria-pressed="${on}" ${!on && full ? 'disabled' : ''}`, `${esc(c.name)}<small>${esc(sub)} · ${esc(price(k))}</small>`);
+    }).join('');
+  }
+  function choose(kind, k) {
+    if (kind === 'home') pick.home = pick.home === k ? '' : k;
+    else {
+      const list = pick[kind];
+      const i = list.indexOf(k);
+      if (i >= 0) list.splice(i, 1); else list.push(k);
+    }
+    pickToItems();
+  }
+  function setMode(m) {
+    if (m === mode) return;
+    saved[mode] = items;
+    mode = m;
+    items = saved[m];
+    if (m === 'build') itemsToPick();
+    else if (!items.length) fromString(PRESETS[0][1]);
+    root.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === m));
+    $('quick').hidden = m !== 'quick';
+    $('build').hidden = m !== 'build';
+    $('scenehead').textContent = m === 'build' ? '4. Colours and fit' : '2. Your scene';
+  }
 
   /* ---------- who goes where ---------- */
   // bots take the first free seat they fit (rides, bases, beds, in the order they were added);
@@ -143,12 +221,14 @@
         <button type="button" class="print-lab__x" data-del="${it.uid}" aria-label="Remove ${esc(c.name)}">×</button></div>
         <span class="print-lab__fit${notes[it.uid + 'no'] ? ' print-lab__fit--no' : ''}">${esc(it.col)} · ${c.estimated ? '~' : ''}${Math.round(c.grams)} g · ${c.estimated ? '~' : ''}${hm(c.minutes)}${notes[it.uid] ? ` · ${esc(notes[it.uid])}` : ''}</span>
         <div class="print-lab__sws">${sws(it)}</div></li>`;
-    }).join('') : '<li class="print-lab__empty">Your scene is empty. Add a bot, or start from a quick scene.</li>';
+    }).join('') : `<li class="print-lab__empty">${mode === 'build' ? 'Nothing picked yet. Choose a ride or home, then your crew.' : 'Your scene is empty. Add a bot, or start from a quick scene.'}</li>`;
     drawStats();
     drawPhotos();
     drawAdd();
+    drawBuild();
     $('go').disabled = !items.length || busy || loading;
-    try { history.replaceState(null, '', `${location.pathname}${items.length ? `?scene=${encodeURIComponent(toString())}` : ''}`); } catch (e) { /* ignore */ }
+    const qs = [mode === 'build' ? 'mode=build' : '', items.length ? `scene=${encodeURIComponent(toString())}` : ''].filter(Boolean).join('&');
+    try { history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}`); } catch (e) { /* ignore */ }
   }
   // how many MK4S plates the scene needs (simple shelf packing, pieces may turn 90 degrees)
   function plates() {
@@ -195,9 +275,12 @@
     if (!t || !root.contains(t) || t.disabled) return;
     if (t.dataset.tab) { tab = t.dataset.tab; drawAdd(); return; }
     if (busy) return;
+    if (t.dataset.mode) { setMode(t.dataset.mode); changed(); return; }
+    if (t.dataset.b) { choose(t.dataset.b, t.dataset.k); changed(); return; }
+    if (t.dataset.pl === 'bclear') { pick.home = ''; pick.crew = []; pick.gear = []; items = []; changed(); return; }
     if (t.dataset.preset) { fromString(t.dataset.preset); changed(); return; }
     if (t.dataset.add) { add(t.dataset.add); changed(); return; }
-    if (t.dataset.del) { items = items.filter((i) => String(i.uid) !== t.dataset.del); changed(); return; }
+    if (t.dataset.del) { items = items.filter((i) => String(i.uid) !== t.dataset.del); if (mode === 'build') itemsToPick(); changed(); return; }
     if (t.dataset.col) {
       const it = items.find((i) => String(i.uid) === t.dataset.col);
       if (it) { it.col = t.dataset.v; drawScene(); paint(); hideOrder(); }
@@ -339,7 +422,18 @@
   let place = null;
   function layout() {
     for (const u in objs) objs[u].visible = false;
-    if (!items.length) { place = null; return; }
+    if (!items.length) {
+      // an empty plate: show one real MK4S bed, ready for the first piece
+      place = null;
+      sizeBed(270, 230);
+      ['lt', 'ly'].forEach((k) => { $(k).textContent = 0; });
+      $('bar').style.width = '0';
+      $('phase').textContent = 'Pick something to print';
+      gantry.position.z = 60;
+      ctl.target.set(0, 0, 20);
+      cam.position.set(240, -380, 300);
+      return;
+    }
     const L = bedLayout();
     sizeBed(L.W, L.D);
     const start = L.pos;
@@ -499,7 +593,7 @@
     toast.h = setTimeout(() => { t.hidden = true; }, 3500);
   }
   $('share').addEventListener('click', async () => {
-    const url = `${location.origin}${location.pathname}?scene=${encodeURIComponent(toString())}`;
+    const url = `${location.origin}${location.pathname}?${mode === 'build' ? 'mode=build&' : ''}scene=${encodeURIComponent(toString())}`;
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: 'My Gablaxy Print Lab scene', url }); return; }
       await navigator.clipboard.writeText(url);
@@ -604,7 +698,12 @@
   const q = new URLSearchParams(location.search);
   if (q.get('scene')) fromString(q.get('scene'));
   else if (q.get('bot')) fromString(q.get('bot'));
-  if (!items.length) fromString(PRESETS[0][1]);
+  if (q.get('mode') === 'build') {
+    const shared = items;
+    setMode('build');
+    items = shared;
+    itemsToPick();
+  } else if (!items.length) fromString(PRESETS[0][1]);
   if (items.length) tab = CAT[items.find((i) => CAT[i.key].kind === 'bot') ? items.find((i) => CAT[i.key].kind === 'bot').key : items[0].key].group;
   drawScene();
   size();
