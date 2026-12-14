@@ -4,7 +4,7 @@
 
 - `3d-models/battle-mech/window.stl`: a separate cockpit window that slides down through a slot in the top of the chest, runs in grooves in the cockpit walls and sits in front of the pilot. Print it flat in clear PETG or PLA. A lip on top lifts it out to swap pilots.
 - The chest is 5 mm deeper to make room for the window in front of the pilot's toes. The pilot's boots lock into the boot pockets in the cockpit floor, as on the saucer. All seven pilots still fit with the window in.
-- The store pictures and the Print Lab still show the mech without the window.
+- The store product now comes with the window and has new pictures in all eight colours. The Print Lab has the deeper chest (it shows the mech without the window).
 
 ## 2026-12-14 — Battle Mech MX-1
 
