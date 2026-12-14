@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 — The store is all PLA now
+
+- The 11 "Mini" products (made from AI-generated art) are set to draft: hidden from the site, still saved in the admin.
+- Series One, Two and Three now hold the PLA bots: S1 Melvin and Mk. II; S2 Marvella, Mindi, Murt, Zed, Luma; S3 Melvin Pro, Mega Melvin, Mew, Miao, Yida, Blip. New titles ("Gablaxy Crew: Series …"), descriptions and lineup images (`3d-models/studio/series/`, 3D renders).
+- New collection **The Hangar** with all 13 gear products; The Crew is bots only now. Main menu: The Crew, The Hangar, Print Lab, Build Your Own, About.
+- New homepage (`templates/index.json`, new section `sections/print-hero.liquid`): real print photos first, then the crew, the three series and the Hangar, Hangar products, how it's made, and the Print Lab. No AI images left on it.
+- Announcement bar: the "crew is offline" message now says every bot is printed to order in Montreal.
+
 ## 2026-12-14 — Six new galaxy products
 
 - New models, each with a build script, README and renders in the eight PLA colours (not printed yet):
