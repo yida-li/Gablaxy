@@ -26,7 +26,7 @@
     ['Repair day', 'bay.Black,murt.Red,mk2.Orange'],
     ['Launch day', 'pad.Red,pod.Orange,luma.Pink,marvella.Yellow'],
     ['Full warship', 'warship.Black,melvin.Black,marvella.Pink,mindi.Teal,murt.Red,zed.White,luma.Yellow'],
-    ['Pets', 'gloop.Pink,blip.Blue,pip.Teal,mew.Yellow,miao.Orange,melvin.White'],
+    ['Pets', 'gloop.Pink,sprocket.Orange,blip.Blue,pip.Teal,mew.Yellow,miao.Red,melvin.White'],
   ];
 
   // items that can be ordered: a catalog entry with a product in the store

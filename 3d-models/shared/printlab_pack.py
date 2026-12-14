@@ -37,6 +37,7 @@ ITEMS = {
     "blip":     ("alien-blip/blip.stl", "bot", "Blip", "Series Three", "plastic-gablaxy-alien-pet-blip", 9000),
     "pip":      ("alien-pip/pip.stl", "bot", "Pip", "Series Three", "gablaxy-alien-pet-pip", 6000),
     "gloop":    ("alien-gloop/gloop.stl", "bot", "Gloop", "Series Three", "gablaxy-alien-pet-gloop", 12000),
+    "sprocket": ("robot-dog/sprocket.stl", "bot", "Sprocket", "Series Three", "gablaxy-robot-dog-sprocket", 9000),
     "helmet":   ("mini-helmet-mecha/mecha_helmet_C.stl", "hat", "Mecha Helmet", "Wear", "plastic-mecha-helmet", 7000),
     "pilot":    ("mini-helmet-pilot/pilot_helmet.stl", "hat", "Pilot Helmet", "Wear", "plastic-space-pilot-helmet", 7000),
     "jetpack":  ("jetpack/jetpack.stl", "pack", "Jetpack", "Wear", "plastic-gablaxy-jetpack-j-1", 5000),

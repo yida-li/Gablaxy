@@ -2,7 +2,8 @@
 
 ## 2026-12-14 — Robot dog Sprocket
 
-- `3d-models/robot-dog/`: Sprocket, a blocky robot dog with floppy ears, a snout, square paws and an antenna tail (27 × 62 × 44 mm). Prints standing on its paws without supports. Build script, README and 3D renders. Not printed yet, not in the store yet.
+- `3d-models/robot-dog/`: Sprocket, a blocky robot dog with floppy ears, a snout, square paws and an antenna tail (27 × 62 × 44 mm). Prints standing on its paws without supports. Build script, README and 3D renders. Renders in all eight PLA colours. Not printed yet.
+- In the store as Robot Dog Sprocket, 8 colours, in Series Three and The Crew, and in the Print Lab.
 
 ## 2026-12-14 — Two new alien pets: Pip and Gloop
 
