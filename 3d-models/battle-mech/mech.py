@@ -40,37 +40,48 @@ def star(r_out, r_in, n=5):
     return poly(pts)
 
 
+CHX = 41.0                          # chest half width at the shoulders: a V-shaped torso
+CHZ = TOP - 20                      # the chest reaches full width here
+
+
+def hw(z):
+    """Half width of the front of the torso at height z (it widens from the waist to the chest)."""
+    return TX + (CHX - TX) * min(max((z - FLOOR) / (CHZ - FLOOR), 0), 1)
+
+
 def legs():
     m = Manifold()
     for sx in (-1, 1):
         x0, x1 = sorted((sx * 5.0, sx * 30.0))
-        m = m + box(x0 - (1 if sx < 0 else 0), x1 + (1 if sx > 0 else 0), -26, 20, 0, 12)   # big boots, toes forward
-        m = m + box(x0, x1, -16, 18, 12, 56)                              # shins, as deep as the hips
+        xi, xo = (x1, x0) if sx < 0 else (x0, x1)                         # inner and outer side
+        bo = xo + sx * 5.0                                                # boots stick out past the legs
+        m = m + box(*sorted((xi - sx * 1, bo)), -29, 21, 0, 12)            # big boots, toes forward
+        # shins flare out to wide calves at the bottom, 45 deg or steeper
+        m = m + hull(box(x0, x1, -16, 18, 40, 56), box(*sorted((xi, xo + sx * 4.0)), -17, 19, 12, 20))
         # toe armour: a sloped wedge on top of the boot
-        m = m + hull(box(x0 + 2, x1 - 2, -26, -16, 12, 12.01), box(x0 + 2, x1 - 2, -17, -16, 12, 21))
+        m = m + hull(box(*sorted((xi + sx * 2, bo - sx * 2)), -29, -17, 12, 12.01), box(*sorted((xi + sx * 2, xo)), -18, -17, 12, 22))
         # pointed knee armour: a wedge that sticks out at the knee, 45 deg below
         xm = (x0 + x1) / 2
-        m = m + hull(box(x0 + 2, x1 - 2, -16.1, -16, 32, 54), box(xm - 4, xm + 4, -23, -22.9, 39, 47))
-        # calf armour on the outer side, 45 deg bottom
-        xo = sx * 30.0
-        ca, cb = sorted((xo, xo + sx * 3.5))
-        m = m + hull(box(ca, cb, -10, 14, 22, 50), box(*sorted((xo, xo + sx * 0.05)), -10, 14, 18.5, 50))
+        m = m + hull(box(x0 + 2, x1 - 2, -16.1, -16, 32, 54), box(xm - 4, xm + 4, -24, -23.9, 39, 48))
         # heel thruster on the back of each boot
-        m = m + hull(box(x0 + 5, x1 - 5, 20, 24, 0, 8), box(x0 + 7, x1 - 7, 20, 21, 0, 11))
+        m = m + hull(box(x0 + 5, x1 - 5, 21, 25, 0, 8), box(x0 + 7, x1 - 7, 21, 22, 0, 11))
     # hips: one block over both legs, with a pointed arch between the legs that reaches up into it
-    m = m + box(-30, 30, -16, 18, 52, FLOOR - 4)
+    m = m + box(-30, 30, -16, 18, 52, 60)
     m = m - door_cut(5.0, 52.5, -1, -40, 40)
+    # a narrow waist: the hips slope in, the torso slopes back out at 45 deg
+    m = m + hull(box(-30, 30, -16, 18, 59, 60), box(-23, 23, -12, 15, 66, 66.5))
     # hip skirt plates on the front, steep bottoms
     for sx in (-1, 1):
         x0, x1 = sorted((sx * 7.0, sx * 28.0))
-        m = m + hang(x0, x1, -19, -16, 48, FLOOR - 6, 3)
-    m = m - text_front("MX-1", 6.5, 0, -16, 62, 0.8)
+        m = m + hang(x0, x1, -19, -16, 46, 60, 3)
+    m = m - text_front("MX-1", 4.5, 17.5, -16, 26.5, 0.8)
     return m
 
 
 def torso():
-    # torso block on a 45 deg chamfer over the hips
-    t = hull(box(-TX, TX, TY0, TY1, FLOOR, TOP), box(-30, 30, -16, 18, FLOOR - 4, FLOOR - 3.99))
+    # V-shaped torso: narrow at the waist, wide at the chest, on a 45 deg chamfer over the waist
+    t = hull(box(-CHX, CHX, TY0, TY1, CHZ, TOP), box(-TX, TX, TY0, TY1, FLOOR, FLOOR + 0.01),
+             box(-23, 23, -12, 15, 66, 66.01))
     # the cockpit: pointed arch tunnel from the open front to the back wall
     t = t - door_cut(CW, FLOOR + SPRING, FLOOR, CY0 - 3, CY1)
     t = t - boot_pockets(FLOOR, 0.0, 0.0)
@@ -78,54 +89,52 @@ def torso():
     outer = poly(gothic(CW + 3.5, FLOOR + SPRING, FLOOR)).extrude(2.0).rotate([90, 0, 0]).translate([0, TY0, 0])
     inner = poly(gothic(CW, FLOOR + SPRING, FLOOR - 1)).extrude(4.0).rotate([90, 0, 0]).translate([0, TY0 + 1, 0])
     t = t + (outer - inner)
-    # angular chest armour in the corners beside the cockpit arch, with slanted vents
+    # angular chest armour beside the cockpit arch, following the V of the torso, with slanted vents
     sz = FLOOR + SPRING
     for sx in (-1, 1):
-        tri = [(TX, sz - 1), (TX, TOP - 1), (CW + 3.5 - (TOP - 1 - sz), TOP - 1)]
+        z0 = sz - 6
+        tri = [(hw(z0) - 0.4, z0), (CHX - 0.4, CHZ), (CHX - 0.4, TOP - 1), (hw(z0) - 0.4 - (TOP - 1 - z0), TOP - 1)]
         plate = poly([(sx * x, z) for x, z in tri]).extrude(2.5).rotate([90, 0, 0]).translate([0, TY0, 0])
         for k in range(3):
-            z0 = TOP - 9 - k * 5
-            slot = hull(box(*sorted((sx * (TX - 2), sx * (TX - 9))), TY0 - 3, TY0 + 0.5, z0, z0 + 1.6))
-            plate = plate - slot
+            zs = TOP - 9 - k * 5
+            xa, xb = sorted((sx * (CHX - 2), sx * (CHX - 11)))
+            plate = plate - hull(box(xa, xb, TY0 - 0.5, TY0 + 0.5, zs, zs + 0.4), box(xa, xb, TY0 - 3, TY0 - 2.4, zs, zs + 3.0))
         t = t + plate
-    # panel lines on the sides
-    for sx in (-1, 1):
-        x = sx * TX
-        t = t - box(x - 0.6, x + 0.6, TY0 - 1, TY1 + 1, 108, 109.2)
     return t
 
 
 def arms():
     m = Manifold()
     for sx in (-1, 1):
-        def bx(a, b, *r):
-            lo, hi = sorted((sx * a, sx * b))
-            return lo, hi
-        xa, xb = bx(TX - 1, TX + 13)
+        def bx(a, b):
+            return tuple(sorted((sx * a, sx * b)))
+        xa, xb = bx(CHX - 1, CHX + 13)
         m = m + box(xa, xb, -9, 11, 108, TOP - 8)                        # upper arm
-        xa, xb = bx(TX - 1, TX + 16)
+        xa, xb = bx(CHX - 1, CHX + 16)
         m = m + hang(xa, xb, -12, 14, 86, 110, 3)                         # forearm
-        xa, xb = bx(TX + 1, TX + 15)
+        xa, xb = bx(CHX + 1, CHX + 15)
         m = m + hang(xa, xb, 11, 18, 98, 116, 3)                          # elbow guard on the back
-        xa, xb = bx(TX + 2, TX + 14)
-        m = m + hang(xa, xb, -8, 10, 72, 87, 5.9)                           # fist
+        xa, xb = bx(CHX + 2, CHX + 14)
+        m = m + hang(xa, xb, -8, 10, 72, 87, 5.9)                         # fist
         for z in (76, 80):                                                # knuckle lines
             m = m - box(xa + 1, xb - 1, -9, -7.2, z, z + 0.7)
-        # big shoulder armour
-        xa, xb = bx(TX - 4, TX + 20)
-        m = m + hang(xa, xb, -17, 19, TOP - 22, TOP - 2, 7)
-        m = m + hull(box(xa + 2, xb - 2, -15, 17, TOP - 2, TOP - 1.99), box(xa + 5, xb - 5, -12, 14, TOP + 3, TOP + 3.01))
+        # big shoulder armour, flaring up to a ridge on the outside
+        xa, xb = bx(CHX - 4, CHX + 21)
+        m = m + hang(xa, xb, -17, 19, TOP - 24, TOP - 2, 7)
+        ra, rb = bx(CHX + 15, CHX + 19)
+        m = m + hull(box(xa + 2, xb - 2, -15, 17, TOP - 2, TOP - 1.99), box(ra, rb, -12, 14, TOP + 8, TOP + 8.01))
     # left arm: a shield with a star on it
-    sh = hull(box(-TX - 21, -TX - 16, -22, 22, 96, 124), box(-TX - 21, -TX - 16, -0.5, 0.5, 74, 74.01))
-    sh = sh - star(8, 3.4).extrude(2).rotate([0, -90, 0]).translate([-TX - 20.2, 0, 108])
-    m = m + sh + box(-TX - 17, -TX - 15, -6, 8, 92, 104)                 # shield grip on the forearm
+    sh = hull(box(-CHX - 21, -CHX - 16, -22, 22, 96, 124), box(-CHX - 21, -CHX - 16, -0.5, 0.5, 74, 74.01))
+    sh = sh - star(8, 3.4).extrude(2).rotate([0, -90, 0]).translate([-CHX - 20.2, 0, 108])
+    m = m + sh + box(-CHX - 17, -CHX - 15, -6, 8, 92, 104)               # shield grip on the forearm
     # right shoulder: a cannon that leans forward 35 deg off vertical
     tilt = np.radians(35)
-    base = np.array([TX + 8, 6.0, TOP + 2])
-    tip = base + 38 * np.array([0, -np.sin(tilt), np.cos(tilt)])
+    d = np.array([0, -np.sin(tilt), np.cos(tilt)])
+    base = np.array([CHX + 6, 6.0, TOP + 3])
+    tip = base + 38 * d
     barrel = hull(sph(4.2, base, 40), sph(3.6, tip, 40))
-    bore = hull(sph(1.8, tip + 6 * np.array([0, -np.sin(tilt), np.cos(tilt)]), 24), sph(1.8, tip - 10 * np.array([0, -np.sin(tilt), np.cos(tilt)]), 24))
-    m = m + hull(box(TX + 2, TX + 14, -2, 14, TOP + 2, TOP + 10), box(TX + 4, TX + 12, 0, 12, TOP + 2, TOP + 2.01)) + barrel - bore
+    bore = hull(sph(1.8, tip + 6 * d, 24), sph(1.8, tip - 10 * d, 24))
+    m = m + hull(box(CHX, CHX + 12, -2, 14, TOP + 2, TOP + 10), box(CHX + 2, CHX + 10, 0, 12, TOP, TOP + 0.01)) + barrel - bore
     return m
 
 
@@ -136,6 +145,10 @@ def back():
         m = m + cyl(5.5, 1.0, 6.0, 48).translate([c[0], c[1], 108])       # nozzle tapering down (42 deg)
         m = m + cyl(4, 6.0, 6.0, 48).translate([c[0], c[1], 113.5])       # nozzle ring
         m = m + cyl(12, 4.2, 4.2, 48).translate([c[0], c[1], 117])        # thruster body up into the pack
+        # wing fins sweeping up and out behind the shoulders (bottom edge 60 deg)
+        xa, xb = sorted((sx * 18.0, sx * 19.0))
+        fa, fb = sorted((sx * 46.0, sx * 48.0))
+        m = m + hull(box(xa, xb, TY1 + 6, TY1 + 9, 134, 160), box(fa, fb, TY1 + 6.5, TY1 + 8.5, TOP + 18, TOP + 22))
     # vents on the back pack
     for z in (136, 142, 148, 154):
         m = m - hull(box(-14, 14, TY1 + 11.2, TY1 + 13, z, z + 0.4), box(-14, 14, TY1 + 12.9, TY1 + 13, z, z + 2.3))

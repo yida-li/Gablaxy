@@ -2,7 +2,7 @@
 
 ## 2026-12-14 — Battle Mech MX-1
 
-- `3d-models/battle-mech/`: MX-1, a 21 cm battle robot with a cockpit in its chest that a bot climbs into (105 × 61 × 213 mm). Shield, shoulder cannon, back thrusters, visor head with antennae. Fits Melvin, Marvella, Yida, Pro, Mindi, Murt and Zed. Prints standing up without supports. Build script, README and 3D renders. Not printed yet. Not in the store yet.
+- `3d-models/battle-mech/`: MX-1, a 21 cm battle robot with a cockpit in its chest that a bot climbs into (124 × 64 × 214 mm). V-shaped chest, narrow waist, flared shoulder pads, back wing fins, shield, shoulder cannon, thrusters, visor head with antennae. Fits Melvin, Marvella, Yida, Pro, Mindi, Murt and Zed. Prints standing up without supports. Build script, README and 3D renders. Not printed yet. Not in the store yet.
 
 ## 2026-12-14 — Robot dog Sprocket
 
