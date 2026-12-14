@@ -15,9 +15,13 @@ S2 = np.sqrt(2)
 CW = 28.0                 # half width inside (Melvin is 47.3 mm wide with his arms, Yida 54)
 SPRING = 66.0             # straight walls this high above the floor, then 45 deg to a point (apex 92 mm up)
 FLOOR = 74.0              # top of the cockpit floor
-CY0, CY1 = -20.0, 18.0    # cockpit front (open) and back wall
-TX, TY0, TY1 = 32.0, -20.0, 22.0   # torso half width, front, back
+CY0, CY1 = -25.0, 18.0    # cockpit front (open) and back wall
+TX, TY0, TY1 = 32.0, -25.0, 22.0   # torso half width, front, back
 TOP = FLOOR + SPRING + CW + 8.0     # top of the torso
+# the window: a separate plate that slides down through a slot in the top of the chest, in front of the pilot
+WY0, WY1 = -21.4, -19.0   # the slot (Melvin's toes reach y = -16.9)
+WT, WCL = 2.0, 0.2        # window thickness and clearance each side
+WGROOVE = 1.5             # how far the slot reaches into the cockpit side walls
 
 
 def hang(x0, x1, y0, y1, z0, z1, inset):
@@ -69,7 +73,7 @@ def legs():
     m = m + box(-30, 30, -16, 18, 52, 60)
     m = m - door_cut(5.0, 52.5, -1, -40, 40)
     # a narrow waist: the hips slope in, the torso slopes back out at 45 deg
-    m = m + hull(box(-30, 30, -16, 18, 59, 60), box(-23, 23, -12, 15, 66, 66.5))
+    m = m + hull(box(-30, 30, -16, 18, 59, 60), box(-23, 23, -17, 15, 66, 66.5))
     # hip skirt plates on the front, steep bottoms
     for sx in (-1, 1):
         x0, x1 = sorted((sx * 7.0, sx * 28.0))
@@ -81,10 +85,12 @@ def legs():
 def torso():
     # V-shaped torso: narrow at the waist, wide at the chest, on a 45 deg chamfer over the waist
     t = hull(box(-CHX, CHX, TY0, TY1, CHZ, TOP), box(-TX, TX, TY0, TY1, FLOOR, FLOOR + 0.01),
-             box(-23, 23, -12, 15, 66, 66.01))
+             box(-23, 23, -17, 15, 66, 66.01))
     # the cockpit: pointed arch tunnel from the open front to the back wall
     t = t - door_cut(CW, FLOOR + SPRING, FLOOR, CY0 - 3, CY1)
     t = t - boot_pockets(FLOOR, 0.0, 0.0)
+    # the window slot: from the top of the chest down into the cockpit floor, into grooves in the side walls
+    t = t - box(-CW - WGROOVE, CW + WGROOVE, WY0, WY1, FLOOR - 1.5, TOP + 1)
     # a raised frame round the cockpit opening
     outer = poly(gothic(CW + 3.5, FLOOR + SPRING, FLOOR)).extrude(2.0).rotate([90, 0, 0]).translate([0, TY0, 0])
     inner = poly(gothic(CW, FLOOR + SPRING, FLOOR - 1)).extrude(4.0).rotate([90, 0, 0]).translate([0, TY0 + 1, 0])
@@ -174,6 +180,16 @@ def head():
     return m
 
 
+def window():
+    """The slide-in window: a flat plate (print it lying down, in clear PETG or PLA) with a lip that rests on top of the chest."""
+    w = CW + WGROOVE - 0.3
+    y0, y1 = WY0 + WCL, WY0 + WCL + WT
+    m = box(-w, w, y0, y1, FLOOR - 1.3, TOP)
+    m = m + box(-12, 12, TY0 + 1, y1, TOP, TOP + 2.5)                     # lip, to lift it out
+    m = m - box(-6, 6, TY0 + 0.5, TY0 + 2.2, TOP + 1.2, TOP + 1.8)        # finger groove on the lip
+    return m
+
+
 def build():
     return legs() + torso() + arms() + back() + head()
 
@@ -181,4 +197,10 @@ def build():
 if __name__ == "__main__":
     m = build()
     report(m, HERE / "mech.stl")
-    print("pilot fit (mm3 overlap, 0 = fits):", fit_check(m, FLOOR))
+    w = window()
+    print("window in its slot, overlap with the mech (mm3):", round((m ^ w).volume(), 3))
+    # the window is saved lying flat, back face down, ready to print
+    wf = w.rotate([-90, 0, 0])
+    b = wf.bounding_box()
+    report(wf.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]]), HERE / "window.stl")
+    print("pilot fit (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR))

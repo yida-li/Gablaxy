@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Battle Mech MX-1: slide-in window
+
+- `3d-models/battle-mech/window.stl`: a separate cockpit window that slides down through a slot in the top of the chest, runs in grooves in the cockpit walls and sits in front of the pilot. Print it flat in clear PETG or PLA. A lip on top lifts it out to swap pilots.
+- The chest is 5 mm deeper to make room for the window in front of the pilot's toes. The pilot's boots lock into the boot pockets in the cockpit floor, as on the saucer. All seven pilots still fit with the window in.
+- The store pictures and the Print Lab still show the mech without the window.
+
 ## 2026-12-14 — Battle Mech MX-1
 
 - `3d-models/battle-mech/`: MX-1, a 21 cm battle robot with a cockpit in its chest that a bot climbs into (124 × 64 × 214 mm). V-shaped chest, narrow waist, flared shoulder pads, back wing fins, shield, shoulder cannon, thrusters, visor head with antennae. Fits Melvin, Marvella, Yida, Pro, Mindi, Murt and Zed. Prints standing up without supports. Build script, README and 3D renders. Not printed yet.
