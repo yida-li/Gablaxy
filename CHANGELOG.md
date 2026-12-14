@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Sleep Pod printed, Yida fits
+
+- The Sleep Pod is printed (pink PLA). Yida fits it standing in the tub and lying in the bed. Two photos in `3d-models/sleep-pod/photos/`, also added to the Sleep Pod and Yida product pages.
+- No model change: the rough edge seen on top of the pod in the photo is the mecha helmet's visor, not the pod's hood.
+
 ## 2026-12-13 — Yida in the store, free with any order
 
 - New product **Plastic Yida the Cool Bot** ($4, 8 colours, in The Crew), with colour renders in `3d-models/mini-yida/previews/`.

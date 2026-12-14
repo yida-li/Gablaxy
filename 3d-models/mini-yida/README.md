@@ -22,6 +22,7 @@ In the store as **Plastic Yida the Cool Bot** ($4, 8 colours). Free with any ord
 - **A smirk:** a flat mouth that curls up on one side.
 - Same boots, head, ears and antennae as Melvin. Checked by fitting the models: he stands in the saucer and in either seat on the shuttle, and his elbows touch nothing (his only contact is his boots in the pockets, the same as Melvin). He also fits on the shuttle next to another bot. See `preview-rides.jpg`.
 - **Helmets:** the model check said the arms of his glasses would rub on the helmet walls, but the real print wears the tight mecha helmet fine (see `../mini-helmet-pilot/photos/helmets-shuttle-front.jpg`). The pilot helmet hasn't been tried on him yet.
+- **Sleep Pod:** he fits the printed pod standing in the tub or lying in the bed (see `../sleep-pod/photos/`).
 
 ## Printing
 

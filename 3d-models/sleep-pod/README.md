@@ -4,7 +4,11 @@ A horizontal sleeping pod for the crew. A bot lies down in it on his back, head 
 
 ![Sleep Pod with Melvin lying in it](preview.jpg)
 
-These pictures are 3D renders. The pod hasn't been printed yet.
+The picture above is a 3D render. The pod has now been printed in pink PLA, and Yida fits it standing up or lying down:
+
+| Standing in the tub | Lying in the bed |
+|---|---|
+| ![Yida standing in the printed Sleep Pod](photos/yida-sleep-pod-standing.jpg) | ![Yida lying in the printed Sleep Pod](photos/yida-sleep-pod-lying.jpg) |
 
 ## Files
 
@@ -13,6 +17,7 @@ These pictures are 3D renders. The pod hasn't been printed yet.
 | `sleep_pod.stl` | 88 × 110 × 80 mm, at print size (print at 100%). |
 | `pod.py` | The script that builds the model (manifold3d). Run `python3 pod.py` to rebuild the STL. |
 | `previews/` | Renders in the eight PLA colours, plus an empty view and a side view. |
+| `photos/` | Photos of the real print with Yida in it. |
 
 ## What's on it
 
@@ -22,7 +27,7 @@ These pictures are 3D renders. The pod hasn't been printed yet.
 
 ## Which bots fit
 
-Melvin, Marvella, Mindi, Murt, Zed, Melvin Pro and Luma, printed at 85%, lying on their backs. Each one was placed in the model to check that nothing but its back touches the pod. Mk. II fits too, with lots of room. Mew, Miao and Mega Melvin aren't made for it.
+Melvin, Marvella, Mindi, Murt, Zed, Melvin Pro and Luma, printed at 85%, lying on their backs. Each one was placed in the model to check that nothing but its back touches the pod. Mk. II fits too, with lots of room. Yida fits as well: checked on the real print, standing or lying, with room at the sides. Mew, Miao and Mega Melvin aren't made for it.
 
 ## Printing
 
