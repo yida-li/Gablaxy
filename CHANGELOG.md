@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 — Print Lab: every product, scene builder
+
+- The Print Lab (`sections/print-lab.liquid`, `assets/print-lab.js`) now has all 26 products: the 13 bots and pets plus every helmet, ride, base and bed.
+- Scene builder: add up to 8 pieces by series or by gear type, pick a colour for each, or start from a quick scene (Shuttle crew, Moon mission, Nap time, Repair day, Launch day, Full warship, Pets).
+- Bots climb into the free seats that really fit them (solved from the STLs), lie down in the sleep pod and repair bay, and put on helmets and the jetpack. The lab says when something doesn't fit.
+- Real print stats for the scene: grams of PLA, print time, layers, filament cost and how many MK4S plates it needs. Numbers marked "~" are estimates for pieces not printed yet.
+- Add the whole scene to the cart in one click, copy a link to the scene (`?scene=`), save a picture, and see real print photos of the pieces in it.
+- Models are packed by `3d-models/shared/printlab_pack.py` into `assets/print-lab-model-*.js` and `assets/print-lab-catalog.js`, and load only when a piece is picked.
+
 ## 2026-12-14 — The store is all PLA now
 
 - The 11 "Mini" products (made from AI-generated art) are set to draft: hidden from the site, still saved in the admin.
