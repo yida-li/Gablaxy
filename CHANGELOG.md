@@ -4,7 +4,8 @@
 
 - `3d-models/alien-pip/`: Pip, a tiny one-eyed alien with two bobble antennae (17 × 17 × 24 mm).
 - `3d-models/alien-gloop/`: Gloop, a big jelly alien with eyes on stalks, waving arms, drips and spots (72 × 51 × 62 mm).
-- Both print standing up without supports. Build scripts, READMEs and 3D renders included. Not printed yet, not in the store yet.
+- Both print standing up without supports. Build scripts, READMEs and 3D renders included. Renders in all eight PLA colours. Not printed yet.
+- In the store as Alien Pet Pip and Alien Pet Gloop, 8 colours each, in Series Three and The Crew, and in the Print Lab.
 
 ## 2026-12-14 — Print Lab: Build your own mode
 
