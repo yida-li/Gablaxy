@@ -14,6 +14,8 @@ The pictures are 3D renders. Not printed yet.
 |---|---|
 | `gloop.stl` | 72 × 51 × 62 mm, at print size (print at 100%). |
 | `gloop.py` | The script that builds the model (manifold3d). Run `python3 gloop.py` to rebuild the STL. |
+| `previews/` | Renders in the eight PLA colours (Orange, Black, Yellow, Red, Pink, Blue, Teal, White). |
+| `preview-extra.jpg` | Next to Yida, for size. |
 | `preview-back.jpg` | The back, with the spots. |
 | `preview-family.jpg` | Gloop next to Yida, Blip and Pip. |
 
