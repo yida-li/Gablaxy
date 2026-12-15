@@ -3,6 +3,7 @@
 ## 2026-12-15 — Print Lab: MX-1 shows its black shield
 
 - The Print Lab draws the black shield in MX-1's cockpit, so the pilot looks out through the visor slit. The shield stays black whatever colour the mech is.
+- Helmets only go on a bot where they really fit: the packer checks each helmet against each seat (`hats` on each seat in the catalog). Neither helmet fits in the mech's cockpit or the tank hatch, and the Mecha Helmet doesn't fit in the Escape Pod or Moon Base; there the helmet sits on the desk and the lab says why.
 - Items in the catalog can now have parts in their own colour (`PARTS` in `3d-models/shared/printlab_pack.py`); the shield is packed as `assets/print-lab-model-mechshield.js`.
 
 ## 2026-12-15 — Battle Mech MX-1: three pieces

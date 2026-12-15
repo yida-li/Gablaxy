@@ -164,8 +164,12 @@ def main():
                 # a bot that comes to rest within 1.5 mm of the floor is in the pockets and fits
                 if z is not None and guess - 0.5 <= z <= guess + 1.5:
                     fits[bk] = {"p": [x, y, guess], "r": [0, 0, 0]}
+            # which helmets still fit when worn in this seat (the mech's cockpit is too tight for one)
+            hats = [hk for hk in HAT_FITS if (mans[hk].translate([x, y, guess + HELMET_Z]) ^ mans[h]).volume() < 10.0]
+            for f in fits.values():
+                f["hats"] = hats
             cat[h]["seats"].append(fits)
-            print(h, (x, y, guess), {b: f["p"][2] for b, f in fits.items()})
+            print(h, (x, y, guess), {b: f["p"][2] for b, f in fits.items()}, "helmets:", hats)
     for h, surf in BEDS.items():
         fits = {}
         for bk in LYERS:

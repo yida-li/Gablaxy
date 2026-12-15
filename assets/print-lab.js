@@ -175,11 +175,17 @@
     const fitCount = (g) => bots.filter((x) => CAT[g.key].wornBy.includes(x.key)).length;
     items.filter((i) => ['hat', 'pack'].includes(CAT[i.key].kind)).sort((a, b) => fitCount(a) - fitCount(b)).forEach((g) => {
       const slot = CAT[g.key].kind;
-      const b = bots.find((x) => !x[slot] && CAT[g.key].wornBy.includes(x.key) && !(x.mount && x.mount.lying));
+      // a seat lists the helmets that still fit there (none in the tank hatch or the mech's cockpit)
+      const roomy = (x) => !(x.mount && x.mount.lying) && !(slot === 'hat' && x.mount && x.mount.t.hats && !x.mount.t.hats.includes(g.key));
+      const b = bots.find((x) => !x[slot] && CAT[g.key].wornBy.includes(x.key) && roomy(x));
+      const tight = bots.find((x) => !x[slot] && CAT[g.key].wornBy.includes(x.key) && !(x.mount && x.mount.lying) && !roomy(x));
       if (b) {
         b[slot] = g;
         g.on = b;
         notes[g.uid] = `Worn by ${CAT[b.key].name}`;
+      } else if (tight) {
+        notes[g.uid] = `Doesn't fit in the ${CAT[tight.mount.h.key].name} with ${CAT[tight.key].name}, so it sits on the desk`;
+        notes[g.uid + 'no'] = true;
       } else {
         notes[g.uid] = bots.length ? `No bot here can wear it (${CAT[g.key].wornBy.map((k) => CAT[k].name).slice(0, 4).join(', ')}… can)` : 'Add a bot to wear it';
         notes[g.uid + 'no'] = true;
