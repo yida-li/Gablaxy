@@ -27,6 +27,7 @@ Once the store became a line of PLA prints in eight colours, the dark console fe
 | The sky | [`assets/candy-galaxy.svg`](assets/candy-galaxy.svg): stars and eight planets (orange, teal and red ones with rings) on a fixed layer behind the whole page, kept to the margins so they never sit behind text |
 | Seamless sections | Main-content sections on the page scheme are transparent, so the sky runs from header to footer; the header is the sky at 82% with a blur |
 | Announcement bar | Yellow, on the `inverse` scheme |
+| Whole lineup | [`sections/wide-picture.liquid`](sections/wide-picture.liquid) shows a wide 3D render of every model above "From code to your desk" |
 | Print Lab, Star Patrol, easter eggs, Build Your Own | Retinted from teal and near-black to the violet sky and yellow |
 
 ![The Candy Galaxy direction, mocked up on the homepage hero with real print photos](docs/screenshots/candy-galaxy-mockup.webp)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — The whole lineup on the homepage
+
+- New `sections/wide-picture.liquid`: one image across the page width at its own aspect ratio, with rounded corners and an optional caption.
+- On the homepage, the "From code to your desk" section swaps its dark pink photo for a wide 3D render of every model in the shop (`3d-models/pla-all-models.jpg`), captioned as a render. The section's text, steps and button now sit under the picture in a rich-text section.
+- The README now opens with a screenshot of the live Candy Galaxy homepage.
+
 ## 2026-12-15 — Candy Galaxy theme
 
 - The store moves from the dark "Mission Control" look to **Candy Galaxy**: a violet-to-indigo night sky across the whole site, with stars and planets in the eight PLA colours (`assets/candy-galaxy.svg`), yellow buttons and accents, and a yellow announcement bar.

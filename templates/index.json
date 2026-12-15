@@ -239,7 +239,7 @@
       }
     },
     "made": {
-      "type": "image-with-text",
+      "type": "rich-text",
       "blocks": {
         "c": {
           "type": "caption",
@@ -268,7 +268,10 @@
           "settings": {
             "button_label": "Build your own bot",
             "button_link": "shopify://products/build-your-own-bot",
-            "button_style_secondary": true
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
           }
         }
       },
@@ -279,18 +282,11 @@
         "b"
       ],
       "settings": {
-        "image": "shopify://shop_images/real-print-pilot-saucer.jpg",
-        "height": "medium",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "image_behavior": "none",
-        "content_layout": "no-overlap",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "mobile_content_alignment": "left",
-        "section_color_scheme": "background-1",
+        "desktop_content_position": "center",
+        "content_alignment": "left",
         "color_scheme": "background-1",
-        "padding_top": 56,
+        "full_width": false,
+        "padding_top": 32,
         "padding_bottom": 56
       }
     },
@@ -349,6 +345,15 @@
         "padding_top": 56,
         "padding_bottom": 56
       }
+    },
+    "lineup": {
+      "type": "wide-picture",
+      "settings": {
+        "image": "shopify://shop_images/gablaxy-all-models.jpg",
+        "caption": "3D render of the whole lineup: every bot, pet, alien, ship and base in the shop.",
+        "padding_top": 56,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
@@ -356,6 +361,7 @@
     "crew",
     "series",
     "hangar",
+    "lineup",
     "made",
     "lab"
   ]
