@@ -17,12 +17,26 @@ This repo holds the theme's code and its full redesign history. I built the rede
 | --- | --- | --- |
 | ![Product page](docs/screenshots/after-product.webp) | ![Catalog page](docs/screenshots/after-catalog.webp) | ![Mobile homepage](docs/screenshots/after-home-mobile.webp) |
 
-## What changed
+## Candy Galaxy (December 2026)
+
+Once the store became a line of PLA prints in eight colours, the dark console felt too plain, so the theme moved from **Mission Control** to **Candy Galaxy**: a violet night sky with stars and planets in the same eight PLA colours the bots are printed in, and PLA yellow as the accent. Type, layout and components stay the same.
+
+| Area | Change |
+| --- | --- |
+| Colours | New Dawn color schemes in `config/settings_data.json`: a fixed violet-to-indigo sky gradient (`#2A145E` → `#0E1640`), Hull `#2C1A6E`, Panel `#38228A`, Starlight text `#F6F2FF`, yellow buttons and accents (`#F2C51D` with `#2A145E` text) |
+| The sky | [`assets/candy-galaxy.svg`](assets/candy-galaxy.svg): stars and eight planets (orange, teal and red ones with rings) on a fixed layer behind the whole page, kept to the margins so they never sit behind text |
+| Seamless sections | Main-content sections on the page scheme are transparent, so the sky runs from header to footer; the header is the sky at 82% with a blur |
+| Announcement bar | Yellow, on the `inverse` scheme |
+| Print Lab, Star Patrol, easter eggs, Build Your Own | Retinted from teal and near-black to the violet sky and yellow |
+
+Two other directions were mocked up first ("Nebula", soft colour clouds on black, and "Filament", eight filament ribbons); Candy Galaxy won. The full colour table is in [`DESIGN.md`](DESIGN.md).
+
+## What changed in the first redesign
 
 | Area | Change |
 | --- | --- |
 | Design system | Wrote [`DESIGN.md`](DESIGN.md), a design contract with brand, color and type tokens, components, dos and don'ts and motion rules |
-| Colors & type | Dark palette (Void `#070A10`, Hull `#0F1520`, Signal cyan `#3FE0D8`) set through Dawn's color schemes; Space Grotesk + Work Sans from the Shopify font library |
+| Colors & type | Dark palette (Void `#070A10`, Hull `#0F1520`, Signal cyan `#3FE0D8`, replaced by Candy Galaxy in December 2026) set through Dawn's color schemes; Space Grotesk + Work Sans from the Shopify font library |
 | Homepage | Full-bleed hero, a new **Crew manifest** section, a series picker and a brand story section |
 | New section | [`sections/crew-manifest.liquid`](sections/crew-manifest.liquid): each bot gets a unit code and mood line, editable in the theme editor; the first bot can be featured at 2×2; unset prices are hidden |
 | Styles | [`assets/mission-control.css`](assets/mission-control.css): a design layer on top of Dawn (monospace metadata, glow on hover, hero gradient, reduced-motion support) |
@@ -81,7 +95,7 @@ Shopify ignores the `3d-models/` folder, so it lives alongside the theme without
 
 The store has a **Build Your Own** page (linked in the header): visitors name their bot (up to 8 characters, printed on the chest plate), pick a body colour (sparkly black, silver, gold, pink) and one of five moods (morose, anxious, sleepy, mad, merry), and send a free request. Each request arrives by email; I reply with a refusal, or an acceptance with a price quote, and print accepted bots to order.
 
-It's a product (`build-your-own-bot`) on its own template, with a Custom liquid block that renders Shopify's built-in contact form, styled to match Mission Control.
+It's a product (`build-your-own-bot`) on its own template, with a Custom liquid block that renders Shopify's built-in contact form, styled to match the theme.
 
 ## Print Lab
 

@@ -1,5 +1,5 @@
 /*
-  Mission Control: the Gablaxy Store design layer.
+  Candy Galaxy: the Gablaxy Store design layer.
   Sits on top of Dawn's base.css. Colors come from the theme's color schemes
   (config/settings_data.json); this file only adds tokens Dawn has no setting for.
   See DESIGN.md for the full design contract.
@@ -9,7 +9,8 @@
   --mc-line: rgba(var(--color-foreground), 0.14);
   --mc-line-strong: rgba(var(--color-foreground), 0.28);
   --mc-muted: rgba(var(--color-foreground), 0.72);
-  --mc-signal: 63, 224, 216;
+  --mc-signal: 242, 197, 29;
+  --mc-ink: 42, 20, 94;
   --mc-radius: 0.6rem;
   --mc-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --mc-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
@@ -17,9 +18,25 @@
 
 /* ---------- Atmosphere ---------- */
 
-body {
-  background-image: radial-gradient(120% 60% at 50% -10%, rgba(var(--mc-signal), 0.08), transparent 60%);
-  background-attachment: fixed;
+/* The page is one violet sky (the background-1 scheme gradient, fixed), with stars and
+   planets in the eight PLA colours behind everything. Sections on that scheme are see-through,
+   so the sky runs from the header to the footer without seams. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('candy-galaxy.svg') center / cover no-repeat;
+}
+
+#MainContent .gradient.color-background-1,
+#MainContent .gradient.color-accent-3 {
+  background: transparent;
+}
+
+@media screen and (max-width: 749px) {
+  body::before { opacity: 0.6; }
 }
 
 /* ---------- Type ---------- */
@@ -50,8 +67,9 @@ h1, h2, h3, .h0, .h1, .h2, .h3 {
   text-transform: uppercase;
 }
 
-.section-header .header-wrapper {
+.section-header .header-wrapper.header-wrapper {
   border-bottom: 1px solid var(--mc-line);
+  background: rgba(36, 20, 94, 0.82);
   backdrop-filter: blur(10px);
 }
 
@@ -95,12 +113,12 @@ h1, h2, h3, .h0, .h1, .h2, .h3 {
 }
 
 .banner.banner::after {
-  background: linear-gradient(90deg, rgba(7, 10, 16, 0.94) 0%, rgba(7, 10, 16, 0.75) 38%, rgba(7, 10, 16, 0.05) 75%);
+  background: linear-gradient(90deg, rgba(22, 12, 60, 0.94) 0%, rgba(22, 12, 60, 0.75) 38%, rgba(22, 12, 60, 0.05) 75%);
 }
 
 @media screen and (max-width: 749px) {
   .banner.banner::after {
-    background: linear-gradient(180deg, rgba(7, 10, 16, 0.92) 0%, rgba(7, 10, 16, 0.75) 60%, rgba(7, 10, 16, 0.45) 100%);
+    background: linear-gradient(180deg, rgba(22, 12, 60, 0.92) 0%, rgba(22, 12, 60, 0.75) 60%, rgba(22, 12, 60, 0.45) 100%);
   }
 }
 

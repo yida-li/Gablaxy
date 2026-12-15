@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Candy Galaxy theme
+
+- The store moves from the dark "Mission Control" look to **Candy Galaxy**: a violet-to-indigo night sky across the whole site, with stars and planets in the eight PLA colours (`assets/candy-galaxy.svg`), yellow buttons and accents, and a yellow announcement bar.
+- New color schemes in `config/settings_data.json`; `assets/mission-control.css` adds the sky layer and makes main-content sections see-through so the sky has no seams.
+- Retinted to match: the Print Lab (panels, printer chamber, bed grid), Star Patrol, the homepage hero captions, the 42/yida easter eggs, and the Build Your Own and spaceship request forms.
+- `DESIGN.md` and the README describe the new palette. Picked from three mockups (Nebula, Filament, Candy galaxy).
+
 ## 2026-12-15 — Melvin's Star Patrol
 
 - New page `/pages/star-patrol`: a little top-down space shooter. Melvin flies one of the five Gablaxy rides (Saucer, Shuttle, Omega Warship, War Tank, Battle Mech MX-1) in any of the eight PLA colours, against space rocks, drones, gunships and mines, with Gloop as the boss every 4th wave. Pips repair the ship and gold crystals power up the weapon. Game over links to the real ride in the store.

@@ -283,7 +283,7 @@
   R.localClippingEnabled = true;
   box.prepend(R.domElement);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#05080D');
+  scene.background = new THREE.Color('#140B3A');
   const cam = new THREE.PerspectiveCamera(36, 1, 1, 5000);
   cam.up.set(0, 0, 1);
   cam.position.set(230, -330, 240);
@@ -293,20 +293,20 @@
   ctl.enableZoom = false;
   ctl.maxPolarAngle = Math.PI * 0.49;
   ctl.autoRotateSpeed = 0.6;
-  scene.add(new THREE.HemisphereLight('#dff2ff', '#203040', 0.75));
+  scene.add(new THREE.HemisphereLight('#f1ecff', '#2a2050', 0.75));
   const sun = new THREE.DirectionalLight('#ffffff', 0.9);
   sun.position.set(-150, -200, 300);
   scene.add(sun);
-  const rim = new THREE.DirectionalLight('#7ff0ea', 0.3);
+  const rim = new THREE.DirectionalLight('#ffe28a', 0.3);
   rim.position.set(200, 180, 120);
   scene.add(rim);
 
   // bed: grows with the scene; the dashed outline is one real MK4S plate (250 x 210 mm)
-  const bed = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 3), new THREE.MeshStandardMaterial({ color: '#22262c', roughness: 0.85 }));
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 3), new THREE.MeshStandardMaterial({ color: '#2a2450', roughness: 0.85 }));
   bed.position.z = -1.5;
   scene.add(bed);
   let grid = null;
-  const plate = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-125, -105], [125, -105], [125, 105], [-125, 105]].map(([x, y]) => new THREE.Vector3(x, y, 0.2))), new THREE.LineBasicMaterial({ color: '#3FE0D8', transparent: true, opacity: 0.35 }));
+  const plate = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-125, -105], [125, -105], [125, 105], [-125, 105]].map(([x, y]) => new THREE.Vector3(x, y, 0.2))), new THREE.LineBasicMaterial({ color: '#F2C51D', transparent: true, opacity: 0.35 }));
   scene.add(plate);
   const metal = new THREE.MeshStandardMaterial({ color: '#3a4656', roughness: 0.5, metalness: 0.4 });
   const gantry = new THREE.Group();
@@ -329,7 +329,7 @@
     bed.scale.set(w, d, 1);
     if (grid) scene.remove(grid);
     const n = Math.ceil(Math.max(w, d) / 10);
-    grid = new THREE.GridHelper(n * 10, n, '#3a4048', '#2c3138');
+    grid = new THREE.GridHelper(n * 10, n, '#4a3f86', '#352b6a');
     grid.rotation.x = Math.PI / 2;
     grid.position.z = 0.05;
     grid.scale.set(w / (n * 10), 1, d / (n * 10));

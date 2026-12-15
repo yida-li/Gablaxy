@@ -5,7 +5,7 @@
   (and are cached for anyone who has opened the Print Lab).
 {% endcomment %}
 <style>
-.msp{color-scheme:dark;--bg:#070a1f;--ink:#eef3ff;--dim:#9aa6d6;--acc:#ffd23f;--hot:#ff4fa3;--cy:#5ee7ff;--card:#121845}
+.msp{color-scheme:dark;--bg:#1a0f48;--ink:#eef3ff;--dim:#9aa6d6;--acc:#ffd23f;--hot:#ff4fa3;--cy:#5ee7ff;--card:#2c1a6e}
 .msp *{box-sizing:border-box;min-width:0}
 .msp [hidden]{display:none!important}
 .msp{position:relative;height:min(calc(100svh - 96px),900px);min-height:560px;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 var(--font-heading-family,system-ui),sans-serif;user-select:none;-webkit-user-select:none;letter-spacing:0}
@@ -28,11 +28,11 @@
 .msp #msp-msg{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:clamp(28px,6vw,46px);font-weight:700;color:var(--acc);text-shadow:0 0 20px #ffd23f66;pointer-events:none;opacity:0;transition:opacity .4s}
 .msp #msp-msg.on{opacity:1}
 .msp #msp-msg small{display:block;font-size:16px;color:var(--ink);font-weight:500}
-.msp .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#070a1f00 30%,#070a1fdd 62%,#070a1f)}
-.msp #msp-menu{justify-content:space-between;background:linear-gradient(#070a1fee,#070a1f00 22%,#070a1f00 42%,#070a1fee 62%)}
+.msp .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#1a0f4800 30%,#1a0f48dd 62%,#1a0f48)}
+.msp #msp-menu{justify-content:space-between;background:linear-gradient(#1a0f48ee,#1a0f4800 22%,#1a0f4800 42%,#1a0f48ee 62%)}
 .msp #msp-menu .head{text-align:center;display:flex;flex-direction:column;align-items:center}
 .msp #msp-menu .foot{display:flex;flex-direction:column;align-items:center;max-width:100%}
-.msp .panel.top{justify-content:flex-start;background:linear-gradient(#070a1fee,#070a1f00 40%,#070a1f00 55%,#070a1fee)}
+.msp .panel.top{justify-content:flex-start;background:linear-gradient(#1a0f48ee,#1a0f4800 40%,#1a0f4800 55%,#1a0f48ee)}
 .msp h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0;letter-spacing:.01em}
 .msp h1 em{font-style:normal;color:var(--acc)}
 .msp .sub{color:var(--dim);margin:6px 0 0;text-align:center;max-width:36em}
@@ -57,7 +57,7 @@
 .msp #msp-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
 .msp h1,.msp h2{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0;color:var(--ink);font-family:var(--font-heading-family,system-ui),sans-serif;font-weight:700}
 .msp button{letter-spacing:0}
-.msp-about{background:#070a1f;color:#c9d2f5;padding:28px 0 56px}
+.msp-about{background:transparent;color:#c9d2f5;padding:28px 0 56px}
 .msp-about h2{color:#eef3ff;font-size:2.2rem;margin:0 0 .8rem}
 .msp-about p{max-width:70ch;margin:0 0 1rem;font-size:1.6rem}
 .msp-about a{color:#ffd23f}

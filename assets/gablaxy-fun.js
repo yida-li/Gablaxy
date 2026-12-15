@@ -97,9 +97,9 @@
 
   var FACE =
     '<svg class="gx-toast__face" viewBox="0 0 44 44" aria-hidden="true" focusable="false">' +
-    '<line x1="15" y1="8" x2="13" y2="2" stroke="#3fe0d8" stroke-width="2" stroke-linecap="round"/>' +
-    '<line x1="29" y1="8" x2="31" y2="2" stroke="#3fe0d8" stroke-width="2" stroke-linecap="round"/>' +
-    '<circle cx="13" cy="2" r="2" fill="#3fe0d8"/><circle cx="31" cy="2" r="2" fill="#3fe0d8"/>' +
+    '<line x1="15" y1="8" x2="13" y2="2" stroke="#f2c51d" stroke-width="2" stroke-linecap="round"/>' +
+    '<line x1="29" y1="8" x2="31" y2="2" stroke="#f2c51d" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle cx="13" cy="2" r="2" fill="#f2c51d"/><circle cx="31" cy="2" r="2" fill="#f2c51d"/>' +
     '<rect x="5" y="8" width="34" height="30" rx="6" fill="#c9d3d6"/>' +
     '<circle cx="15" cy="20" r="4.5" fill="#04161a"/><circle cx="29" cy="20" r="4.5" fill="#04161a"/>' +
     '<g class="gx-toast__lids"><rect x="9.5" y="15" width="11" height="3.5" fill="#9aa8ac"/>' +
@@ -112,12 +112,12 @@
   // The Yida robot: the engineer of Gablaxy. Cyan visor, one antenna with a server light.
   var YIDA_FACE =
     '<svg class="gx-toast__face" viewBox="0 0 44 44" aria-hidden="true" focusable="false">' +
-    '<line x1="22" y1="8" x2="22" y2="3" stroke="#3fe0d8" stroke-width="2" stroke-linecap="round"/>' +
-    '<circle class="gx-toast__led" cx="22" cy="2.5" r="2.3" fill="#3fe0d8"/>' +
-    '<rect x="5" y="8" width="34" height="30" rx="6" fill="#16343b" stroke="#3fe0d8" stroke-width="1.5"/>' +
-    '<rect class="gx-toast__visor" x="10" y="15" width="24" height="8" rx="4" fill="#3fe0d8"/>' +
+    '<line x1="22" y1="8" x2="22" y2="3" stroke="#f2c51d" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle class="gx-toast__led" cx="22" cy="2.5" r="2.3" fill="#f2c51d"/>' +
+    '<rect x="5" y="8" width="34" height="30" rx="6" fill="#16343b" stroke="#f2c51d" stroke-width="1.5"/>' +
+    '<rect class="gx-toast__visor" x="10" y="15" width="24" height="8" rx="4" fill="#f2c51d"/>' +
     '<rect x="13" y="17.5" width="7" height="3" rx="1.5" fill="#e7fbfa" opacity="0.7"/>' +
-    '<path d="M16 31 H28" stroke="#3fe0d8" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M16 31 H28" stroke="#f2c51d" stroke-width="2" stroke-linecap="round"/>' +
     '</svg>';
 
   var BOTS = {

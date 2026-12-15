@@ -24,9 +24,9 @@ const save = () => { try { localStorage.setItem('msp-best', best); localStorage.
 const cv = $('c');
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-R.setClearColor('#070a1f');
+R.setClearColor('#1a0f48');
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog('#070a1f', 300, 700);
+scene.fog = new THREE.Fog('#1a0f48', 300, 700);
 const cam = new THREE.PerspectiveCamera(40, 1, 1, 2000);
 const HH = 85; // half height of the play field
 const CZ = HH / Math.tan(THREE.MathUtils.degToRad(20));
