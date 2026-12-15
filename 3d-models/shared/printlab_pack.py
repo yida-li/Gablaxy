@@ -64,7 +64,7 @@ SEATS = {
     "saucer": [(0, 0, 12.5)],
     "shuttle": [(0, -16.5, 26.5), (0, 30.0, 26.5)],
     "tank": [(0, 16.0, 28.5)],
-    "mech": [(0, 0, 70.5)],
+    "mech": [(0, 0, 82.5)],   # FLOOR + LIFT - POCKET in battle-mech/mech.py
     "warship": [(sx * 31.0, y, z - 3.5) for (y, z) in [(-12, 20.0), (30, 29.0), (70, 38.0)] for sx in (-1, 1)],
     "pod": [(0, 0, 1.5)],
     "moonbase": [(0, 0, 1.5)],
