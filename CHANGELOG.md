@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Print Lab: MX-1 shows its black shield
+
+- The Print Lab draws the black shield in MX-1's cockpit, so the pilot looks out through the visor slit. The shield stays black whatever colour the mech is.
+- Items in the catalog can now have parts in their own colour (`PARTS` in `3d-models/shared/printlab_pack.py`); the shield is packed as `assets/print-lab-model-mechshield.js`.
+
 ## 2026-12-15 — Battle Mech MX-1: three pieces
 
 - MX-1 now prints in three pieces that push together on pegs: `mech_legs.stl` (80 mm tall), `mech_body.stl` (154 mm) and `mech_head.stl` (36 mm). No more 21 cm one-piece print on the MK4S.

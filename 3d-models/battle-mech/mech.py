@@ -293,6 +293,9 @@ if __name__ == "__main__":
     print("shield in its slot, overlap with the mech (mm3):", round((m ^ w).volume(), 3))
     # the shield and window are saved lying flat, back face down, ready to print
     report(flat(shield().rotate([-90, 0, 0])), HERE / "shield.stl")
+    # where the shield sits in mech.stl, for the Print Lab (print shield.stl). Not report(): that drops it to z = 0
+    ws = w.to_mesh()
+    trimesh.Trimesh(ws.vert_properties[:, :3], ws.tri_verts).export(HERE / "shield_in_place.stl")
     report(flat(window().rotate([-90, 0, 0])), HERE / "window.stl")
     print("pilot fit with the shield in (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR + LIFT))
     print("pilot fit with the window in:", fit_check(m + win, FLOOR + LIFT, keys=["melvin", "yida"]))

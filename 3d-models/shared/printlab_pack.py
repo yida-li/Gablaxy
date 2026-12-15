@@ -53,6 +53,8 @@ ITEMS = {
     "bay":      ("repair-bay/repair_bay.stl", "bed", "Repair Bay", "Base", "plastic-gablaxy-repair-bay-r-1", 14000),
     "planets":  ("planet-pals/planet_pals.stl", "extra", "Planet Pals", "Extra", "plastic-gablaxy-planet-pals", 9000),
 }
+# parts that come with an item and are drawn with it in their own colour (not sold or picked on their own)
+PARTS = {"mech": [("mechshield", "battle-mech/shield_in_place.stl", "#2e3036", 3000)]}
 # bots whose boots fit the pockets and whose heads fit the helmets (from the product pages, all checked in the models)
 STANDERS = ["melvin", "marvella", "mindi", "murt", "zed", "luma", "pro", "yida"]
 HAT_FITS = {"helmet": ["melvin", "marvella", "mindi", "murt", "zed", "luma", "yida"],
@@ -137,6 +139,12 @@ def main():
         if key in REAL:
             known_g.append(REAL[key][0] / cat[key]["vol"])
         print(f"{key:9s} {kind:5s} {cat[key]['size']} vol {cat[key]['vol']} cm3  {size // 1024} kB")
+    for key, parts in PARTS.items():
+        cat[key]["parts"] = []
+        for pk, stl, colour, budget in parts:
+            size = pack(pk, trimesh.load(M / stl), budget)
+            cat[key]["parts"].append({"key": pk, "color": colour, "bytes": size})
+            print(f"{pk:9s} part of {key}  {size // 1024} kB")
     k = float(np.median(known_g))
     for key, c in cat.items():
         g, mins = REAL.get(key, (None, None))

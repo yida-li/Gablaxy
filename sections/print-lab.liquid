@@ -233,7 +233,7 @@
         "_": null
       },
       "models": {
-        {%- assign pl_models = 'melvin,mk2,marvella,mindi,murt,zed,luma,pro,mega,yida,mew,miao,blip,pip,gloop,sprocket,helmet,pilot,jetpack,saucer,shuttle,tank,mech,warship,pod,moonbase,pad,sleeppod,bay,planets' | split: ',' -%}
+        {%- assign pl_models = 'melvin,mk2,marvella,mindi,murt,zed,luma,pro,mega,yida,mew,miao,blip,pip,gloop,sprocket,helmet,pilot,jetpack,saucer,shuttle,tank,mech,mechshield,warship,pod,moonbase,pad,sleeppod,bay,planets' | split: ',' -%}
         {%- for m in pl_models -%}
           {%- assign asset = 'print-lab-model-' | append: m | append: '.js' -%}
           {{ m | json }}: {{ asset | asset_url | json }}{% unless forloop.last %},{% endunless %}

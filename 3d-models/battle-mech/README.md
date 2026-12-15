@@ -26,6 +26,7 @@ The pictures are 3D renders of the three-piece mech. Not printed yet.
 | `mech_body.stl` | The body (chest, cockpit, arms, back), 124 × 63 × 154 mm, with two peg holes underneath and a peg on top for the head. Print standing up. |
 | `mech_head.stl` | The head, 35 × 29 × 36 mm, with a peg hole in the neck. Print standing up. |
 | `mech.stl` | The whole mech assembled, 124 × 64 × 226 mm, for renders and the Print Lab. Print the three pieces instead. |
+| `shield_in_place.stl` | The shield where it sits in `mech.stl`, for the Print Lab. Print `shield.stl` instead. |
 | `shield.stl` | The black armour shield, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in black. |
 | `window.stl` | The cockpit window, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in clear PETG or clear PLA (or any colour for an armour plate). |
 | `mech.py` | The script that builds the model (manifold3d). Run `python3 mech.py` to rebuild the STLs and check which bots fit the cockpit. |

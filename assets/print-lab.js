@@ -355,6 +355,14 @@
     const front = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.45, metalness: 0.05, flatShading: true, clippingPlanes: [plane] });
     const back = new THREE.MeshBasicMaterial({ color: '#ffb08a', side: THREE.BackSide, clippingPlanes: [plane] });
     grp.add(new THREE.Mesh(geo[it.key], back), new THREE.Mesh(geo[it.key], front));
+    // parts that come with it in their own colour (the mech's black shield)
+    (CAT[it.key].parts || []).forEach((pt) => {
+      if (!geo[pt.key]) return;
+      const c = new THREE.Color(pt.color);
+      const pf = new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.05, flatShading: true, clippingPlanes: [plane] });
+      const pb = new THREE.MeshBasicMaterial({ color: c.clone().lerp(new THREE.Color('#ffd0a0'), 0.55), side: THREE.BackSide, clippingPlanes: [plane] });
+      grp.add(new THREE.Mesh(geo[pt.key], pb), new THREE.Mesh(geo[pt.key], pf));
+    });
     grp.userData = { front, back, key: it.key };
     scene.add(grp);
     return grp;
@@ -641,9 +649,12 @@
     return jobs[k];
   }
   let need = [];
+  const PART_BYTES = {};
+  Object.values(CAT).forEach((c) => (c.parts || []).forEach((pt) => { PART_BYTES[pt.key] = pt.bytes; }));
+  const bytesOf = (k) => (CAT[k] ? CAT[k].bytes : PART_BYTES[k] || 1);
   function progress() {
-    const tot = need.reduce((a, k) => a + CAT[k].bytes, 0) || 1;
-    const have = need.reduce((a, k) => a + (geo[k] ? CAT[k].bytes : Math.min(got[k] || 0, CAT[k].bytes)), 0);
+    const tot = need.reduce((a, k) => a + bytesOf(k), 0) || 1;
+    const have = need.reduce((a, k) => a + (geo[k] ? bytesOf(k) : Math.min(got[k] || 0, bytesOf(k))), 0);
     const lp = $('lp');
     if (lp) lp.textContent = `${Math.min(99, Math.round((have / tot) * 100))}%`;
   }
@@ -653,7 +664,7 @@
     for (const u in objs) if (!items.some((i) => String(i.uid) === u)) { scene.remove(objs[u]); delete objs[u]; }
     hideOrder();
     $('go').textContent = 'Print it';
-    const keys = [...new Set(items.map((i) => i.key))];
+    const keys = [...new Set(items.flatMap((i) => [i.key, ...(CAT[i.key].parts || []).filter((pt) => cfg.models[pt.key]).map((pt) => pt.key)]))];
     const n = ++req;
     if (keys.every((k) => geo[k])) {
       items.forEach((i) => { if (!objs[i.uid]) objs[i.uid] = make(i); });
