@@ -4,7 +4,7 @@ The theme for **The Gablaxy Store**, my Shopify store of collectible companion r
 
 This repo holds the theme's code and its full redesign history. I built the redesign with **Claude Code** as my pair programmer, working directly against the store through Shopify's theme and Admin API tools, and tracked every step here on GitHub.
 
-![The Candy Galaxy look](docs/screenshots/candy-galaxy-mockup.webp)
+![The live homepage in the Candy Galaxy theme](docs/screenshots/candy-home.webp)
 
 ## Before and after (first redesign)
 
