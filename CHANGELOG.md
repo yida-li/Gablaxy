@@ -3,7 +3,7 @@
 ## 2026-12-15 — Battle Mech MX-1: black shield
 
 - `3d-models/battle-mech/shield.stl`: a black armour shield that slides into the cockpit like the window and covers the pilot, with a visor slit that shows the pilot's face. Engraved armour plates, seam, rivets and a chevron. Checked on Melvin and Yida; all seven pilots still fit with it in. The clear window stays as the other choice.
-- Not in the store yet.
+- In the store: MX-1 now comes with both the black shield and the clear window, with four new shield pictures. Shipping weight 220 g.
 
 ## 2026-12-14 — Battle Mech MX-1: slide-in window
 
