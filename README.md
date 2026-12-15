@@ -4,9 +4,9 @@ The theme for **The Gablaxy Store**, my Shopify store of collectible companion r
 
 This repo holds the theme's code and its full redesign history. I built the redesign with **Claude Code** as my pair programmer, working directly against the store through Shopify's theme and Admin API tools, and tracked every step here on GitHub.
 
-![The redesigned homepage](docs/screenshots/after-home.webp)
+![The Candy Galaxy look](docs/screenshots/candy-galaxy-mockup.webp)
 
-## Before and after
+## Before and after (first redesign)
 
 | Before | After |
 | --- | --- |
@@ -28,6 +28,10 @@ Once the store became a line of PLA prints in eight colours, the dark console fe
 | Seamless sections | Main-content sections on the page scheme are transparent, so the sky runs from header to footer; the header is the sky at 82% with a blur |
 | Announcement bar | Yellow, on the `inverse` scheme |
 | Print Lab, Star Patrol, easter eggs, Build Your Own | Retinted from teal and near-black to the violet sky and yellow |
+
+![The Candy Galaxy direction, mocked up on the homepage hero with real print photos](docs/screenshots/candy-galaxy-mockup.webp)
+
+*The Candy Galaxy mockup that was picked (the hero with real print photos). The screenshots further down show the first redesign, Mission Control.*
 
 Two other directions were mocked up first ("Nebula", soft colour clouds on black, and "Filament", eight filament ribbons); Candy Galaxy won. The full colour table is in [`DESIGN.md`](DESIGN.md).
 
