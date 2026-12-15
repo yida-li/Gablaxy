@@ -7,19 +7,21 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shared"))
 from gx import *  # noqa
+from manifold3d import Mesh
 
 HERE = Path(__file__).resolve().parent
 S2 = np.sqrt(2)
 
 # cockpit: a pointed arch tunnel, open at the front
 CW = 28.0                 # half width inside (Melvin is 47.3 mm wide with his arms, Yida 54)
-SPRING = 66.0             # straight walls this high above the floor, then 45 deg to a point (apex 92 mm up)
+SPRING = 87.0             # straight walls this high above the floor, then 45 deg to a point (apex 92 mm up)
 FLOOR = 74.0              # top of the cockpit floor
-CY0, CY1 = -25.0, 18.0    # cockpit front (open) and back wall
-TX, TY0, TY1 = 32.0, -25.0, 22.0   # torso half width, front, back
+CY0, CY1 = -31.0, 24.0    # cockpit front (open) and back wall: deep enough for a pilot in a helmet
+TX, TY0, TY1 = 32.0, -31.0, 28.0   # torso half width, front, back
 TOP = FLOOR + SPRING + CW + 8.0     # top of the torso
+RAISE = SPRING - 66.0     # the cockpit was made 21 mm taller for helmets: the arms and back pack move up with the chest
 # the window: a separate plate that slides down through a slot in the top of the chest, in front of the pilot
-WY0, WY1 = -21.4, -19.0   # the slot (Melvin's toes reach y = -16.9)
+WY0, WY1 = -27.8, -25.4   # the slot (the Pilot Helmet's visor reaches y = -24.9)
 WT, WCL = 2.0, 0.2        # window thickness and clearance each side
 WGROOVE = 1.5             # how far the slot reaches into the cockpit side walls
 
@@ -73,7 +75,7 @@ def legs():
     m = m + box(-30, 30, -16, 18, 52, 60)
     m = m - door_cut(5.0, 52.5, -1, -40, 40)
     # a narrow waist: the hips slope in, the torso slopes back out at 45 deg
-    m = m + hull(box(-30, 30, -16, 18, 59, 60), box(-23, 23, -17, 15, 66, 66.5))
+    m = m + hull(box(-30, 30, -16, 18, 59, 60), box(-23, 23, -23, 20, 66, 66.5))
     # hip skirt plates on the front, steep bottoms
     for sx in (-1, 1):
         x0, x1 = sorted((sx * 7.0, sx * 28.0))
@@ -85,7 +87,7 @@ def legs():
 def torso():
     # V-shaped torso: narrow at the waist, wide at the chest, on a 45 deg chamfer over the waist
     t = hull(box(-CHX, CHX, TY0, TY1, CHZ, TOP), box(-TX, TX, TY0, TY1, FLOOR, FLOOR + 0.01),
-             box(-23, 23, -17, 15, 66, 66.01))
+             box(-23, 23, -23, 20, 66, 66.01))
     # the cockpit: pointed arch tunnel from the open front to the back wall
     t = t - door_cut(CW, FLOOR + SPRING, FLOOR, CY0 - 3, CY1)
     t = t - boot_pockets(FLOOR, 0.0, 0.0)
@@ -115,14 +117,14 @@ def arms():
         def bx(a, b):
             return tuple(sorted((sx * a, sx * b)))
         xa, xb = bx(CHX - 1, CHX + 13)
-        m = m + box(xa, xb, -9, 11, 108, TOP - 8)                        # upper arm
+        m = m + box(xa, xb, -9, 11, 108 + RAISE, TOP - 8)                        # upper arm
         xa, xb = bx(CHX - 1, CHX + 16)
-        m = m + hang(xa, xb, -12, 14, 86, 110, 3)                         # forearm
+        m = m + hang(xa, xb, -12, 14, 86 + RAISE, 110 + RAISE, 3)                         # forearm
         xa, xb = bx(CHX + 1, CHX + 15)
-        m = m + hang(xa, xb, 11, 18, 98, 116, 3)                          # elbow guard on the back
+        m = m + hang(xa, xb, 11, 18, 98 + RAISE, 116 + RAISE, 3)                          # elbow guard on the back
         xa, xb = bx(CHX + 2, CHX + 14)
-        m = m + hang(xa, xb, -8, 10, 72, 87, 5.9)                         # fist
-        for z in (76, 80):                                                # knuckle lines
+        m = m + hang(xa, xb, -8, 10, 72 + RAISE, 87 + RAISE, 5.9)                         # fist
+        for z in (76 + RAISE, 80 + RAISE):                                                # knuckle lines
             m = m - box(xa + 1, xb - 1, -9, -7.2, z, z + 0.7)
         # big shoulder armour, flaring up to a ridge on the outside
         xa, xb = bx(CHX - 4, CHX + 21)
@@ -130,9 +132,9 @@ def arms():
         ra, rb = bx(CHX + 15, CHX + 19)
         m = m + hull(box(xa + 2, xb - 2, -15, 17, TOP - 2, TOP - 1.99), box(ra, rb, -12, 14, TOP + 8, TOP + 8.01))
     # left arm: a shield with a star on it
-    sh = hull(box(-CHX - 21, -CHX - 16, -22, 22, 96, 124), box(-CHX - 21, -CHX - 16, -0.5, 0.5, 74, 74.01))
-    sh = sh - star(8, 3.4).extrude(2).rotate([0, -90, 0]).translate([-CHX - 20.2, 0, 108])
-    m = m + sh + box(-CHX - 17, -CHX - 15, -6, 8, 92, 104)               # shield grip on the forearm
+    sh = hull(box(-CHX - 21, -CHX - 16, -22, 22, 96 + RAISE, 124 + RAISE), box(-CHX - 21, -CHX - 16, -0.5, 0.5, 74 + RAISE, 74.01 + RAISE))
+    sh = sh - star(8, 3.4).extrude(2).rotate([0, -90, 0]).translate([-CHX - 20.2, 0, 108 + RAISE])
+    m = m + sh + box(-CHX - 17, -CHX - 15, -6, 8, 92 + RAISE, 104 + RAISE)               # shield grip on the forearm
     # right shoulder: a cannon that leans forward 35 deg off vertical
     tilt = np.radians(35)
     d = np.array([0, -np.sin(tilt), np.cos(tilt)])
@@ -145,18 +147,18 @@ def arms():
 
 
 def back():
-    m = hull(box(-20, 20, TY1, TY1 + 12, 124, TOP - 4), box(-20, 20, TY1, TY1 + 0.01, 112, 113))
+    m = hull(box(-20, 20, TY1, TY1 + 12, 124 + RAISE, TOP - 4), box(-20, 20, TY1, TY1 + 0.01, 112 + RAISE, 113 + RAISE))
     for sx in (-1, 1):
         c = (sx * 10.0, TY1 + 7.0)
-        m = m + cyl(5.5, 1.0, 6.0, 48).translate([c[0], c[1], 108])       # nozzle tapering down (42 deg)
-        m = m + cyl(4, 6.0, 6.0, 48).translate([c[0], c[1], 113.5])       # nozzle ring
-        m = m + cyl(12, 4.2, 4.2, 48).translate([c[0], c[1], 117])        # thruster body up into the pack
+        m = m + cyl(5.5, 1.0, 6.0, 48).translate([c[0], c[1], 108 + RAISE])       # nozzle tapering down (42 deg)
+        m = m + cyl(4, 6.0, 6.0, 48).translate([c[0], c[1], 113.5 + RAISE])       # nozzle ring
+        m = m + cyl(12, 4.2, 4.2, 48).translate([c[0], c[1], 117 + RAISE])        # thruster body up into the pack
         # wing fins sweeping up and out behind the shoulders (bottom edge 60 deg)
         xa, xb = sorted((sx * 18.0, sx * 19.0))
         fa, fb = sorted((sx * 46.0, sx * 48.0))
-        m = m + hull(box(xa, xb, TY1 + 6, TY1 + 9, 134, 160), box(fa, fb, TY1 + 6.5, TY1 + 8.5, TOP + 18, TOP + 22))
+        m = m + hull(box(xa, xb, TY1 + 6, TY1 + 9, 134 + RAISE, 160 + RAISE), box(fa, fb, TY1 + 6.5, TY1 + 8.5, TOP + 18, TOP + 22))
     # vents on the back pack
-    for z in (136, 142, 148, 154):
+    for z in (136 + RAISE, 142 + RAISE, 148 + RAISE, 154 + RAISE):
         m = m - hull(box(-14, 14, TY1 + 11.2, TY1 + 13, z, z + 0.4), box(-14, 14, TY1 + 12.9, TY1 + 13, z, z + 2.3))
     return m
 
@@ -299,3 +301,9 @@ if __name__ == "__main__":
     report(flat(window().rotate([-90, 0, 0])), HERE / "window.stl")
     print("pilot fit with the shield in (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR + LIFT))
     print("pilot fit with the window in:", fit_check(m + win, FLOOR + LIFT, keys=["melvin", "yida"]))
+    # a pilot in a helmet: each helmet worn by the pilot (40.29 mm up, as in the Print Lab) must not touch the mech or the shield
+    for hk, f in [("mecha helmet", "mini-helmet-mecha/mecha_helmet_C.stl"), ("pilot helmet", "mini-helmet-pilot/pilot_helmet.stl")]:
+        t = trimesh.load(HERE.parent / f)
+        h = Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32), tri_verts=np.asarray(t.faces, np.uint32)))
+        h = h.translate([0, 0, FLOOR + LIFT - POCKET + 40.29])
+        print(f"{hk} on the pilot, overlap with mech + shield (mm3):", round((h ^ (m + w)).volume(), 2), "  with the window:", round((h ^ (m + win)).volume(), 2))

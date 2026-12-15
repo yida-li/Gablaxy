@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Battle Mech MX-1: room for helmets
+
+- The cockpit is 21 mm taller and 13 mm deeper, so a pilot wearing the Mecha Helmet or the Pilot Helmet fits, with the shield or the window in (checked against the STLs). The arms, backpack and wings moved up with the taller chest.
+- New sizes: assembled 124 × 75 × 247 mm; body 175 mm tall (still fits the MK4S); shield and window 127 mm long. Legs and head unchanged.
+- New renders, including Melvin in the Mecha Helmet and Yida in the Pilot Helmet. In the Print Lab both helmets now fit in the mech.
+
 ## 2026-12-15 — Print Lab: MX-1 shows its black shield
 
 - The Print Lab draws the black shield in MX-1's cockpit, so the pilot looks out through the visor slit. The shield stays black whatever colour the mech is.
