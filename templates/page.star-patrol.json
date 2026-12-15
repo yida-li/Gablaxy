@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "star_patrol": {
+      "type": "star-patrol",
+      "settings": {
+        "heading": "Fly the real thing",
+        "text": "<p>Every ship in Star Patrol is a real Gablaxy print, made from the same 3D models we print in PLA in Montreal. Melvin sits in each one just like he does on your desk. The pictures in the game are 3D models, and the prints ship within Canada.</p>"
+      }
+    }
+  },
+  "order": [
+    "star_patrol"
+  ]
+}

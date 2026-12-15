@@ -1,0 +1,147 @@
+{% comment %}
+  Melvin's Star Patrol: a little top-down space shooter. Melvin flies the Gablaxy rides (saucer, shuttle,
+  warship, tank, mech) against rocks, drones, gunships and mines, with Gloop as the boss every 4th wave.
+  Logic: assets/star-patrol.js. It reuses the Print Lab's three.js and model files, so they load only on this page
+  (and are cached for anyone who has opened the Print Lab).
+{% endcomment %}
+<style>
+.msp{color-scheme:dark;--bg:#070a1f;--ink:#eef3ff;--dim:#9aa6d6;--acc:#ffd23f;--hot:#ff4fa3;--cy:#5ee7ff;--card:#121845}
+.msp *{box-sizing:border-box;min-width:0}
+.msp [hidden]{display:none!important}
+.msp{position:relative;height:min(calc(100svh - 96px),900px);min-height:560px;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 var(--font-heading-family,system-ui),sans-serif;user-select:none;-webkit-user-select:none;letter-spacing:0}
+.msp canvas{display:block;width:100%;height:100%;touch-action:none}
+.msp .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none;font-weight:700;text-shadow:0 2px 6px #000}
+.msp .hud small{display:block;font-weight:500;color:var(--dim);font-size:13px}
+.msp #msp-score{font-size:24px;line-height:1}
+.msp #msp-hp{display:flex;gap:5px;margin-top:6px}
+.msp #msp-hp i{width:14px;height:14px;border-radius:4px;background:var(--acc);box-shadow:0 0 8px #ffd23f88}
+.msp #msp-hp i.off{background:#2a3266;box-shadow:none}
+.msp .right{text-align:right}
+.msp #msp-pause{pointer-events:auto;margin-top:6px;background:#0008;border:1px solid #fff3;color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font:inherit;cursor:pointer}
+.msp #msp-sp{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:72px;height:72px;border-radius:50%;border:2px solid var(--cy);background:radial-gradient(#1b2a6b,#0b1033);color:var(--ink);font:700 13px var(--font-heading-family,system-ui),sans-serif;cursor:pointer;overflow:hidden}
+.msp #msp-sp b{position:absolute;left:0;right:0;bottom:0;background:#5ee7ff44;pointer-events:none}
+.msp #msp-sp span{position:relative}
+.msp #msp-sp.ready{box-shadow:0 0 18px var(--cy)}
+.msp #msp-boss{position:absolute;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));width:min(420px,70vw);text-align:center;font-size:13px;color:#b6ffb0}
+.msp #msp-boss div{height:8px;border-radius:4px;background:#1c2a1a;margin-top:4px;overflow:hidden}
+.msp #msp-boss div b{display:block;height:100%;background:linear-gradient(90deg,#57e04a,#c4ff5e)}
+.msp #msp-msg{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:clamp(28px,6vw,46px);font-weight:700;color:var(--acc);text-shadow:0 0 20px #ffd23f66;pointer-events:none;opacity:0;transition:opacity .4s}
+.msp #msp-msg.on{opacity:1}
+.msp #msp-msg small{display:block;font-size:16px;color:var(--ink);font-weight:500}
+.msp .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#070a1f00 30%,#070a1fdd 62%,#070a1f)}
+.msp #msp-menu{justify-content:space-between;background:linear-gradient(#070a1fee,#070a1f00 22%,#070a1f00 42%,#070a1fee 62%)}
+.msp #msp-menu .head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.msp #msp-menu .foot{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.msp .panel.top{justify-content:flex-start;background:linear-gradient(#070a1fee,#070a1f00 40%,#070a1f00 55%,#070a1fee)}
+.msp h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0;letter-spacing:.01em}
+.msp h1 em{font-style:normal;color:var(--acc)}
+.msp .sub{color:var(--dim);margin:6px 0 0;text-align:center;max-width:36em}
+.msp .ships{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:100%;padding:4px 2px 8px;margin-top:12px}
+.msp .ships button{flex:none;scroll-snap-align:center;width:148px;text-align:left;background:var(--card);border:2px solid #2b3576;color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
+.msp .ships button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 16px #ffd23f44}
+.msp .ships b{display:block;font-size:15px}
+.msp .ships small{display:block;color:var(--dim);font-size:13px;margin:2px 0 6px;min-height:2.8em}
+.msp .bar{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
+.msp .bar i{height:5px;border-radius:3px;background:#2a3266;position:relative;overflow:hidden}
+.msp .bar i u{position:absolute;inset:0 auto 0 0;background:var(--cy)}
+.msp .cols{display:flex;gap:4px;margin:6px 0 12px;flex-wrap:wrap;justify-content:center}
+.msp .cols button{width:40px;height:40px;border-radius:50%;border:3px solid #0000;cursor:pointer;outline-offset:2px}
+.msp .cols button[aria-pressed=true]{border-color:#fff}
+.msp .go{background:var(--acc);color:#1a1300;border:0;border-radius:14px;font:700 20px var(--font-heading-family,system-ui),sans-serif;padding:12px 34px;min-height:52px;cursor:pointer}
+.msp .go.alt{background:#1b2463;color:var(--ink);font-size:16px;padding:10px 20px}
+.msp .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.msp a.go{text-decoration:none;display:inline-flex;align-items:center}
+.msp .keys{color:var(--dim);font-size:13px;margin-top:10px;text-align:center}
+.msp .big{font-size:clamp(40px,9vw,64px);font-weight:700;color:var(--acc);line-height:1;margin:10px 0 2px}
+.msp button:focus-visible,.msp a:focus-visible{outline:3px solid var(--cy)}
+.msp #msp-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
+.msp h1,.msp h2{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0;color:var(--ink);font-family:var(--font-heading-family,system-ui),sans-serif;font-weight:700}
+.msp button{letter-spacing:0}
+.msp-about{background:#070a1f;color:#c9d2f5;padding:28px 0 56px}
+.msp-about h2{color:#eef3ff;font-size:2.2rem;margin:0 0 .8rem}
+.msp-about p{max-width:70ch;margin:0 0 1rem;font-size:1.6rem}
+.msp-about a{color:#ffd23f}
+.msp-about ul{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;list-style:none;padding:0;margin:0;font-size:1.6rem}
+</style>
+<div class="msp" id="msp-wrap" data-msp>
+  <canvas id="msp-c"></canvas>
+  <div class="hud" id="msp-hud" hidden>
+    <div><small>Score</small><span id="msp-score">0</span><div id="msp-hp"></div></div>
+    <div class="right"><small id="msp-wave">Wave 1</small><small id="msp-best"></small><button id="msp-pause" aria-label="Pause">II</button></div>
+  </div>
+  <div id="msp-boss" hidden>Gloop got hungry!<div><b id="msp-bossbar"></b></div></div>
+  <div id="msp-msg"></div>
+  <button id="msp-sp" hidden aria-label="Special"><b id="msp-spfill"></b><span id="msp-spname">NOVA</span></button>
+
+  <div class="panel" id="msp-menu" hidden>
+    <div class="head">
+    <h1>Melvin's <em>Star Patrol</em></h1>
+    <p class="sub">Pick a ride from the Gablaxy hangar. Shots fire on their own. Catch Pips to repair and gold crystals to power up.</p>
+    </div>
+    <div class="foot">
+    <div class="ships" id="msp-ships"></div>
+    <div class="cols" id="msp-cols"></div>
+    <button class="go" id="msp-launch">Launch</button>
+    <p class="keys">Drag anywhere to fly, or use arrow keys / WASD. Space for the special. P to pause.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="msp-over" hidden>
+    <h2 id="msp-otitle">Melvin bailed out!</h2>
+    <div class="big" id="msp-oscore">0</div>
+    <p class="sub" id="msp-onote"></p>
+    <div class="row">
+      <button class="go" id="msp-again">Fly again</button>
+      <button class="go alt" id="msp-change">Change ride</button>
+    </div>
+    <div class="row"><a class="go alt" id="msp-buy" href="#">Get this ride</a></div>
+  </div>
+
+  <div class="panel" id="msp-paused" hidden>
+    <h2>Paused</h2>
+    <div class="row"><button class="go" id="msp-resume">Resume</button><button class="go alt" id="msp-quit">Back to hangar</button></div>
+  </div>
+
+  <div id="msp-load">Loading the hangar… <span id="msp-lp">0%</span></div>
+</div>
+<div class="msp-about">
+  <div class="page-width">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="rte">{{ section.settings.text }}</div>
+    <ul>
+      <li><a href="{{ routes.root_url | remove_last: '/' }}/products/plastic-melvins-saucer">Saucer</a></li>
+      <li><a href="{{ routes.root_url | remove_last: '/' }}/products/plastic-gablaxy-shuttle-g-01">Shuttle</a></li>
+      <li><a href="{{ routes.root_url | remove_last: '/' }}/products/plastic-gablaxy-omega-warship-o-1">Omega Warship</a></li>
+      <li><a href="{{ routes.root_url | remove_last: '/' }}/products/plastic-gablaxy-war-tank-t-1">War Tank</a></li>
+      <li><a href="{{ routes.root_url | remove_last: '/' }}/products/gablaxy-battle-mech-mx-1">Battle Mech MX-1</a></li>
+      <li><a href="{{ routes.root_url | remove_last: '/' }}/pages/print-lab">Print Lab</a></li>
+    </ul>
+  </div>
+</div>
+<script type="application/json" id="msp-config">
+  {
+    "products": {{ routes.root_url | remove_last: '/' | append: '/products/' | json }},
+    "models": {
+      {%- assign msp_models = 'saucer,shuttle,warship,tank,mech,mechshield,melvin,gloop,pip' | split: ',' -%}
+      {%- for m in msp_models -%}
+        {%- assign asset = 'print-lab-model-' | append: m | append: '.js' -%}
+        {{ m | json }}: {{ asset | asset_url | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  }
+</script>
+<script src="{{ 'print-lab-three.min.js' | asset_url }}" defer></script>
+<script src="{{ 'star-patrol.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Star Patrol game",
+  "tag": "section",
+  "class": "section-star-patrol",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading under the game", "default": "Fly the real thing" },
+    { "type": "richtext", "id": "text", "label": "Text under the game" }
+  ],
+  "presets": [{ "name": "Star Patrol game" }]
+}
+{% endschema %}

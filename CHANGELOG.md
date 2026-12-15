@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Melvin's Star Patrol
+
+- New page `/pages/star-patrol`: a little top-down space shooter. Melvin flies one of the five Gablaxy rides (Saucer, Shuttle, Omega Warship, War Tank, Battle Mech MX-1) in any of the eight PLA colours, against space rocks, drones, gunships and mines, with Gloop as the boss every 4th wave. Pips repair the ship and gold crystals power up the weapon. Game over links to the real ride in the store.
+- `sections/star-patrol.liquid`, `assets/star-patrol.js`, `templates/page.star-patrol.json`. It reuses the Print Lab's three.js and model files, so it adds no weight to any other page. Best score is kept in the browser. The game pauses when it scrolls out of view or the tab is hidden.
+
 ## 2026-12-15 — Battle Mech MX-1: room for helmets
 
 - The cockpit is 21 mm taller and 13 mm deeper, so a pilot wearing the Mecha Helmet or the Pilot Helmet fits, with the shield or the window in (checked against the STLs). The arms, backpack and wings moved up with the taller chest.
