@@ -104,11 +104,32 @@ A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pag
 - `assets/print-lab-model-*.js`: the real STLs from `3d-models/`, simplified and packed as small base64 meshes.
 - `templates/page.print-lab.json`: the page template with the nine bot blocks.
 
+## Star Patrol
+
+A little space shooter at [gablaxy.com/pages/star-patrol](https://gablaxy.com/pages/star-patrol), linked in the header. Melvin picks a ride from the Gablaxy hangar and flies it against waves of space rocks, drones, gunships and mines. Every 4th wave, Gloop shows up hungry as the boss.
+
+![Melvin's Star Patrol: the hangar, a wave of rocks, and Gloop the boss](docs/screenshots/star-patrol.webp)
+
+| Ride | Speed | Weapon | Special |
+| --- | --- | --- | --- |
+| Saucer | Fast | Rapid fire | Nova (clears the bullets on screen) |
+| Shuttle | Medium | Twin lasers | Nova |
+| Omega Warship | Slow | Spread shot | Nova |
+| War Tank | Slow | Shells that go through enemies | Nova |
+| Battle Mech MX-1 | Medium | Twin shots | Shield that blocks bullets |
+
+- Every ride comes in the eight PLA colours and is the real 3D model from `3d-models/`, with Melvin in the seat the Print Lab uses. Pips repair the ship and gold crystals power up the weapon.
+- Drag to fly (or arrow keys / WASD), shots fire on their own, Space or the round button for the special, P to pause. The best score is kept in the browser.
+- Game over links to the real ride in the store.
+- `sections/star-patrol.liquid`: markup, styles and the editable text under the game.
+- `assets/star-patrol.js`: the game, built with three.js. It reuses the Print Lab's `print-lab-three.min.js` and `print-lab-model-*.js`, so it adds nothing to any other page, and the files are already cached for anyone who opened the Print Lab. It pauses when it scrolls out of view or the tab is hidden.
+- `templates/page.star-patrol.json`: the page template.
+
 ## Skills on display
 
 - Shopify theme development: Liquid, section and block schemas, JSON templates, theme settings and color schemes
 - Shopify Admin GraphQL API
-- JavaScript and WebGL (three.js), Shopify cart AJAX API
+- JavaScript and WebGL (three.js), Shopify cart AJAX API, a small browser game
 - Responsive CSS, accessibility (contrast, focus states, reduced motion)
 - Design systems and UI design
 - Git and GitHub workflow
@@ -121,7 +142,7 @@ A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pag
 assets/      CSS and JS (mission-control.css is the redesign layer)
 config/      Theme settings: colors, fonts, cards, buttons
 layout/      theme.liquid wrapper
-sections/    Page sections, including crew-manifest.liquid and print-lab.liquid
+sections/    Page sections, including crew-manifest.liquid, print-lab.liquid and star-patrol.liquid
 snippets/    Reusable Liquid pieces
 templates/   JSON templates for each page type
 locales/     Translations
