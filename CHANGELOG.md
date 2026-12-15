@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Battle Mech MX-1: black shield
+
+- `3d-models/battle-mech/shield.stl`: a black armour shield that slides into the cockpit like the window and covers the pilot, with a visor slit that shows the pilot's face. Engraved armour plates, seam, rivets and a chevron. Checked on Melvin and Yida; all seven pilots still fit with it in. The clear window stays as the other choice.
+- Not in the store yet.
+
 ## 2026-12-14 — Battle Mech MX-1: slide-in window
 
 - `3d-models/battle-mech/window.stl`: a separate cockpit window that slides down through a slot in the top of the chest, runs in grooves in the cockpit walls and sits in front of the pilot. Print it flat in clear PETG or PLA. A lip on top lifts it out to swap pilots.

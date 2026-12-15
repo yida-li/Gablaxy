@@ -190,6 +190,39 @@ def window():
     return m
 
 
+PILOT_Z = FLOOR - POCKET                 # the pilot's soles
+VISOR = (PILOT_Z + 41.0, PILOT_Z + 66.0)  # the slit shows the face: eyes and mouth
+
+
+def shield():
+    """The armour shield: the same slide-in plate (print it in black), solid except a visor slit at the pilot's face.
+    Engraved, not raised, so it still slides through the slot."""
+    m = window()
+    y0 = WY0 + WCL
+    z0, z1 = VISOR
+    m = m - hull(box(-21, 21, y0 - 1, y0 + WT + 1, z0 + 2, z1 - 2), box(-23, 23, y0 - 1, y0 + WT + 1, z0 + 4, z1 - 4))
+    e = 0.6                                                               # engraving depth
+    def cut(x0, x1, za, zb):
+        return box(x0, x1, y0 - 1, y0 + e, za, zb)
+    # a frame line round the visor
+    for zz in (z0 - 2.5, z1 + 1.7):
+        m = m - cut(-24, 24, zz, zz + 0.8)
+    for sx in (-1, 1):
+        m = m - cut(*sorted((sx * 24, sx * 24.8)), z0 - 2.5, z1 + 2.5)
+    # lower armour: three horizontal plates with a centre seam
+    for zz in (FLOOR + 14, FLOOR + 28, FLOOR + 40):
+        m = m - cut(-24, 24, zz, zz + 0.8)
+    m = m - cut(-0.4, 0.4, FLOOR + 1, z0 - 2.5)
+    # upper armour: a chevron above the visor
+    for sx in (-1, 1):
+        m = m - hull(cut(*sorted((sx * 0.1, sx * 0.9)), z1 + 10, z1 + 11), cut(*sorted((sx * 15, sx * 15.8)), z1 + 4, z1 + 5))
+    # rivets in the corners of the lower armour
+    for sx in (-1, 1):
+        for zz in (FLOOR + 6, FLOOR + 21, FLOOR + 34):
+            m = m - cyl(e + 1, 1.0, 1.0, 24).rotate([90, 0, 0]).translate([sx * 20, y0 + e, zz])
+    return m
+
+
 def build():
     return legs() + torso() + arms() + back() + head()
 
@@ -197,10 +230,10 @@ def build():
 if __name__ == "__main__":
     m = build()
     report(m, HERE / "mech.stl")
-    w = window()
-    print("window in its slot, overlap with the mech (mm3):", round((m ^ w).volume(), 3))
-    # the window is saved lying flat, back face down, ready to print
+    w = shield()
+    print("shield in its slot, overlap with the mech (mm3):", round((m ^ w).volume(), 3))
+    # the shield is saved lying flat, back face down, ready to print
     wf = w.rotate([-90, 0, 0])
     b = wf.bounding_box()
-    report(wf.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]]), HERE / "window.stl")
-    print("pilot fit (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR))
+    report(wf.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]]), HERE / "shield.stl")
+    print("pilot fit with the shield in (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR))

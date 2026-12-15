@@ -4,7 +4,9 @@ A big battle robot that a bot can climb into. The chest has a pointed-arch cockp
 
 ![Melvin piloting MX-1](preview.jpg)
 
-![MX-1 with its window in](preview-window.jpg)
+![MX-1 with the black shield in, Melvin looking out through the visor slit](preview-shield.jpg)
+
+![MX-1 with its clear window in](preview-window.jpg)
 
 ![MX-1 empty](preview-empty.jpg)
 
@@ -17,9 +19,11 @@ The pictures are 3D renders. Not printed yet.
 | File | What it is |
 |---|---|
 | `mech.stl` | 124 × 64 × 214 mm, at print size (print at 100%). One piece. |
+| `shield.stl` | The black armour shield, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in black. |
 | `window.stl` | The cockpit window, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in clear PETG or clear PLA (or any colour for an armour plate). |
 | `mech.py` | The script that builds the model (manifold3d). Run `python3 mech.py` to rebuild the STL and check which bots fit the cockpit. |
 | `previews/` | Renders in the eight PLA colours, with a bot in the cockpit. |
+| `preview-shield-yida.jpg`, `preview-shield-slide.jpg`, `preview-shield-piece.jpg` | Yida behind the shield, the shield sliding in, and on its own. |
 | `preview-window-slide.jpg`, `preview-window-piece.jpg` | The window sliding in, and on its own. |
 | `preview-cockpit.jpg` | Looking down into the cockpit: the boot pockets and the window slot. |
 | `preview-side.jpg`, `preview-back.jpg` | The side and the back. |
@@ -33,7 +37,13 @@ The pictures are 3D renders. Not printed yet.
 - Back: a backpack with two thrusters, vents and two wing fins that sweep up behind the shoulders.
 - Legs: stompy boots, shins that flare out to wide calves, pointed knee armour, heel thrusters, "MX-1" on the left shin.
 
+## Shield
+
+A black armour shield slides into the cockpit in front of the pilot and covers it, except for a visor slit at face height (41 to 66 mm above the pilot's soles), so you see the pilot's eyes and mouth. Below the slit it has engraved armour plates, a centre seam and rivets, and a chevron above. It uses the same slot, grooves and lifting lip as the window, and its details are engraved (not raised) so it slides through the slot.
+
 ## Window
+
+The clear window is the other choice for the same slot.
 
 A separate flat window protects the pilot. It slides down through a slot in the top of the chest, runs in grooves in the cockpit walls, and sits in a groove in the cockpit floor, 2 mm in front of the pilot's toes. A lip with a finger groove rests on top of the chest, so you can pull it up and out to swap pilots. It is 2 mm thick with 0.2 mm clearance each side.
 
