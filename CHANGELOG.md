@@ -5,7 +5,7 @@
 - MX-1 now prints in three pieces that push together on pegs: `mech_legs.stl` (80 mm tall), `mech_body.stl` (154 mm) and `mech_head.stl` (36 mm). No more 21 cm one-piece print on the MK4S.
 - The legs are 12 mm longer, so the cockpit sits higher. Assembled it is 226 mm tall. All seven pilots still fit, with the shield or the window.
 - `mech.stl` is now the assembled mech, for renders and the Print Lab.
-- Not in the store or the Print Lab yet.
+- In the store: the MX-1 listing sells the three-piece mech with the shield and the window (five printed parts), with new renders in all eight colours. The Print Lab shows the taller mech, with pilots in the higher cockpit.
 
 ## 2026-12-15 — Battle Mech MX-1: black shield
 

@@ -16,7 +16,7 @@ A big battle robot that a bot can climb into, printed in three pieces (legs, bod
 
 ![MX-1 next to Melvin](preview-extra.jpg)
 
-The pictures are 3D renders. Not printed yet. `preview.jpg`, `preview-pieces.jpg` and `preview-print.jpg` show the three-piece mech; the other pictures are of the earlier one-piece version, with legs 12 mm shorter.
+The pictures are 3D renders of the three-piece mech. Not printed yet.
 
 ## Files
 
@@ -30,7 +30,7 @@ The pictures are 3D renders. Not printed yet. `preview.jpg`, `preview-pieces.jpg
 | `window.stl` | The cockpit window, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in clear PETG or clear PLA (or any colour for an armour plate). |
 | `mech.py` | The script that builds the model (manifold3d). Run `python3 mech.py` to rebuild the STLs and check which bots fit the cockpit. |
 | `previews/` | Renders in the eight PLA colours, with a bot in the cockpit. |
-| `preview-shield-yida.jpg`, `preview-shield-slide.jpg`, `preview-shield-piece.jpg` | Yida behind the shield, the shield sliding in, and on its own. |
+| `preview-shield-full.jpg`, `preview-shield-yida.jpg`, `preview-shield-slide.jpg`, `preview-shield-piece.jpg` | The whole mech with the shield in, Yida behind the shield, the shield sliding in, and the shield on its own. |
 | `preview-window-slide.jpg`, `preview-window-piece.jpg` | The window sliding in, and on its own. |
 | `preview-cockpit.jpg` | Looking down into the cockpit: the boot pockets and the window slot. |
 | `preview-side.jpg`, `preview-back.jpg` | The side and the back. |
