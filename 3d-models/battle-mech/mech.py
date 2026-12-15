@@ -223,17 +223,76 @@ def shield():
     return m
 
 
+# --- three pieces: legs, body, head -------------------------------------------------------------------
+LIFT = 12.0               # longer legs: the cockpit sits 12 mm higher than in the one-piece mech
+KNEE_CUT = 50.0           # the legs are stretched here (between the knee armour and the hips)
+SPLIT = 60.0 + LIFT       # legs | body: the top of the hips
+PEG_R, PEG_H, PEG_CL = 4.0, 8.0, 0.25          # pegs and the clearance round them in their holes
+LEG_PEGS = [(-16.0, 1.0), (16.0, 1.0)]          # one peg on top of each leg
+HEAD_PEG = (0.0, 3.0)
+
+
+def legs_long():
+    """legs() with LIFT mm more leg: every point above KNEE_CUT moves up, so the walls there just get taller."""
+    def lift(v):
+        v = np.array(v, dtype=np.float64)
+        v[:, 2] = np.where(v[:, 2] > KNEE_CUT, v[:, 2] + LIFT, v[:, 2])
+        return v
+    return legs().warp_batch(lift)
+
+
+def peg(x, y, z):
+    """A peg standing on z, with a 1 mm chamfer on top."""
+    return cyl(PEG_H - 1, PEG_R, PEG_R, 48).translate([x, y, z]) + cyl(1, PEG_R, PEG_R - 1, 48).translate([x, y, z + PEG_H - 1])
+
+
+def peg_hole(x, y, z, up=True):
+    """The hole for a peg whose base is at z. Its end is a 45 deg cone, so it prints without a flat ceiling."""
+    r, h = PEG_R + PEG_CL, PEG_H + 0.6
+    if up:
+        return cyl(h + 0.01, r, r, 48).translate([x, y, z - 0.01]) + cyl(r, r, 0.01, 48).translate([x, y, z + h])
+    return cyl(h + 0.01, r, r, 48).translate([x, y, z - h])
+
+
+def pieces():
+    up = [0, 0, LIFT]
+    lg = legs_long()
+    legs_p = (lg ^ box(-200, 200, -200, 200, -1, SPLIT))
+    for x, y in LEG_PEGS:
+        legs_p = legs_p + peg(x, y, SPLIT)
+    above = sum((c for c in (lg ^ box(-200, 200, -200, 200, SPLIT, 400)).decompose() if c.volume() > 1), Manifold())  # no slivers
+    body = above + (torso() + arms() + back()).translate(up)
+    for x, y in LEG_PEGS:
+        body = body - peg_hole(x, y, SPLIT)
+    t = TOP + LIFT
+    body = body + peg(HEAD_PEG[0], HEAD_PEG[1], t)
+    hd = head().translate(up) - peg_hole(HEAD_PEG[0], HEAD_PEG[1], t)
+    return legs_p, body, hd
+
+
 def build():
     return legs() + torso() + arms() + back() + head()
 
 
+def flat(m):
+    """Move a piece to the middle of the bed, standing on z = 0."""
+    b = m.bounding_box()
+    return m.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]])
+
+
 if __name__ == "__main__":
-    m = build()
-    report(m, HERE / "mech.stl")
-    w = shield()
+    legs_p, body, hd = pieces()
+    m = legs_p + body + hd
+    report(m, HERE / "mech.stl")            # assembled, for the renders and the Print Lab (print the three pieces)
+    report(flat(legs_p), HERE / "mech_legs.stl")
+    report(flat(body), HERE / "mech_body.stl")
+    report(flat(hd), HERE / "mech_head.stl")
+    print("legs/body overlap (mm3):", round((legs_p ^ body).volume(), 3), " body/head overlap:", round((body ^ hd).volume(), 3))
+    w = shield().translate([0, 0, LIFT])
+    win = window().translate([0, 0, LIFT])
     print("shield in its slot, overlap with the mech (mm3):", round((m ^ w).volume(), 3))
-    # the shield is saved lying flat, back face down, ready to print
-    wf = w.rotate([-90, 0, 0])
-    b = wf.bounding_box()
-    report(wf.translate([-(b[0] + b[3]) / 2, -(b[1] + b[4]) / 2, -b[2]]), HERE / "shield.stl")
-    print("pilot fit with the shield in (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR))
+    # the shield and window are saved lying flat, back face down, ready to print
+    report(flat(shield().rotate([-90, 0, 0])), HERE / "shield.stl")
+    report(flat(window().rotate([-90, 0, 0])), HERE / "window.stl")
+    print("pilot fit with the shield in (mm3 overlap, 0 = fits):", fit_check(m + w, FLOOR + LIFT))
+    print("pilot fit with the window in:", fit_check(m + win, FLOOR + LIFT, keys=["melvin", "yida"]))

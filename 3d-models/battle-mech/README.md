@@ -1,8 +1,12 @@
 # Gablaxy Battle Mech MX-1
 
-A big battle robot that a bot can climb into. The chest has a pointed-arch cockpit: Melvin walks in and stands on the cockpit floor, his boots sitting in two boot pockets, so he pilots the mech from inside.
+A big battle robot that a bot can climb into, printed in three pieces (legs, body, head) that peg together. The chest has a pointed-arch cockpit: Melvin walks in and stands on the cockpit floor, his boots sitting in two boot pockets, so he pilots the mech from inside.
 
-![Melvin piloting MX-1](preview.jpg)
+![Melvin piloting MX-1 behind the black shield](preview.jpg)
+
+![The three pieces and their pegs](preview-pieces.jpg)
+
+![The pieces as they print](preview-print.jpg)
 
 ![MX-1 with the black shield in, Melvin looking out through the visor slit](preview-shield.jpg)
 
@@ -12,16 +16,19 @@ A big battle robot that a bot can climb into. The chest has a pointed-arch cockp
 
 ![MX-1 next to Melvin](preview-extra.jpg)
 
-The pictures are 3D renders. Not printed yet.
+The pictures are 3D renders. Not printed yet. `preview.jpg`, `preview-pieces.jpg` and `preview-print.jpg` show the three-piece mech; the other pictures are of the earlier one-piece version, with legs 12 mm shorter.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `mech.stl` | 124 × 64 × 214 mm, at print size (print at 100%). One piece. |
+| `mech_legs.stl` | The legs, 70 × 54 × 80 mm, with two pegs on top. Print standing up. |
+| `mech_body.stl` | The body (chest, cockpit, arms, back), 124 × 63 × 154 mm, with two peg holes underneath and a peg on top for the head. Print standing up. |
+| `mech_head.stl` | The head, 35 × 29 × 36 mm, with a peg hole in the neck. Print standing up. |
+| `mech.stl` | The whole mech assembled, 124 × 64 × 226 mm, for renders and the Print Lab. Print the three pieces instead. |
 | `shield.stl` | The black armour shield, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in black. |
 | `window.stl` | The cockpit window, 58 × 106 × 5 mm, saved lying flat, ready to print. Print it in clear PETG or clear PLA (or any colour for an armour plate). |
-| `mech.py` | The script that builds the model (manifold3d). Run `python3 mech.py` to rebuild the STL and check which bots fit the cockpit. |
+| `mech.py` | The script that builds the model (manifold3d). Run `python3 mech.py` to rebuild the STLs and check which bots fit the cockpit. |
 | `previews/` | Renders in the eight PLA colours, with a bot in the cockpit. |
 | `preview-shield-yida.jpg`, `preview-shield-slide.jpg`, `preview-shield-piece.jpg` | Yida behind the shield, the shield sliding in, and on its own. |
 | `preview-window-slide.jpg`, `preview-window-piece.jpg` | The window sliding in, and on its own. |
@@ -37,6 +44,11 @@ The pictures are 3D renders. Not printed yet.
 - Back: a backpack with two thrusters, vents and two wing fins that sweep up behind the shoulders.
 - Legs: stompy boots, shins that flare out to wide calves, pointed knee armour, heel thrusters, "MX-1" on the left shin.
 
+## Pieces
+
+- Legs, body and head print separately and push together on pegs: two 8 mm pegs on top of the legs go into holes under the body, and a peg on top of the body goes into the neck. The pegs have a 1 mm chamfer and 0.25 mm clearance in their holes, and the holes end in 45° cones so they print without a flat ceiling.
+- The legs are 12 mm longer than the first one-piece design, so the cockpit sits higher. The split is at the top of the hips, under the narrow waist.
+
 ## Shield
 
 A black armour shield slides into the cockpit in front of the pilot and covers it, except for a visor slit at face height (41 to 66 mm above the pilot's soles), so you see the pilot's eyes and mouth. Below the slit it has engraved armour plates, a centre seam and rivets, and a chevron above. It uses the same slot, grooves and lifting lip as the window, and its details are engraved (not raised) so it slides through the slot.
@@ -49,12 +61,12 @@ A separate flat window protects the pilot. It slides down through a slot in the 
 
 ## Pilots
 
-The pilot stands with its boots pressed into two boot pockets in the cockpit floor (3.5 mm deep, the same press fit as the saucer), so it is locked in place. Fits Melvin, Marvella, Yida, Pro, Mindi, Murt and Zed, with the window in (checked against the STLs). Luma is too wide (61 mm) and stands beside it.
+The pilot stands with its boots pressed into two boot pockets in the cockpit floor (3.5 mm deep, the same press fit as the saucer), so it is locked in place. Fits Melvin, Marvella, Yida, Pro, Mindi, Murt and Zed, with the shield or the window in (checked against the STLs). Luma is too wide (61 mm) and stands beside it.
 
 ## Printing
 
-- The window prints flat, no supports.
-- The mech prints standing up, no supports: the cockpit and the gap between the legs are pointed 45° arches, and every bottom edge (chin, waist, shoulder pads, fists, skirts, shield, backpack) slopes at 45°, and the wing fins at 60°.
-- About 225 mm² of faces steeper than 55°, all small (edges of vents and engraving).
-- Fits the MK4S bed (214 mm tall of 220 mm). Volume about 480 cm³ if solid, so print it with sparse infill.
+- The shield and the window print flat, no supports.
+- The legs, body and head each print standing up, no supports: the cockpit and the gap between the legs are pointed 45° arches, and every bottom edge (chin, waist, shoulder pads, fists, skirts, shield, backpack) slopes at 45°, and the wing fins at 60°.
+- About 225 mm² of faces steeper than 55° in all, all small (edges of vents and engraving).
+- The tallest piece is the body, 154 mm, well inside the MK4S (220 mm). Volume about 500 cm³ if solid, so print with sparse infill.
 - Shared helpers are in `../shared/` (`gx.py`).
