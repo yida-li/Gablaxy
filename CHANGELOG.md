@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Sprocket v2
+
+- First real print of Sprocket (pink PLA): two photos added to its product page after the main render, and to `3d-models/robot-dog/photos/`.
+- The belly came out a little scuffy, so v2 has steeper belly vaults (56° and 55°) and a 45° chest. The creases between the vaults now rise at 46° instead of 35°. Same size and look.
+- New renders in the eight colours, the side, the back and next to Yida (without the black edge strips the old crops had); the store and the Print Lab model use v2.
+
 ## 2026-12-15 — The whole lineup on the homepage
 
 - New `sections/wide-picture.liquid`: one image across the page width at its own aspect ratio, with rounded corners and an optional caption.

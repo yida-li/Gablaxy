@@ -30,13 +30,20 @@ It stands on its own next to any bot. It doesn't attach to one.
 
 ## Printing
 
-- Standing on its four paws, no supports: the belly is a pointed 45° vault between the legs, and the chest, chin and the bottoms of the ears slope at 45°. The tail ball has a 45° cone under it.
+- Standing on its four paws, no supports. The belly is two pointed vaults that cross between the legs, with roofs at 56° and 55° so the creases where they meet still rise at 46°. The chest, chin and the bottoms of the ears slope at 45° or more. The tail ball has a 45° cone under it.
 - About 28 mm² of faces steeper than 55° (the bottom of the nose and the top of the mouth line, each under 1 mm).
 - Volume about 27 cm³ if solid.
 - Shared helpers are in `../shared/` (`gx.py`).
+
+## Versions
+
+| Version | Change |
+| --- | --- |
+| 2 | Steeper belly vaults (56° and 55° instead of 45°) and a 45° chest (was 40°). On v1 the creases where the two 45° vaults crossed rose at only 35°, and they came out scuffy under the belly next to the legs. Same size and look. |
+| 1 (printed) | First print, pink PLA. Clean on top; a little scuffy under the belly. |
 
 ## Real photos
 
 `photos/` holds real photos, cropped to the toy with the camera data removed:
 
-- `sprocket-pink-front.jpg` and `sprocket-pink-quarter.jpg`: the first print, pink PLA, no supports. Clean, with the tail antenna and the belly arch printed in one go.
+- `sprocket-pink-front.jpg` and `sprocket-pink-quarter.jpg`: the first print (v1), pink PLA, no supports. Clean, with the tail antenna and the belly arch printed in one go.

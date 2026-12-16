@@ -1,6 +1,6 @@
 """Gablaxy Robot Dog Sprocket: a blocky little robot dog with floppy square ears, a big snout, square paws
-and an antenna tail. Print size in mm (print at 100%). No supports: the belly is a pointed 45 deg vault
-between the four legs, the chest, the chin and the bottoms of the ears slope at 45 deg, and the tail ball
+and an antenna tail. Print size in mm (print at 100%). No supports: the belly is two crossing pointed
+vaults (56 and 55 deg, so the creases between them stay at 45 deg or more) between the four legs, the chest, the chin and the bottoms of the ears slope at 45 deg, and the tail ball
 has a 45 deg cone under it."""
 import sys
 from pathlib import Path
@@ -24,11 +24,21 @@ def ball_on_cone(r, c, seg=40):
     return hull(sph(r, c, seg), dot(c[0], c[1], c[2] - r * S2))
 
 
+def vault_cut(half_w, z_spring, slope, y0, y1):
+    """A tunnel between y0 and y1 with straight sides and a pointed roof rising at `slope` (rise per run).
+    Two of these cross under the belly; the crease where they meet rises at s1*s2/sqrt(s1^2+s2^2),
+    so both roofs are steeper than 45 deg to keep that crease at 45 deg or more."""
+    pts = [(-half_w, -1), (half_w, -1), (half_w, z_spring), (0, z_spring + half_w * slope), (-half_w, z_spring)]
+    return poly(pts).extrude(y1 - y0).rotate([90, 0, 0]).translate([0, y1, 0])
+
+
 def build():
     # body: one block with a pointed vault cut under it, so four square legs are left at the corners
     m = box(-W, W, Y0, Y1, 0, TOP)
-    m = m - door_cut(W - LEG, 7.0, -1, Y0 - 1, Y1 + 1)
-    m = m - door_cut((Y1 - Y0) / 2 - LEG, 7.0, -1, -W - 1, W + 1).rotate([0, 0, 90]).translate([0, (Y0 + Y1) / 2, 0])
+    # v2: steeper roofs (56 and 55 deg). v1 used two 45 deg vaults, whose creases rose at only 35 deg
+    # and came out scuffed on the first print.
+    m = m - vault_cut(W - LEG, 5.0, 1.5, Y0 - 1, Y1 + 1)
+    m = m - vault_cut((Y1 - Y0) / 2 - LEG, 5.0, 1.45, -W - 1, W + 1).rotate([0, 0, 90]).translate([0, (Y0 + Y1) / 2, 0])
     # square paws that poke out in front of each leg, with two toe grooves on the front ones
     for sx in (-1, 1):
         x0, x1 = sorted((sx * (W - LEG), sx * W))
@@ -38,7 +48,7 @@ def build():
                 x = x0 + (x1 - x0) * t
                 m = m - box(x - 0.35, x + 0.35, y - 4, y - 1.2, 0.8, 4)
     # head on a 45 deg chest, and a snout on a 45 deg chin
-    m = m + hull(box(-HW, HW, -24, -6, 21, 43), box(-HW, HW, Y0, Y0 + 0.1, 12.5, 12.51))
+    m = m + hull(box(-HW, HW, -24, -6, 21, 43), box(-HW, HW, Y0, Y0 + 0.1, 10.8, 10.81))   # chest at 45 deg (v1: 40 deg)
     m = m + hull(box(-6.5, 6.5, -30, -24, 27, 34), box(-6.5, 6.5, -24.1, -24, 21, 21.01))
     m = m + box(-3.2, 3.2, -30.2, -26.5, 33.9, 36.2)                 # nose, on top of the snout
     m = m - box(-4.0, 4.0, -31, -29.2, 29.6, 30.4)                    # mouth line
@@ -46,7 +56,7 @@ def build():
     for sx in (-1, 1):
         x0, x1 = sorted((sx * HW, sx * (HW + 2.5)))
         xi = sx * HW
-        m = m + hull(box(x0, x1, -21, -13, 31, 44), box(min(xi, xi + sx * 0.1), max(xi, xi + sx * 0.1), -21, -13, 28.5, 44))
+        m = m + hull(box(x0, x1, -21, -13, 31, 44), box(min(xi, xi + sx * 0.1), max(xi, xi + sx * 0.1), -21, -13, 28.0, 44))
     # round eyes, each with a raised pupil
     for sx in (-1, 1):
         c = (sx * 5.5, -24.0, 38.5)
