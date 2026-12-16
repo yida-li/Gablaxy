@@ -28,6 +28,7 @@
     ['Full warship', 'warship.Black,melvin.Black,marvella.Pink,mindi.Teal,murt.Red,zed.White,luma.Yellow'],
     ['Mech battle', 'mech.Blue,melvin.Yellow'],
     ['Pets', 'gloop.Pink,sprocket.Orange,blip.Blue,pip.Teal,mew.Yellow,miao.Red,melvin.White'],
+    ['Blocky pets', 'sprocket.Yellow,bolt.Orange,hopper.White,waddle.Black,oinky.Pink,hoot.Teal,turtle.Blue'],
   ];
 
   // items that can be ordered: a catalog entry with a product in the store

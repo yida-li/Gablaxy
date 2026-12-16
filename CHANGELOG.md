@@ -5,6 +5,8 @@
 - Ten new square pets in Sprocket's style, each with a generator script, STL, renders in the eight colours and a README: Robo-Cat Bolt, Cube Croc Chomp, Box Bunny Hopper, Turtle-Bot Tank, Penguin Unit Waddle, Pixel Pig Oinky, Owl Drone Hoot, Cube Fish Bubbles, Snail-Bot Slugger, Mini Mammoth Unit.
 - All one piece, watertight and support-free (no face flatter than 44°). Shared helpers in `3d-models/shared/petkit.py`.
 - New family render `3d-models/pla-pets.jpg` and a "Blocky pets" section in the README.
+- In the store: ten new products ($8, eight colours, made to order) in Series Three and The Crew, with the main render first, then the side and back, then a render for each colour linked to its variant.
+- In the Print Lab: all ten under Series 3 (packed by `printlab_pack.py`; the turtle's key is `turtle` because `tank` is the War Tank), plus a "Blocky pets" preset.
 
 ## 2026-12-16 — Sprocket v2
 
