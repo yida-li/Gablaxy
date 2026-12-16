@@ -39,6 +39,12 @@
         "padding_bottom": 40
       }
     },
+    "ship-request": {
+      "type": "cart-ship-request",
+      "settings": {
+        "color_scheme": "background-1"
+      }
+    },
     "176486481005a48cfb": {
       "type": "_blocks",
       "blocks": {
@@ -63,6 +69,7 @@
   "order": [
     "cart-items",
     "cart-footer",
+    "ship-request",
     "176486481005a48cfb"
   ]
 }

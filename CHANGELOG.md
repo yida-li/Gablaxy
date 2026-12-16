@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Prices at filament cost, pickup, and shipping requests
+
+- Every product now sells at about the cost of its filament plus the card fee (for example $1.50 for a bot, $1 for Sprocket and the blocky pets).
+- The shop location is the Gablaxy office in Montréal, with free local pickup (ready in 2–4 days).
+- Checkout is for pickup only. To ship by Canada Post, customers send a request from the cart page (`sections/cart-ship-request.liquid`) with their cart and address; the order is reviewed and they get an emailed invoice with the real postage. The cart's checkout button has a note that links to it.
+
 ## 2026-12-16 — Six blocky pets
 
 - Six new square pets in Sprocket's style, each with a generator script, STL, renders in the eight colours and a README: Cube Croc Chomp, Box Bunny Hopper, Turtle-Bot Tank, Penguin Unit Waddle, Pixel Pig Oinky and Snail-Bot Slugger.
