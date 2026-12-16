@@ -34,3 +34,9 @@ It stands on its own next to any bot. It doesn't attach to one.
 - About 28 mm² of faces steeper than 55° (the bottom of the nose and the top of the mouth line, each under 1 mm).
 - Volume about 27 cm³ if solid.
 - Shared helpers are in `../shared/` (`gx.py`).
+
+## Real photos
+
+`photos/` holds real photos, cropped to the toy with the camera data removed:
+
+- `sprocket-pink-front.jpg` and `sprocket-pink-quarter.jpg`: the first print, pink PLA, no supports. Clean, with the tail antenna and the belly arch printed in one go.
