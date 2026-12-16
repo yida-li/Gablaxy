@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Ten blocky pets
+
+- Ten new square pets in Sprocket's style, each with a generator script, STL, renders in the eight colours and a README: Robo-Cat Bolt, Cube Croc Chomp, Box Bunny Hopper, Turtle-Bot Tank, Penguin Unit Waddle, Pixel Pig Oinky, Owl Drone Hoot, Cube Fish Bubbles, Snail-Bot Slugger, Mini Mammoth Unit.
+- All one piece, watertight and support-free (no face flatter than 44°). Shared helpers in `3d-models/shared/petkit.py`.
+- New family render `3d-models/pla-pets.jpg` and a "Blocky pets" section in the README.
+
 ## 2026-12-16 — Sprocket v2
 
 - First real print of Sprocket (pink PLA): two photos added to its product page after the main render, and to `3d-models/robot-dog/photos/`.

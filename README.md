@@ -94,6 +94,27 @@ Accessories that fit Melvin and Marvella v3 (same head and boots).
 | --- | --- | --- |
 | ![Melvin's Saucer, printed in pink](3d-models/melvins-saucer/first-print.jpg) | ![The mecha helmet, printed in pink](3d-models/mini-helmet-mecha/first-print.jpg) | ![Marvella with the helmet, in the saucer](3d-models/mini-helmet-mecha/marvella-helmet-saucer.jpg) |
 
+### Blocky pets
+
+Square little creatures in the same style as Sprocket the robot dog: each one prints in one piece, standing on its own base, with no supports (every surface is 44° or steeper, checked by the generator). The shared helpers are in `3d-models/shared/petkit.py`.
+
+![3D render of the blocky pets in the eight PLA colours](3d-models/pla-pets.jpg)
+
+*3D render of the pets with [Sprocket](3d-models/robot-dog/) in the middle. Designed, not printed yet.*
+
+| Pet | What it is |
+| --- | --- |
+| [Robo-Cat Bolt](3d-models/robo-cat/) | A blocky robot cat sitting up, with triangle ears, big round eyes, whiskers and a tail shaped like a USB cable with the plug on the end. |
+| [Cube Croc Chomp](3d-models/cube-croc/) | A long, low blocky crocodile with dice eyes on top of its head, a toothy jaw line, spikes down its back and a stepped tail. |
+| [Box Bunny Hopper](3d-models/box-bunny/) | A blocky robot bunny sitting up, with two very tall square ears, round eyes, buck teeth, big flat back feet and a cube pompom tail. |
+| [Turtle-Bot Tank](3d-models/turtle-bot/) | A blocky robot turtle with a stepped shell like a little pyramid, a square head resting its chin on the floor, four flipper feet and a stubby tail. |
+| [Penguin Unit Waddle](3d-models/penguin-unit/) | A tall blocky robot penguin with a visor for eyes, a beak, flippers, a belly panel, flat feet and a little antenna. |
+| [Pixel Pig Oinky](3d-models/pixel-pig/) | A wide blocky robot pig on four stubby legs, with a square snout and two nostrils, pixel eyes, pointy ears and a corkscrew tail. |
+| [Owl Drone Hoot](3d-models/owl-drone/) | A square robot owl with huge round eye lenses, a pointed beak, ear tufts, folded wings and two little propellers on top. |
+| [Cube Fish Bubbles](3d-models/cube-fish/) | A cube fish turned on its corner, on a seaweed stand on a little seabed, with a swept-up tail fin, a top fin, a round eye and two bubbles. |
+| [Snail-Bot Slugger](3d-models/snail-bot/) | A long flat robot snail with a cube shell (a square spiral on each side), eyes on two stalks and a little antenna. |
+| [Mini Mammoth Unit](3d-models/mini-mammoth/) | A big blocky robot mammoth with flat square ears, square tusks that curl up from the floor, a stepped trunk and a tuft of hair. |
+
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
 
 ## Build Your Own
