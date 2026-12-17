@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Search descriptions and shipping wording
+
+- Homepage meta description added in `layout/theme.liquid` (used when the store has none set).
+- Search descriptions for 19 products that had none; alt text for the real Space Pilot Helmet photo.
+- Product pages now say "Free pickup at our Montréal office, or Canada Post shipping within Canada on request" instead of "ships in X days".
+
 ## 2026-12-16 — Prices at filament cost, pickup, and shipping requests
 
 - Every product now sells at about the cost of its filament plus the card fee (for example $1.50 for a bot, $1 for Sprocket and the blocky pets).

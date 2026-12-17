@@ -22,6 +22,11 @@
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
+    {%- comment -%} Homepage fallback: shop.description can't be set through the API. {%- endcomment -%}
+    {%- assign page_description = page_description | default: shop.description -%}
+    {%- if page_description == blank and request.page_type == 'index' -%}
+      {%- assign page_description = 'Original robot figures, spaceships and alien pets, 3D-printed to order in PLA in Montréal. Free pickup at our office, Canada Post shipping in Canada.' -%}
+    {%- endif -%}
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
