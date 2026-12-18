@@ -43,11 +43,18 @@
         >
           {{- 'general.cart.view_empty_cart' | t -}}
         </a>
-        <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
-          <button class="button button--primary button--full-width" name="checkout">
-            {{ 'sections.cart.checkout' | t }}
-          </button>
-        </form>
+        {%- if settings.prelaunch_mode -%}
+          <a href="{{ routes.cart_url }}#ship-request" class="button button--primary button--full-width">
+            Request this order
+          </a>
+          <p class="caption cart__prelaunch-caption" style="text-align: center; margin: 0.8rem 0 0;">We're not selling yet. Send us a request from your cart.</p>
+        {%- else -%}
+          <form action="{{ routes.cart_url }}" method="post" id="cart-notification-form">
+            <button class="button button--primary button--full-width" name="checkout">
+              {{ 'sections.cart.checkout' | t }}
+            </button>
+          </form>
+        {%- endif -%}
         <button type="button" class="link button-label">{{ 'general.continue_shopping' | t }}</button>
       </div>
     </div>

@@ -561,6 +561,12 @@
 
         <!-- CTAs -->
 
+        {%- if settings.prelaunch_mode -%}
+        <div class="cart__ctas">
+          <a href="{{ routes.cart_url }}#ship-request" class="button">Request this order</a>
+        </div>
+        <p class="caption cart__prelaunch-caption" style="text-align: center; margin: 0.8rem 0 0;">We're not selling yet. Send us a request from your cart.</p>
+        {%- else -%}
         <div class="cart__ctas" {{ block.shopify_attributes }}>
           <button
             type="submit"
@@ -575,6 +581,7 @@
             {{ 'sections.cart.checkout' | t }}
           </button>
         </div>
+        {%- endif -%}
       </div>
     </div>
   </div>

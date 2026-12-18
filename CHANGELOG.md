@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 — Pre-launch mode
+
+- New theme setting **Pre-launch mode** (Theme settings → Cart), on by default. Shoppers can still browse and fill their cart, but Checkout is hidden.
+- In its place, the cart shows "We're not selling yet" and a **Request this order** form (name, email, pickup or Canada Post, note) that emails the cart contents.
+- The cart popup and drawer link to that form instead of Checkout, and the Buy it now / express pay buttons are hidden on product pages.
+- To launch: turn the setting off in the theme editor and normal checkout comes back.
+
 ## 2026-12-17 — Search descriptions and shipping wording
 
 - Homepage meta description added in `layout/theme.liquid` (used when the store has none set).

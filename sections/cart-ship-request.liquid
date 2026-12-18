@@ -1,5 +1,7 @@
 {%- comment -%}
-  Cart page: checkout is for free local pickup only. Customers who want their order shipped by
+  Pre-launch mode (theme setting "prelaunch_mode"): checkout is hidden and this section becomes an
+  order request form instead.
+  Otherwise: checkout is for free local pickup only. Customers who want their order shipped by
   Canada Post send this request instead; the store reviews it and emails an invoice (a Shopify
   draft order) with the real postage. The cart's items are sent along with the request.
 {%- endcomment -%}
@@ -17,6 +19,9 @@
   .ship-req .field { margin-bottom: 1.6rem; }
   .ship-req select.field__input { height: 4.5rem; padding: 2rem 4rem 0.4rem 2rem; line-height: 1.4; cursor: pointer; }
   .ship-req .field--select svg { position: absolute; right: 1.6rem; top: 50%; width: 1rem; height: 0.6rem; transform: translateY(-50%); pointer-events: none; }
+  .cart__prelaunch { text-align: left; border: 1px solid var(--mc-line-strong, rgba(var(--color-foreground), 0.28)); border-radius: var(--mc-radius, 0.6rem); padding: 1.6rem 2rem; margin-top: 1.6rem; }
+  .cart__prelaunch-title { font-weight: 700; font-size: 1.8rem; margin: 0 0 0.4rem; }
+  .cart__prelaunch .cart__ctas { margin-top: 1.2rem; }
   @media screen and (max-width: 749px) { .ship-req .contact__fields { grid-template-columns: 1fr; } .ship-req__box { padding: 1.6rem; } }
 {%- endstyle -%}
 
@@ -28,7 +33,63 @@
   Subtotal: {{ cart.total_price | money_with_currency }}
 {%- endcapture -%}
 
-{%- if cart != empty -%}
+{%- if cart != empty and settings.prelaunch_mode -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow ship-req" id="ship-request">
+    <div class="ship-req__box">
+      <h2 class="h3">Request this order</h2>
+      <div class="rte"><p>We're not selling online yet. Send us your cart and we'll reply by email. Nothing is charged.</p></div>
+
+      {%- form 'contact', id: 'PrelaunchRequestForm', class: 'isolate' -%}
+        {%- if form.posted_successfully? -%}
+          <h3 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+            {{- 'icon-success.svg' | inline_asset_content -}}
+            Request sent. We'll get back to you by email soon.
+          </h3>
+        {%- elsif form.errors -%}
+          <div class="form__message">
+            <p class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+              {{- 'icon-error.svg' | inline_asset_content -}}
+              Please check your email address and try again.
+            </p>
+          </div>
+        {%- endif -%}
+
+        <input type="hidden" name="contact[Request]" value="Pre-launch order request">
+        <p class="caption-large">Your cart</p>
+        <p class="ship-req__items">{{ ship_items | strip }}</p>
+        <input type="hidden" name="contact[Cart]" value="{{ ship_items | strip | escape }}">
+
+        <div class="contact__fields">
+          <div class="field">
+            <input class="field__input" autocomplete="name" type="text" id="PreReq-name" name="contact[Name]" required placeholder="Full name" value="{% if customer %}{{ customer.name }}{% endif %}">
+            <label class="field__label" for="PreReq-name">Full name</label>
+          </div>
+          <div class="field">
+            <input class="field__input" autocomplete="email" type="email" id="PreReq-email" name="contact[email]" required spellcheck="false" autocapitalize="off" placeholder="Email" value="{% if customer %}{{ customer.email }}{% endif %}">
+            <label class="field__label" for="PreReq-email">Email</label>
+          </div>
+          <div class="field field--select field--wide">
+            <select class="field__input" id="PreReq-delivery" name="contact[Delivery]" required>
+              <option selected>Pick up at the Montréal office</option>
+              <option>Ship by Canada Post (address in the note)</option>
+            </select>
+            <label class="field__label" for="PreReq-delivery">How would you like to get it?</label>
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </div>
+        </div>
+        <div class="field">
+          <textarea rows="3" class="text-area field__input" id="PreReq-notes" name="contact[Notes]" placeholder="Note (optional)"></textarea>
+          <label class="form__label field__label" for="PreReq-notes">Note (optional)</label>
+        </div>
+        <div class="contact__button">
+          <button type="submit" class="button">Send order request</button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+{%- elsif cart != empty -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width page-width--narrow ship-req" id="ship-request">
     <div class="ship-req__box">

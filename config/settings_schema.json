@@ -1403,6 +1403,17 @@
     "name": "t:settings_schema.cart.name",
     "settings": [
       {
+        "type": "header",
+        "content": "Pre-launch mode"
+      },
+      {
+        "type": "checkbox",
+        "id": "prelaunch_mode",
+        "label": "Pre-launch mode: hide checkout",
+        "info": "Shoppers can fill their cart, but Checkout is replaced by an order request form. Turn this off on launch day.",
+        "default": true
+      },
+      {
         "type": "select",
         "id": "cart_type",
         "options": [

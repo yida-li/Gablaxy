@@ -104,6 +104,15 @@
                 </small>
               </div>
             {%- else -%}
+              {%- if settings.prelaunch_mode -%}
+              <div class="cart__prelaunch" {{ block.shopify_attributes }}>
+                <p class="cart__prelaunch-title">🚀 We're not selling yet</p>
+                <p class="caption-large">The store is getting ready for launch, so checkout is closed for now. Want any of these? Send us a request and we'll get back to you by email.</p>
+                <div class="cart__ctas">
+                  <a href="#ship-request" class="button"{% if cart == empty %} aria-disabled="true"{% endif %}>Request this order</a>
+                </div>
+              </div>
+              {%- else -%}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
                 <button
                   type="submit"
@@ -127,6 +136,7 @@
                 <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
                   {{ content_for_additional_checkout_buttons }}
                 </div>
+              {%- endif -%}
               {%- endif -%}
           {%- endcase -%}
         {% endfor %}
