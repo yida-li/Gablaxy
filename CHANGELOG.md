@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Brow fixes
+
+- Marvella has no brows again: her model, Print Lab mesh and the Build Your Own merry previews are back to before, with new product images to match.
+- Mindi's brows cut into her eye rims. Her eyes now sit 2 mm lower and her frown 1 mm lower, so the 30-degree brows clear the rims by 0.5 mm. New STL, Print Lab mesh, Build Your Own anxious previews and product images.
+
 ## 2026-12-20 — A different brow for every mood
 
 - Before, Mindi, Murt and Melvin all had brows tilted the same way (inner end up), so Murt looked sad instead of mad, and Zed and Marvella had none.

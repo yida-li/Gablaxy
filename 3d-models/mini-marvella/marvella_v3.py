@@ -138,13 +138,6 @@ def build():
     for sx in (-1, 1):
         parts.append(cyl_y(3.2, 1.0, [sx * 14.5, HEAD_FRONT + 0.3, eye_z - 5.5]))
 
-    # Brows: raised and rounded (the top of a ring) above the happy eyes, joined into the head
-    # so they stay attached where the top edge curves away.
-    for sx in (-1, 1):
-        ex, bz = sx * 10.5, eye_z + 3.2
-        ring = cyl_y(9.9, 8.0, [ex, HEAD_FRONT + 1.0, bz]) - cyl_y(8.1, 9.0, [ex, HEAD_FRONT + 1.0, bz])
-        parts.append(ring ^ box(ex - 6.5, ex + 6.5, HEAD_FRONT - 1.6, HEAD_FRONT + 4.0, bz + 6.2, bz + 20))
-
     # Ears: discs on both sides of the head with a small hub.
     for sx in (-1, 1):
         parts.append(cyl_x(8, 3.6, [sx * (HEAD_W / 2 + 1.4), 0, HEAD_Z0 + 20]))

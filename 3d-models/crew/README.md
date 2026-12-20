@@ -17,12 +17,12 @@ The script rebuilds Melvin and Marvella to exactly the size and volume of the on
 | Bot | Recipe | File | Print at |
 | --- | --- | --- | --- |
 | Melvin | droopy lids, frown | `../mini-melvin/mini_melvin.stl` | 100% |
-| Marvella | closed ^ ^ eyes, raised arched brows, smile, cheeks | `../mini-marvella/mini_marvella_v3.stl` | 100% |
+| Marvella | closed ^ ^ eyes, smile, cheeks (no brows) | `../mini-marvella/mini_marvella_v3.stl` | 100% |
 | Mk. II | tiny: half of Melvin, heavier lids, one antenna, a big "II" on the chest | `mk2_tiny.stl` | **100%** |
 | Melvin Pro | headphones with a band, "MELVIN PRO" chest screen | `pro.stl` | 100% |
 | Mega Melvin | 2x Melvin, glowing eyes, hex ear pods, shoulder pads with spikes, shin guards, bracers, belt, backpack with thrusters, head crest | `mega_melvin.stl` | **100%** |
 | Luma | raised heart eyes, smile, cheeks, both arms waving | `luma.stl` | 100% |
-| Mindi | wide worried eyes, short steep brows pulled up in the middle, small frown | `mindi.stl` | 100% |
+| Mindi | wide worried eyes set 2 mm lower, steep brows pulled up in the middle (clear of the eye rims), small frown | `mindi.stl` | 100% |
 | Murt | lids slammed down toward the nose, low V brows, gritted teeth | `murt.stl` | 100% |
 | Zed | nearly closed eyes, flat relaxed brows, a little "o" mouth | `zed.stl` | 100% |
 | Yida | hands on hips, small eyes, square glasses, smirk (own script in `../mini-yida/`) | `../mini-yida/yida.stl` | 100% |

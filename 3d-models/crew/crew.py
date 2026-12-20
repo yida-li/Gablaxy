@@ -181,8 +181,9 @@ def head_shell():
 # ---------- faces ----------
 # Each eye style returns (parts to add, cuts to engrave into the head).
 
-def eye_base(ex, pupil_r=3.0, pupil_dz=-2.2, white_r=6.6, rim_r=8.2):
+def eye_base(ex, pupil_r=3.0, pupil_dz=-2.2, white_r=6.6, rim_r=8.2, ez=None):
     f = HEAD_FRONT
+    EYE_Z = globals()["EYE_Z"] if ez is None else ez
     if TINY:
         rim_r, white_r = rim_r + 0.6, white_r - 0.2
     if BIG:
@@ -213,15 +214,6 @@ def brow(ex, angle, dz, length=6.5, back=0.6):
     return wedge(b, 2.2, 2.2)
 
 
-def arch_brow(ex, z):
-    """A happy, raised brow: the top of a ring, standing on the face."""
-    h = 1.3 if TINY else 0.9
-    f = HEAD_FRONT
-    ring = cyl_y(9.0 + h, 8.0, [ex, f + 1.0, z]) - cyl_y(9.0 - h, 9.0, [ex, f + 1.0, z])
-    cap = ring ^ box(ex - 6.5, ex + 6.5, f - 1.6, f + 4.0, z + 6.2, z + 20)
-    return wedge(cap, 2.2, 2.2)
-
-
 def eyes(style):
     add, cut = [], []
     for sx in (-1, 1):
@@ -232,8 +224,9 @@ def eyes(style):
         elif style == "droopier":        # Mk. II: even heavier lids, brows sliding off
             tilt = -sx * 24
             add += eye_base(ex, pupil_dz=-3.0) + [lid(ex, tilt, -2.2), brow(ex, -tilt * 0.9, 9.0)]
-        elif style == "worried":         # Mindi: wide open, tiny pupils, brows raised high and steep in the middle
-            add += eye_base(ex, pupil_r=2.4, pupil_dz=0) + [brow(ex - sx * 1.2, sx * 36, 8.2, 4.4, back=4)]
+        elif style == "worried":         # Mindi: wide open, tiny pupils, steep brows pulled up in the middle
+            # Her eyes sit 2 mm lower so the steep brows clear the eye rims (0.5 mm gap) under the top edge.
+            add += eye_base(ex, pupil_r=2.4, pupil_dz=0, ez=EYE_Z - 2) + [brow(ex, sx * 30, 9.0, 4.0, back=4)]
         elif style == "angry":           # Murt: lids slammed down toward the nose, low V brows
             tilt = -sx * 26
             add += eye_base(ex, pupil_r=2.8, pupil_dz=-1.0) + [lid(ex, tilt, 1.2), brow(ex, -sx * 30, 8.4, 6.5, back=4)]
@@ -248,7 +241,6 @@ def eyes(style):
             ez = HEAD_Z0 + 22
             ring = cyl_y(6.4, 4, [ex, HEAD_FRONT + 2, ez]) - cyl_y(4.8, 6, [ex, HEAD_FRONT + 3, ez])
             cut.append(ring ^ box(ex - 8, ex + 8, HEAD_FRONT - 3, HEAD_FRONT + 1.4, ez + 0.6, ez + 10))
-            add.append(arch_brow(ex, ez + 3.2))   # raised, rounded brows
     return add, cut
 
 
@@ -257,7 +249,7 @@ def mouth(style):
     f = HEAD_FRONT
     if style in ("frown", "small_frown"):
         r, w = (7.4, 1.5) if style == "frown" else (5.6, 1.4)
-        z = HEAD_Z0 + 4 if style == "frown" else HEAD_Z0 + 7
+        z = HEAD_Z0 + 4 if style == "frown" else HEAD_Z0 + 6
         ring = cyl_y(r, 4, [0, f + 2, z]) - cyl_y(r - w, 6, [0, f + 3, z])
         cut.append(ring ^ box(-6, 6, f - 3, f + (0.8 if BIG else 1.6), z + r - 3.6, z + 12))
     elif style == "smile":
