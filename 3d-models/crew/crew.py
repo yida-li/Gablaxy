@@ -198,12 +198,13 @@ def eye_base(ex, pupil_r=3.0, pupil_dz=-2.2, white_r=6.6, rim_r=8.2, ez=None):
     return add
 
 
-def lid(ex, tilt, cut_dz, keep="above"):
+def lid(ex, tilt, cut_dz, keep="above", ez=None):
     """Eyelid: a disc over the eye, cut along a tilted line. keep='above' is a lid from the top."""
     f = HEAD_FRONT
-    disc = cyl_y(7.6, 2.9, [ex, f + 1.0, EYE_Z])
+    ez = EYE_Z if ez is None else ez
+    disc = cyl_y(7.6, 2.9, [ex, f + 1.0, ez])
     z0, z1 = (-20, 0) if keep == "above" else (0, 20)
-    cutter = box(-20, 20, -10, 10, z0, z1).rotate([0, tilt, 0]).translate([ex, f, EYE_Z + cut_dz])
+    cutter = box(-20, 20, -10, 10, z0, z1).rotate([0, tilt, 0]).translate([ex, f, ez + cut_dz])
     return wedge(disc - cutter, 2.9, 2.9)
 
 
@@ -227,9 +228,10 @@ def eyes(style):
         elif style == "worried":         # Mindi: wide open, tiny pupils, steep brows pulled up in the middle
             # Her eyes sit 2 mm lower so the steep brows clear the eye rims (0.5 mm gap) under the top edge.
             add += eye_base(ex, pupil_r=2.4, pupil_dz=0, ez=EYE_Z - 2) + [brow(ex, sx * 30, 9.0, 4.0, back=4)]
-        elif style == "angry":           # Murt: lids slammed down toward the nose, low V brows
-            tilt = -sx * 26
-            add += eye_base(ex, pupil_r=2.8, pupil_dz=-1.0) + [lid(ex, tilt, 1.2), brow(ex, -sx * 30, 8.4, 6.5, back=4)]
+        elif style == "angry":           # Murt: lids slammed down toward the nose, V brows
+            # His eyes sit 2 mm lower so the brows clear the eye rims (about 1 mm gap) under the top edge.
+            tilt, ez = -sx * 26, EYE_Z - 2
+            add += eye_base(ex, pupil_r=2.8, pupil_dz=-1.0, ez=ez) + [lid(ex, tilt, 1.2, ez=ez), brow(ex, -sx * 24, 9.0, 5.5, back=4)]
         elif style == "sleepy":          # Zed: lids almost shut, flat relaxed brows
             add += eye_base(ex, pupil_r=2.6, pupil_dz=-4.0) + [lid(ex, 0, -2.6), brow(ex, -sx * 6, 9.6, 6.0, back=4)]
         elif style == "hearts":          # Luma: raised hearts on the eye whites
@@ -257,7 +259,7 @@ def mouth(style):
         ring = cyl_y(5.4, 4, [0, f + 2, z]) - cyl_y(4.0, 6, [0, f + 3, z])
         cut.append(ring ^ box(-7, 7, f - 3, f + 1.4, z - 10, z - 0.6))
     elif style == "teeth":               # Murt: gritted teeth, engraved with the teeth left standing
-        z = HEAD_Z0 + 13
+        z = HEAD_Z0 + 10                 # 3 mm lower, clear of his lowered eye rims
         cut.append(rounded_box(0, f, z - 3.5, 17, 3.0, 7, 1.2))
         add.append(box(-8.9, 8.9, f - 0.2, f + 2.0, z - 0.5, z + 0.5))
         for x in (-4.5, 0, 4.5):

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Murt's brows stand out
+
+- Murt's V brows overlapped the top of his eye rims by almost 2 mm, so on a print they blended into the rims. His eyes and lids now sit 2 mm lower and his brows are a little gentler (24 degrees) and shorter, so there is about 0.8 mm of space between each brow and its rim on the print. His gritted teeth moved down 3 mm so they no longer touch the bottom of the rims.
+- New `murt.stl` (same size, one solid piece), Print Lab mesh, Build Your Own mad part and previews, and product images.
+
 ## 2026-12-20 — Build Your Own Bot: head and arm options, live 3D preview
 
 - New step 4, **Head & arms**: two antennae or one tall one, disc ears or headphones, arms down or waving, and rosy cheeks (on by default for Merry). Every option is a part already printed on a crew bot (Mk. II, Melvin Pro, Luma, Marvella), so every combination prints in one piece with no supports. The request email lists each choice.
