@@ -5,6 +5,7 @@
 - Before, Mindi, Murt and Melvin all had brows tilted the same way (inner end up), so Murt looked sad instead of mad, and Zed and Marvella had none.
 - Mindi (anxious): short, steep brows pulled up in the middle. Murt (mad): low V brows, and his lids now slope down toward the nose. Zed (sleepy): flat, relaxed brows. Marvella (merry): raised, arched brows. Melvin is unchanged.
 - New STLs for Mindi, Murt, Zed and Marvella (same size, one solid piece), new Print Lab meshes, and the Build Your Own previews re-rendered for the anxious, mad, sleepy and merry moods.
+- New product and colour-variant images for Mindi, Murt, Zed and Marvella (`3d-models/crew/previews/colours/`), rendered with the new faces.
 
 ## 2026-12-20 — Build Your Own Bot: any alphabet, real previews
 
