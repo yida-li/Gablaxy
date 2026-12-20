@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — A different brow for every mood
+
+- Before, Mindi, Murt and Melvin all had brows tilted the same way (inner end up), so Murt looked sad instead of mad, and Zed and Marvella had none.
+- Mindi (anxious): short, steep brows pulled up in the middle. Murt (mad): low V brows, and his lids now slope down toward the nose. Zed (sleepy): flat, relaxed brows. Marvella (merry): raised, arched brows. Melvin is unchanged.
+- New STLs for Mindi, Murt, Zed and Marvella (same size, one solid piece), new Print Lab meshes, and the Build Your Own previews re-rendered for the anxious, mad, sleepy and merry moods.
+
 ## 2026-12-20 — Build Your Own Bot: any alphabet, real previews
 
 - The bot name now takes Latin (with accents), Cyrillic and Greek letters, up to 8, printed in capitals (for example ЮЛІЯ, ZOË, ΖΩΗ). Other alphabets get a note to write the name in the message instead. The request email includes the exact chest text.
