@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Build Your Own Bot: any alphabet, real previews
+
+- The bot name now takes Latin (with accents), Cyrillic and Greek letters, up to 8, printed in capitals (for example ЮЛІЯ, ZOË, ΖΩΗ). Other alphabets get a note to write the name in the message instead. The request email includes the exact chest text.
+- The 45 preview pictures (9 colours x 5 moods) are now 3D renders of the real crew models with a blank chest plate, instead of edited photos of Melvin. The typed name is drawn on the plate as you type, and a summary line shows the choice above the button.
+
 ## 2026-12-18 — Pre-launch mode
 
 - New theme setting **Pre-launch mode** (Theme settings → Cart), on by default. Shoppers can still browse and fill their cart, but Checkout is hidden.
