@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — Three battle vehicles: Hornet, Fang and Stomper
+
+- New `3d-models/battle-vehicles/`: the Hornet H-2 battle drone, the Fang F-2 strike fighter and the Stomper W-2 battle walker. Each prints in one piece with no supports and carries two bots in exact-size boot pockets (Hornet and Stomper side by side, Fang one behind the other).
+- Renders in the eight PLA colours with two bots riding, plus empty and rear views.
+- All three are in the Print Lab, with both seats solved for every crew bot that stands in boot pockets.
+
 ## 2026-12-20 — Murt's brows stand out
 
 - Murt's V brows overlapped the top of his eye rims by almost 2 mm, so on a print they blended into the rims. His eyes and lids now sit 2 mm lower and his brows are a little gentler (24 degrees) and shorter, so there is about 0.8 mm of space between each brow and its rim on the print. His gritted teeth moved down 3 mm so they no longer touch the bottom of the rims.

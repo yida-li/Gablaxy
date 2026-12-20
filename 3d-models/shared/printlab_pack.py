@@ -52,6 +52,9 @@ ITEMS = {
     "tank":     ("war-tank/war_tank.stl", "ride", "War Tank", "Ride", "plastic-gablaxy-war-tank-t-1", 14000),
     "mech":     ("battle-mech/mech.stl", "ride", "Battle Mech MX-1", "Ride", "gablaxy-battle-mech-mx-1", 16000),
     "warship":  ("omega-warship/omega_warship.stl", "ride", "Omega Warship", "Ride", "plastic-gablaxy-omega-warship-o-1", 20000),
+    "hornet":   ("battle-vehicles/hornet.stl", "ride", "Hornet Drone", "Ride", "gablaxy-battle-drone-hornet-h-2", 14000),
+    "fang":     ("battle-vehicles/fang.stl", "ride", "Fang Fighter", "Ride", "gablaxy-strike-fighter-fang-f-2", 12000),
+    "stomper":  ("battle-vehicles/stomper.stl", "ride", "Stomper Walker", "Ride", "gablaxy-battle-walker-stomper-w-2", 12000),
     "pod":      ("escape-pod/escape_pod.stl", "base", "Escape Pod", "Base", "plastic-gablaxy-escape-pod-e-1", 12000),
     "moonbase": ("moon-base/moon_base.stl", "base", "Moon Base", "Base", "plastic-gablaxy-moon-base-m-1", 14000),
     "pad":      ("launch-pad/launch_pad.stl", "base", "Launch Pad", "Base", "plastic-gablaxy-launch-pad-l-1", 12000),
@@ -74,6 +77,9 @@ SEATS = {
     "tank": [(0, 16.0, 28.5)],
     "mech": [(0, 0, 82.5)],   # FLOOR + LIFT - POCKET in battle-mech/mech.py
     "warship": [(sx * 31.0, y, z - 3.5) for (y, z) in [(-12, 20.0), (30, 29.0), (70, 38.0)] for sx in (-1, 1)],
+    "hornet": [(-28, 0, 18.5), (28, 0, 18.5)],       # DECK - POCKET in battle-vehicles/vehicles.py
+    "fang": [(0, -12, 16.5), (0, 30, 16.5)],
+    "stomper": [(-28, -10, 74.5), (28, -10, 74.5)],
     "pod": [(0, 0, 1.5)],
     "moonbase": [(0, 0, 1.5)],
     "pad": [(0, 0, 3.5)],
