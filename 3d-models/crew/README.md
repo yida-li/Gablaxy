@@ -67,3 +67,14 @@ Above 2.5x, Mega Melvin no longer fits the Prusa MK4S (22 cm build height), so t
 
 `previews/colours/` has one 3D design preview per bot and PLA colour (`zed-teal.jpg`, `mega-black.jpg`, …), plus the Mew colours that haven't been printed yet, an orange Miao, and the mecha helmet, saucer and shuttle in all eight colours. Each one is the image for that colour's variant in the store, so picking a colour on a product page shows the bot in that colour. Black is rendered a shade lighter (#44464e) so the faces stay readable, the way black PLA looks under light.
 
+
+## Build Your Own requests
+
+`custom_bot.py` makes the print file for a Build Your Own Bot request, with the choices from the request email:
+
+```
+python3 custom_bot.py "NAME" mood [--antennae single] [--ears headphones] [--arms up] [--cheeks] [-o out.stl]
+```
+
+Moods: morose, anxious, sleepy, mad, merry. The file is written at print size (77.7 mm tall, 79.4 mm with one antenna): load it at 100%.
+`python3 custom_bot.py --parts` rebuilds the store's 3D preview parts (`assets/build-bot-part-*.js`) after a crew change.

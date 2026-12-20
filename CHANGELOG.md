@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-20 — Build Your Own Bot: head and arm options, live 3D preview
+
+- New step 4, **Head & arms**: two antennae or one tall one, disc ears or headphones, arms down or waving, and rosy cheeks (on by default for Merry). Every option is a part already printed on a crew bot (Mk. II, Melvin Pro, Luma, Marvella), so every combination prints in one piece with no supports. The request email lists each choice.
+- The preview is now a live 3D bot (`assets/build-bot-3d.js`) put together from the real print parts (`assets/build-bot-part-*.js`), with the name on the chest plate. Drag to spin. Without WebGL the page falls back to the 3D render pictures.
+- `3d-models/crew/custom_bot.py` builds the print file for a request (`python3 custom_bot.py "NAME" mood --antennae single --ears headphones --arms up --cheeks`) and writes the preview parts (`--parts`).
+- Print Lab: the "Build your own" tab is now called **Construct**.
+
 ## 2026-12-20 — Brow fixes
 
 - Marvella has no brows again: her model, Print Lab mesh and the Build Your Own merry previews are back to before, with new product images to match.
