@@ -114,7 +114,7 @@ def torso():
     return t
 
 
-PIN_R, PIN_CL = 3.0, 0.25     # loose pins that join the arms and the shield to the body
+PIN_R, PIN_CL = 3.0, 0.0      # pins that join the arms and the shield to the body: 0.0 mm gap, a press fit
 J = CHX + 0.5                # inner face of the arms, where they meet the shoulder joints
 PZ = TOP - 32                # the shoulder pads' sloped undersides start here at the joint, rising 45 deg outward
 JOINT_Z0 = 133.0             # the shoulder joint blocks on the chest sides reach down to here
@@ -307,7 +307,7 @@ def shield():
 LIFT = 12.0               # longer legs: the cockpit sits 12 mm higher than in the one-piece mech
 KNEE_CUT = 50.0           # the legs are stretched here (between the knee armour and the hips)
 SPLIT = 60.0 + LIFT       # legs | body: the top of the hips
-PEG_R, PEG_H, PEG_CL = 4.0, 8.0, 0.25          # pegs and the clearance round them in their holes
+PEG_R, PEG_H, PEG_CL = 4.0, 8.0, 0.0           # pegs and their holes: 0.0 mm gap, a press fit (0.25 was loose on the MK4S)
 LEG_PEGS = [(-16.0, 1.0), (16.0, 1.0)]          # one peg on top of each leg
 HEAD_PEG = (0.0, 3.0)
 
