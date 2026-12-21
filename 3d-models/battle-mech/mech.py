@@ -97,6 +97,9 @@ def torso():
     outer = poly(gothic(CW + 3.5, FLOOR + SPRING, FLOOR)).extrude(2.0).rotate([90, 0, 0]).translate([0, TY0, 0])
     inner = poly(gothic(CW, FLOOR + SPRING, FLOOR - 1)).extrude(4.0).rotate([90, 0, 0]).translate([0, TY0 + 1, 0])
     t = t + (outer - inner)
+    for sx in (-1, 1):
+        fa, fb = sorted((sx * CW, sx * (CW + 3.5)))
+        t = t + hull(box(fa, fb, TY0 + 2, TY0 + 2.01, FLOOR - 4.5, FLOOR - 4.49), box(fa, fb, TY0 - 2, TY0, FLOOR, FLOOR + 0.01))
     # angular chest armour beside the cockpit arch, following the V of the torso, with slanted vents
     sz = FLOOR + SPRING
     for sx in (-1, 1):
@@ -149,7 +152,7 @@ def shoulders():
         jo = J - 0.3                                                                      # 0.3 mm gap to the arm
         m = m + hull(box(*bx(28, 36.5), -17, 19, JOINT_Z0, JOINT_Z0 + 0.01), box(*bx(28, jo), -17, 19, JOINT_Z0 + 5, PZ + 1))
         xo = CHX + 21
-        m = m + hull(box(*bx(CHX - 4, J), -17, 19, PZ, TOP - 2), box(*bx(xo - 0.01, xo), -17, 19, PZ + (xo - J), TOP - 2))
+        m = m + hull(box(*bx(CHX - 4, jo), -17, 19, PZ, TOP - 2), box(*bx(xo - 0.01, xo), -17, 19, PZ + (xo - jo), TOP - 2))
         ra, rb = bx(CHX + 15, CHX + 19)
         xa, xb = bx(CHX - 2, CHX + 19)
         m = m + hull(box(xa, xb, -15, 17, TOP - 2, TOP - 1.99), box(ra, rb, -12, 14, TOP + 8, TOP + 8.01))
@@ -164,17 +167,19 @@ def arm(sx):
     def bx(a, b):
         return tuple(sorted((sx * a, sx * b)))
     m = box(*bx(J, CHX + 13), -9, 11, 108 + RAISE, TOP)                                 # upper arm (top cut below)
-    m = m + hang(*bx(J, CHX + 16), -12, 14, 86 + RAISE, 110 + RAISE, 3)                 # forearm
-    m = m + hang(*bx(CHX + 1, CHX + 15), 11, 18, 98 + RAISE, 116 + RAISE, 3)            # elbow guard on the back
+    m = m + hang(*bx(J, CHX + 16), -12, 14, 86 + RAISE, 110 + RAISE, 4)                 # forearm, its chamfer starts on the fist
+    ga, gb = bx(CHX + 1, CHX + 15)
+    m = m + hull(box(ga, gb, 10, 14, 98 + RAISE, 98.01 + RAISE), box(ga, gb, 11, 18, 102 + RAISE, 116 + RAISE))  # elbow guard
     xa, xb = bx(CHX + 2, CHX + 14)
     m = m + box(xa, xb, -8, 10, 72 + RAISE, 87 + RAISE)                                   # fist, flat bottom
-    for z in (76 + RAISE, 80 + RAISE):                                                    # knuckle lines
-        m = m - box(xa + 1, xb - 1, -9, -7.2, z, z + 0.7)
+    for z in (76 + RAISE, 80 + RAISE):                                                    # knuckle lines, 45 deg tops
+        m = m - hull(box(xa + 1, xb - 1, -9, -7.2, z, z + 0.01), box(xa + 1, xb - 1, -9, -7.99, z + 0.8, z + 0.81))
     m = m + cyl(36, 1.9, 1.9, 24).translate([sx * (CHX + 7), -10.2, 110 + RAISE])        # hydraulic piston
     m = m + hang(*bx(CHX + 4, CHX + 10), -11.6, -9, 112 + RAISE, 116 + RAISE, 1.2)       # piston clamp
     for z in (124 + RAISE, 129 + RAISE, 134 + RAISE):                                     # vents on the outside
         x = sx * (CHX + 13)
-        m = m - hull(box(x - 0.6, x + 0.6, -6, 8, z, z + 0.01), box(x - 0.6, x + 0.6, -6, 8, z + 1.8, z + 1.81))
+        xi = x - sx * 0.7                                                                 # 0.7 deep, 45 deg top
+        m = m - hull(box(*sorted((xi, x + sx)), -6, 8, z, z + 0.01), box(*sorted((x - sx * 0.01, x + sx)), -6, 8, z + 0.7, z + 0.71))
     # the top follows the pad's 45 deg underside, 0.3 mm below it
     cut = hull(box(*bx(J - 1, J - 0.99), -30, 30, PZ - 0.3 - 1, 300), box(*bx(CHX + 40, CHX + 40.01), -30, 30, PZ - 0.3 + (CHX + 40 - J), 300))
     m = m - cut
@@ -191,14 +196,16 @@ def arm_shield():
     sh = hull(box(-CHX - 21, -CHX - 16, -22, 22, 96 + RAISE, 124 + RAISE), box(-CHX - 21, -CHX - 16, -0.5, 0.5, 74 + RAISE, 74.01 + RAISE))
     sh = sh - star(8, 3.4).extrude(2).rotate([0, -90, 0]).translate([-CHX - 20.2, 0, 108 + RAISE])
     y, z = SHIELD_PIN
-    return sh - cyl(3.0 + 1, PIN_R + PIN_CL, PIN_R + PIN_CL, 48).rotate([0, -90, 0]).translate([-CHX - 16 + 1, y, z])
+    r = PIN_R + PIN_CL
+    hole = cyl(1.8 + 1, r, r, 48) + cyl(r, r, 0.01, 48).translate([0, 0, 1.8 + 1])
+    return sh - hole.rotate([0, -90, 0]).translate([-CHX - 16 + 1, y, z])
 
 
 def pin(length):
     """A loose pin with a 0.6 mm chamfer at each end, printed standing up."""
     c = 0.6
-    return (cyl(c, PIN_R - c, PIN_R, 48) + cyl(length - 2 * c, PIN_R, PIN_R, 48).translate([0, 0, c])
-            + cyl(c, PIN_R, PIN_R - c, 48).translate([0, 0, length - c]))
+    return hull(cyl(0.01, PIN_R - c, PIN_R - c, 48), cyl(length - 2 * c, PIN_R, PIN_R, 48).translate([0, 0, c]),
+                cyl(0.01, PIN_R - c, PIN_R - c, 48).translate([0, 0, length - 0.01]))
 
 
 def arms():
@@ -366,7 +373,7 @@ if __name__ == "__main__":
     report(flat(arms_p[1]), HERE / "mech_arm_right.stl")
     report(flat(ash.rotate([0, 90, 0])), HERE / "mech_arm_shield.stl")
     pins = Manifold()
-    for i, length in enumerate([2 * PIN_IN + 0.3] * 4 + [PIN_IN + 3.0]):
+    for i, length in enumerate([2 * PIN_IN + 0.3] * 4 + [PIN_IN + 1.8]):
         pins = pins + pin(length - 0.6).translate([i * 10.0, 0, 0])
     report(flat(pins), HERE / "mech_pins.stl")
     parts = {"legs": legs_p, "body": body, "head": hd, "left arm": arms_p[0], "right arm": arms_p[1], "arm shield": ash}
