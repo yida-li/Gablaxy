@@ -111,30 +111,99 @@ def torso():
     return t
 
 
-def arms():
+PIN_R, PIN_CL = 3.0, 0.25     # loose pins that join the arms and the shield to the body
+J = CHX + 0.5                # inner face of the arms, where they meet the shoulder joints
+PZ = TOP - 32                # the shoulder pads' sloped undersides start here at the joint, rising 45 deg outward
+JOINT_Z0 = 133.0             # the shoulder joint blocks on the chest sides reach down to here
+ARM_PINS = [(1.0, 147.0), (1.0, 159.0)]   # y, z of the two pins through each shoulder joint
+SHIELD_PIN = (1.0, 98 + RAISE)            # y, z of the pin through the left forearm into the shield
+PIN_IN = 7.0                 # how deep each pin goes into each part
+
+
+def hang2(x0, x1, y0, y1, z0, z1, inset, top=None):
+    """A block with a 45 deg chamfer under it and, if asked, over it as well."""
+    top = inset if top is None else top
+    assert z1 - z0 > inset + top, "block too short for its chamfers"
+    ix, iy = min(inset, (x1 - x0) / 2 - 0.05), min(inset, (y1 - y0) / 2 - 0.05)
+    tx, ty = min(top, (x1 - x0) / 2 - 0.05), min(top, (y1 - y0) / 2 - 0.05)
+    return hull(box(x0 + ix, x1 - ix, y0 + iy, y1 - iy, z0, z0 + 0.01), box(x0, x1, y0, y1, z0 + inset, z1 - top),
+                box(x0 + tx, x1 - tx, y0 + ty, y1 - ty, z1 - 0.01, z1))
+
+
+def side_pin_hole(x_face, y, z, depth, out):
+    """A horizontal pin hole into a face at x_face, going in direction out (+1 or -1), with a 45 deg pointed top
+    (a teardrop), so it prints standing up without a flat ceiling."""
+    r = PIN_R + PIN_CL
+    x0, x1 = sorted((x_face - out * 1.0, x_face + out * depth))
+    c = cyl(x1 - x0, r, r, 48).rotate([0, 90, 0]).translate([x0, y, z])
+    return hull(c, box(x0, x1, y - 0.05, y + 0.05, z + r * S2 - 0.05, z + r * S2))
+
+
+def shoulders():
+    """On the body: a joint block on each side of the chest that the arm pins onto, and the shoulder pad over it.
+    The pad's underside rises 45 deg out from the joint, so the pad grows out of the body as it prints."""
     m = Manifold()
     for sx in (-1, 1):
         def bx(a, b):
             return tuple(sorted((sx * a, sx * b)))
-        xa, xb = bx(CHX - 1, CHX + 13)
-        m = m + box(xa, xb, -9, 11, 108 + RAISE, TOP - 8)                        # upper arm
-        xa, xb = bx(CHX - 1, CHX + 16)
-        m = m + hang(xa, xb, -12, 14, 86 + RAISE, 110 + RAISE, 3)                         # forearm
-        xa, xb = bx(CHX + 1, CHX + 15)
-        m = m + hang(xa, xb, 11, 18, 98 + RAISE, 116 + RAISE, 3)                          # elbow guard on the back
-        xa, xb = bx(CHX + 2, CHX + 14)
-        m = m + hang(xa, xb, -8, 10, 72 + RAISE, 87 + RAISE, 5.9)                         # fist
-        for z in (76 + RAISE, 80 + RAISE):                                                # knuckle lines
-            m = m - box(xa + 1, xb - 1, -9, -7.2, z, z + 0.7)
-        # big shoulder armour, flaring up to a ridge on the outside
-        xa, xb = bx(CHX - 4, CHX + 21)
-        m = m + hang(xa, xb, -17, 19, TOP - 24, TOP - 2, 7)
+        jo = J - 0.3                                                                      # 0.3 mm gap to the arm
+        m = m + hull(box(*bx(28, 36.5), -17, 19, JOINT_Z0, JOINT_Z0 + 0.01), box(*bx(28, jo), -17, 19, JOINT_Z0 + 5, PZ + 1))
+        xo = CHX + 21
+        m = m + hull(box(*bx(CHX - 4, J), -17, 19, PZ, TOP - 2), box(*bx(xo - 0.01, xo), -17, 19, PZ + (xo - J), TOP - 2))
         ra, rb = bx(CHX + 15, CHX + 19)
-        m = m + hull(box(xa + 2, xb - 2, -15, 17, TOP - 2, TOP - 1.99), box(ra, rb, -12, 14, TOP + 8, TOP + 8.01))
-    # left arm: a shield with a star on it
+        xa, xb = bx(CHX - 2, CHX + 19)
+        m = m + hull(box(xa, xb, -15, 17, TOP - 2, TOP - 1.99), box(ra, rb, -12, 14, TOP + 8, TOP + 8.01))
+        for y, z in ARM_PINS:
+            m = m - side_pin_hole(sx * jo, y, z, PIN_IN + 0.5, -sx)
+    return m
+
+
+def arm(sx):
+    """One arm, a separate piece: upper arm, forearm, elbow guard, fist. It prints standing on its flat-bottomed fist;
+    its top follows the slope under the shoulder pad."""
+    def bx(a, b):
+        return tuple(sorted((sx * a, sx * b)))
+    m = box(*bx(J, CHX + 13), -9, 11, 108 + RAISE, TOP)                                 # upper arm (top cut below)
+    m = m + hang(*bx(J, CHX + 16), -12, 14, 86 + RAISE, 110 + RAISE, 3)                 # forearm
+    m = m + hang(*bx(CHX + 1, CHX + 15), 11, 18, 98 + RAISE, 116 + RAISE, 3)            # elbow guard on the back
+    xa, xb = bx(CHX + 2, CHX + 14)
+    m = m + box(xa, xb, -8, 10, 72 + RAISE, 87 + RAISE)                                   # fist, flat bottom
+    for z in (76 + RAISE, 80 + RAISE):                                                    # knuckle lines
+        m = m - box(xa + 1, xb - 1, -9, -7.2, z, z + 0.7)
+    m = m + cyl(36, 1.9, 1.9, 24).translate([sx * (CHX + 7), -10.2, 110 + RAISE])        # hydraulic piston
+    m = m + hang(*bx(CHX + 4, CHX + 10), -11.6, -9, 112 + RAISE, 116 + RAISE, 1.2)       # piston clamp
+    for z in (124 + RAISE, 129 + RAISE, 134 + RAISE):                                     # vents on the outside
+        x = sx * (CHX + 13)
+        m = m - hull(box(x - 0.6, x + 0.6, -6, 8, z, z + 0.01), box(x - 0.6, x + 0.6, -6, 8, z + 1.8, z + 1.81))
+    # the top follows the pad's 45 deg underside, 0.3 mm below it
+    cut = hull(box(*bx(J - 1, J - 0.99), -30, 30, PZ - 0.3 - 1, 300), box(*bx(CHX + 40, CHX + 40.01), -30, 30, PZ - 0.3 + (CHX + 40 - J), 300))
+    m = m - cut
+    for y, z in ARM_PINS:
+        m = m - side_pin_hole(sx * J, y, z, PIN_IN + 0.5, sx)
+    if sx < 0:
+        y, z = SHIELD_PIN
+        m = m - side_pin_hole(-CHX - 16, y, z, PIN_IN + 0.5, 1)
+    return m
+
+
+def arm_shield():
+    """The shield for the left forearm, a separate piece: a pointed plate with a star, pinned to the forearm."""
     sh = hull(box(-CHX - 21, -CHX - 16, -22, 22, 96 + RAISE, 124 + RAISE), box(-CHX - 21, -CHX - 16, -0.5, 0.5, 74 + RAISE, 74.01 + RAISE))
     sh = sh - star(8, 3.4).extrude(2).rotate([0, -90, 0]).translate([-CHX - 20.2, 0, 108 + RAISE])
-    m = m + sh + box(-CHX - 17, -CHX - 15, -6, 8, 92 + RAISE, 104 + RAISE)               # shield grip on the forearm
+    y, z = SHIELD_PIN
+    return sh - cyl(3.0 + 1, PIN_R + PIN_CL, PIN_R + PIN_CL, 48).rotate([0, -90, 0]).translate([-CHX - 16 + 1, y, z])
+
+
+def pin(length):
+    """A loose pin with a 0.6 mm chamfer at each end, printed standing up."""
+    c = 0.6
+    return (cyl(c, PIN_R - c, PIN_R, 48) + cyl(length - 2 * c, PIN_R, PIN_R, 48).translate([0, 0, c])
+            + cyl(c, PIN_R, PIN_R - c, 48).translate([0, 0, length - c]))
+
+
+def arms():
+    """Everything on the body's shoulders that is not a pad: the cannon on the right shoulder."""
+    m = Manifold()
     # right shoulder: a cannon that leans forward 35 deg off vertical
     tilt = np.radians(35)
     d = np.array([0, -np.sin(tilt), np.cos(tilt)])
@@ -151,6 +220,8 @@ def back():
     for sx in (-1, 1):
         c = (sx * 10.0, TY1 + 7.0)
         m = m + cyl(5.5, 1.0, 6.0, 48).translate([c[0], c[1], 108 + RAISE])       # nozzle tapering down (42 deg)
+        m = m + hull(box(c[0] - 1, c[0] + 1, TY1 - 1, TY1, 100 + RAISE, 101 + RAISE),
+                     box(c[0] - 1, c[0] + 1, TY1 + 6, TY1 + 8, 108 + RAISE, 109 + RAISE))   # web holding the nozzle tip
         m = m + cyl(4, 6.0, 6.0, 48).translate([c[0], c[1], 113.5 + RAISE])       # nozzle ring
         m = m + cyl(12, 4.2, 4.2, 48).translate([c[0], c[1], 117 + RAISE])        # thruster body up into the pack
         # wing fins sweeping up and out behind the shoulders (bottom edge 60 deg)
@@ -172,7 +243,7 @@ def head():
         m = m + cyl(2.2, 1.7, 1.7, 24).rotate([90, 0, 0]).translate([sx * 5.5, -11.5, TOP + 14])
     for sx in (-1, 1):                                                    # cheek guards
         ca, cb = sorted((sx * 15, sx * 17.5))
-        m = m + hull(box(ca, cb, -12, 6, TOP + 12, TOP + 22), box(*sorted((sx * 15, sx * 15.05)), -12, 6, TOP + 9.5, TOP + 22))
+        m = m + hull(box(ca, cb, -12, 6, TOP + 12.5, TOP + 22), box(*sorted((sx * 14.5, sx * 14.55)), -12, 6, TOP + 9.5, TOP + 22))   # starts inside the chin
     # a crest along the middle of the head, rising toward the back
     m = m + hull(box(-1.2, 1.2, -9, -7, TOP + 25, TOP + 25.5), box(-1.2, 1.2, 4, 10, TOP + 25, TOP + 33))
     for sx in (-1, 1):                                                    # antennae, like Melvin's
@@ -263,17 +334,18 @@ def pieces():
     for x, y in LEG_PEGS:
         legs_p = legs_p + peg(x, y, SPLIT)
     above = sum((c for c in (lg ^ box(-200, 200, -200, 200, SPLIT, 400)).decompose() if c.volume() > 1), Manifold())  # no slivers
-    body = above + (torso() + arms() + back()).translate(up)
+    body = above + (torso() + shoulders() + arms() + back()).translate(up)
     for x, y in LEG_PEGS:
         body = body - peg_hole(x, y, SPLIT)
     t = TOP + LIFT
     body = body + peg(HEAD_PEG[0], HEAD_PEG[1], t)
     hd = head().translate(up) - peg_hole(HEAD_PEG[0], HEAD_PEG[1], t)
-    return legs_p, body, hd
+    arms_p = [arm(-1).translate(up), arm(1).translate(up)]
+    return legs_p, body, hd, arms_p, arm_shield().translate(up)
 
 
 def build():
-    return legs() + torso() + arms() + back() + head()
+    return legs() + torso() + shoulders() + arms() + arm(-1) + arm(1) + arm_shield() + back() + head()
 
 
 def flat(m):
@@ -283,13 +355,28 @@ def flat(m):
 
 
 if __name__ == "__main__":
-    legs_p, body, hd = pieces()
-    m = legs_p + body + hd
-    report(m, HERE / "mech.stl")            # assembled, for the renders and the Print Lab (print the three pieces)
+    legs_p, body, hd, arms_p, ash = pieces()
+    m = legs_p + body + hd + arms_p[0] + arms_p[1] + ash
+    report(m, HERE / "mech.stl")            # assembled, for the renders and the Print Lab (print the pieces)
     report(flat(legs_p), HERE / "mech_legs.stl")
     report(flat(body), HERE / "mech_body.stl")
     report(flat(hd), HERE / "mech_head.stl")
-    print("legs/body overlap (mm3):", round((legs_p ^ body).volume(), 3), " body/head overlap:", round((body ^ hd).volume(), 3))
+    # the arms print standing on their fists; the arm shield lies on its inner face
+    report(flat(arms_p[0]), HERE / "mech_arm_left.stl")
+    report(flat(arms_p[1]), HERE / "mech_arm_right.stl")
+    report(flat(ash.rotate([0, 90, 0])), HERE / "mech_arm_shield.stl")
+    pins = Manifold()
+    for i, length in enumerate([2 * PIN_IN + 0.3] * 4 + [PIN_IN + 3.0]):
+        pins = pins + pin(length - 0.6).translate([i * 10.0, 0, 0])
+    report(flat(pins), HERE / "mech_pins.stl")
+    parts = {"legs": legs_p, "body": body, "head": hd, "left arm": arms_p[0], "right arm": arms_p[1], "arm shield": ash}
+    ks = list(parts)
+    for i in range(len(ks)):
+        for j in range(i + 1, len(ks)):
+            v = (parts[ks[i]] ^ parts[ks[j]]).volume()
+            if abs(v) > 0.01:
+                print(f"  overlap {ks[i]} / {ks[j]}: {v:.2f} mm3")
+    print("piece overlaps checked")
     w = shield().translate([0, 0, LIFT])
     win = window().translate([0, 0, LIFT])
     print("shield in its slot, overlap with the mech (mm3):", round((m ^ w).volume(), 3))
