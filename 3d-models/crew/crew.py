@@ -152,7 +152,11 @@ def arms(pose="down", armour=False):
                 parts.append(sphere(1.6, [hx + dx, -0.5, hz + 3.4]))
             continue
         r = 5.0 if armour else 3.8
-        parts.append(Manifold.cylinder(14, r, r).translate([x, 0, BODY_Z1 - 19]))
+        if armour:   # the thicker armoured arm narrows to the hand at its bottom, so it does not start on air
+            parts.append(Manifold.batch_hull([Manifold.cylinder(0.01, 4.2, 4.2).translate([x, 0, BODY_Z1 - 19]),
+                                              Manifold.cylinder(13, r, r).translate([x, 0, BODY_Z1 - 18])]))
+        else:
+            parts.append(Manifold.cylinder(14, r, r).translate([x, 0, BODY_Z1 - 19]))
         hand = sphere(4.4, [x, -0.5, BODY_Z1 - 20])
         anchor = sphere(4.4, [sx * (BODY_W / 2 - 4), -0.5, BODY_Z1 - 20 - (abs(x) - (BODY_W / 2 - 4))])
         tip = [sphere(0.3, [x, -0.5, BODY_Z1 - 20 - 4.4 * 1.42])] if BIG else []
@@ -334,19 +338,21 @@ def armour():
     parts.append(Manifold.batch_hull([slab(0, 0, 19.0, 29.0, 16.0, 4.5),
                                       slab(0, 0, 24.0, BODY_W + 1.6, BODY_D + 1.6, 5.8),
                                       slab(0, 0, 24.4, BODY_W + 1.6, BODY_D + 1.6, 5.8)]))
-    parts.append(Manifold.batch_hull([box(-4, 4, BODY_FRONT - 0.8, BODY_FRONT + 1, 21.5, 24.4),
-                                      box(-4, 4, BODY_FRONT + 1, BODY_FRONT + 2, 19.5, 24.4)]))
+    # (the buckle sits on top of the belt: hanging off its sloped front it would start in mid-air)
+    parts.append(box(-4, 4, BODY_FRONT - 0.8, BODY_FRONT + 1, 24.3, 25.6))
     # Rivets at the chest panel corners.
     for sx in (-1, 1):
         for z in (26.3, 35.7):
             parts.append(sphere(1.0, [sx * 13.3, BODY_FRONT + 0.1, z]))
-    # Backpack with two downward-pointing thruster cones.
-    parts.append(Manifold.batch_hull([slab(0, BODY_D / 2, 24.5, 22, 2, 0.9),
+    # Backpack with two thruster nozzles recessed into its underside (cones hanging below it would start in mid-air).
+    pack = Manifold.batch_hull([slab(0, BODY_D / 2 - 1, 24.5, 22, 2, 0.9),
                                       slab(0, BODY_D / 2 + 4, 31, 24, 8, 2),
-                                      rounded_box(0, BODY_D / 2 + 4, 31, 24, 8, 11, 2)]))
+                                      rounded_box(0, BODY_D / 2 + 4, 31, 24, 8, 11, 2)])
     for sx in (-1, 1):
-        parts.append(Manifold.cylinder(4.5, 1.6, 3.6).translate([sx * 6, BODY_D / 2 + 4.5, 25.0]))
+        # a cone-shaped exhaust opening up into the pack: its walls lean 35 deg, so it needs no support
+        pack = pack - Manifold.cylinder(4.0, 2.6, 0.3).translate([sx * 6, BODY_D / 2 + 4.0, 24.5])
         parts.append(Manifold.cylinder(1.0, 1.0, 1.0).translate([sx * 6, BODY_D / 2 + 5, 41]))
+    parts.append(pack)
     # Head crest: a fin standing on top of the head, between the antennae.
     parts.append(Manifold.batch_hull([rounded_box(0, 1, HEAD_Z1 - 3, 3.2, 20, 7.5, 1.5),
                                       rounded_box(0, 4, HEAD_Z1 - 3, 3.2, 12, 10, 1.5)]))
