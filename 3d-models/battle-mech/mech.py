@@ -96,10 +96,10 @@ def torso():
     # a raised frame round the cockpit opening
     outer = poly(gothic(CW + 3.5, FLOOR + SPRING, FLOOR)).extrude(2.0).rotate([90, 0, 0]).translate([0, TY0, 0])
     inner = poly(gothic(CW, FLOOR + SPRING, FLOOR - 1)).extrude(4.0).rotate([90, 0, 0]).translate([0, TY0 + 1, 0])
-    t = t + (outer - inner)
-    for sx in (-1, 1):
-        fa, fb = sorted((sx * CW, sx * (CW + 3.5)))
-        t = t + hull(box(fa, fb, TY0 + 2, TY0 + 2.01, FLOOR - 4.5, FLOOR - 4.49), box(fa, fb, TY0 - 2, TY0, FLOOR, FLOOR + 0.01))
+    # the frame's two bottom ends are cut at 45 deg so they grow out of the chest front instead of hanging
+    # below it (thin wedges under them printed as ragged slivers)
+    foot = hull(box(-50, 50, TY0 - 0.01, TY0, FLOOR - 5, FLOOR), box(-50, 50, TY0 - 5, TY0 - 4.99, FLOOR - 5, FLOOR + 5))
+    t = t + ((outer - inner) - foot)
     # angular chest armour beside the cockpit arch, following the V of the torso, with slanted vents
     sz = FLOOR + SPRING
     for sx in (-1, 1):
