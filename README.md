@@ -52,7 +52,7 @@ Everything stays editable in Shopify's theme editor: copy, products and images a
 ## How it was built
 
 1. **Started from Shopify's Dawn 15.4.0** (open source, MIT) so every customization shows up as a clean diff.
-2. **Read the store's data** (11 products, 3 series, product photos) through the Shopify Admin GraphQL API to design around real content.
+2. **Read the store's data** (the products, series and product photos at the time) through the Shopify Admin GraphQL API to design around real content.
 3. **Pitched three directions** and picked *Mission Control*, then wrote `DESIGN.md` before touching code.
 4. **Built in the theme sandbox** with Claude Code: Liquid section, CSS, JSON templates and theme settings.
 5. **Reviewed with screenshots** at desktop (1440px) and mobile (390px), fixed contrast and layout issues, and checked every file matched between Shopify and this repo.
@@ -62,54 +62,63 @@ Follow along in the [commit history](../../commits/main): each step of the redes
 
 ## 3D-printed bots
 
-The original metal crew was forged on **Gablaxy Prime**, which is currently offline (the lore: nobody paid the factory's electricity bill, and the metal-bot technology is lost until it reboots). So every metal companion is sold out, and the crew is being rebuilt here on Earth, printed at home on a Prusa MK4S. Each bot is generated from a Python script (built with Claude Code), so sizes and details are parameters, not a hand-sculpted mesh.
+The original metal crew was forged on **Gablaxy Prime**, which is currently offline (the lore: nobody paid the factory's electricity bill, and the metal-bot technology is lost until it reboots). So every metal companion is sold out, and the crew is being rebuilt here on Earth, printed at home on a Prusa MK4S. Every model is generated from a Python script (built with Claude Code, with manifold3d), so sizes and details are parameters, not a hand-sculpted mesh.
 
-![The PLA crew: Melvin, Mew and Miao in pink, black and teal](3d-models/pla-crew-colours.jpg)
+![3D render of every model in the shop in the eight PLA colours](3d-models/pla-all-models.jpg)
 
-*The PLA crew so far: Melvin, Mew and Miao, each printed in pink, black and teal with no supports.*
+*3D render of the whole lineup: 39 models, from 2 cm Pip to the 25 cm Battle Mech MX-1.*
 
-| Bot | Status | Files |
+Everything prints with no supports and no brim. Bots stand in **boot pockets** (exact-size, 0.00 mm, a press fit found with the [boot fit test](3d-models/boot-fit-test/)), so they lock into every ride and base. Before a model ships, [`3d-models/shared/layer_check.py`](3d-models/shared/layer_check.py) slices it every 0.15 mm the way the printer does and flags any part that would start on thin air.
+
+### Real prints
+
+| MX-1 with Yida | Plastic Melvin | Mini Marvella (v3) | Sleeping Miao | Sitting Mew |
+| --- | --- | --- | --- | --- |
+| ![Real teal PLA print of the Battle Mech MX-1 with a pink Yida in the cockpit](3d-models/battle-mech/photos/mx1-teal-print-yida-cockpit.jpg) | ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella v3 standing in Melvin's Saucer](3d-models/mini-marvella/v3-print-on-saucer.jpg) | ![Sleeping Miao, printed in pink](3d-models/mini-miao-sleeping/first-print.jpg) | ![Sitting Mew, printed in pink](3d-models/mini-mew-sitting/first-print.jpg) |
+
+| Sprocket | Sleep Pod | Saucer | Mecha Helmet | Shuttle |
+| --- | --- | --- | --- | --- |
+| ![Sprocket the robot dog, printed in pink](3d-models/robot-dog/photos/sprocket-pink-quarter.jpg) | ![Yida lying in the Sleep Pod, printed in pink](3d-models/sleep-pod/photos/yida-sleep-pod-lying.jpg) | ![Melvin's Saucer, printed in pink](3d-models/melvins-saucer/first-print.jpg) | ![The mecha helmet, printed in pink](3d-models/mini-helmet-mecha/first-print.jpg) | ![The Gablaxy Shuttle, printed in pink](3d-models/gablaxy-shuttle/photos/shuttle-pink-print.jpg) |
+
+### The crew
+
+| Bot | Folder | Printed |
 | --- | --- | --- |
-| [Plastic Melvin the Prototype](3d-models/mini-melvin/) | Success: printed in black and in pink; in the store ($4, sold out) | STL, MK4S print file, generator script, photos |
-| [Mini Marvella the Merry Bot](3d-models/mini-marvella/) | Success with v3: rebuilt on Melvin's body with a happy face, printed in pink (v1 and v2 failures logged) | STL, generator script, photos |
-| [Mini Miao the Cosmic Cat, sleeping](3d-models/mini-miao-sleeping/) | Success: first print done in pink, no supports | STL, generator script, photos |
-| [Mini Mew the Rat Robot, sitting](3d-models/mini-mew-sitting/) | Success: first print done in pink, no supports | STL, generator script, photos |
+| Melvin the Prototype | [`mini-melvin/`](3d-models/mini-melvin/) | Yes, black and pink |
+| Marvella the Merry Bot | [`mini-marvella/`](3d-models/mini-marvella/) | Yes, v3 in pink (v1 and v2 failures logged) |
+| Mindi, Murt, Zed, Luma, Melvin Pro, Mk. II, Mega Melvin | [`crew/`](3d-models/crew/) | Not yet |
+| Yida the Cool Bot | [`mini-yida/`](3d-models/mini-yida/) | Yes, pink |
+| Mew the Rat Robot (sitting) | [`mini-mew-sitting/`](3d-models/mini-mew-sitting/) | Yes, pink |
+| Miao the Cosmic Cat (sleeping) | [`mini-miao-sleeping/`](3d-models/mini-miao-sleeping/) | Yes, pink |
+| Build Your Own bot (name, mood, antennae, ears, arms, cheeks) | [`crew/custom_bot.py`](3d-models/crew/custom_bot.py) | Printed to order |
 
-| Plastic Melvin | Mini Marvella (v3) | Sleeping Miao | Sitting Mew |
+### Pets and aliens
+
+| Model | Folder | Printed |
+| --- | --- | --- |
+| Sprocket the robot dog | [`robot-dog/`](3d-models/robot-dog/) | Yes, pink (v2 has steeper belly vaults) |
+| Chomp, Hopper, Tank the Turtle-Bot, Waddle, Oinky, Slugger | [`cube-croc/`](3d-models/cube-croc/), [`box-bunny/`](3d-models/box-bunny/), [`turtle-bot/`](3d-models/turtle-bot/), [`penguin-unit/`](3d-models/penguin-unit/), [`pixel-pig/`](3d-models/pixel-pig/), [`snail-bot/`](3d-models/snail-bot/) | Not yet |
+| Blip, Pip and Gloop (aliens) | [`alien-blip/`](3d-models/alien-blip/), [`alien-pip/`](3d-models/alien-pip/), [`alien-gloop/`](3d-models/alien-gloop/) | Not yet |
+
+The blocky pets share helpers in `3d-models/shared/petkit.py`: every surface is 44° or steeper, checked by the generator.
+
+### Gear, rides and bases
+
+| Model | Folder | Seats | Printed |
 | --- | --- | --- | --- |
-| ![Plastic Melvin held in a hand](3d-models/mini-melvin/plastic-melvin-in-hand.jpg) | ![Mini Marvella v3 standing in Melvin's Saucer](3d-models/mini-marvella/v3-print-on-saucer.jpg) | ![Sleeping Miao, printed in pink](3d-models/mini-miao-sleeping/first-print.jpg) | ![Sitting Mew, printed in pink](3d-models/mini-mew-sitting/first-print.jpg) |
-
-### Gear for the crew
-
-Accessories that fit Melvin and Marvella v3 (same head and boots).
-
-| Gear | Status | Files |
-| --- | --- | --- |
-| [Melvin's Saucer](3d-models/melvins-saucer/) | Success: printed in pink; boot pockets now exact-size for a press fit | STL, generator script, photos |
-| [Mecha Helmet, Version C](3d-models/mini-helmet-mecha/) | Success: printed in pink and fits; thicker fins for the next print | STL, generator script, photos |
-| [Gablaxy Shuttle G-01](3d-models/gablaxy-shuttle/) | Designed, not printed yet (180 mm, one piece on the MK4S) | STL, generator script, preview |
-| [Boot fit test](3d-models/boot-fit-test/) | Done: 0.00 mm (exact size) is a perfect fit, now used by the saucer and the shuttle | STL, generator script |
-
-| Saucer | Helmet | Marvella geared up |
-| --- | --- | --- |
-| ![Melvin's Saucer, printed in pink](3d-models/melvins-saucer/first-print.jpg) | ![The mecha helmet, printed in pink](3d-models/mini-helmet-mecha/first-print.jpg) | ![Marvella with the helmet, in the saucer](3d-models/mini-helmet-mecha/marvella-helmet-saucer.jpg) |
-
-### Blocky pets
-
-Square little creatures in the same style as Sprocket the robot dog: each one prints in one piece, standing on its own base, with no supports (every surface is 44° or steeper, checked by the generator). The shared helpers are in `3d-models/shared/petkit.py`.
-
-![3D render of the blocky pets in the eight PLA colours](3d-models/pla-pets.jpg)
-
-*3D render of the pets with [Sprocket](3d-models/robot-dog/) in the middle. Designed, not printed yet.*
-
-| Pet | What it is |
-| --- | --- |
-| [Cube Croc Chomp](3d-models/cube-croc/) | A long, low blocky crocodile with dice eyes on top of its head, a toothy jaw line, spikes down its back and a stepped tail. |
-| [Box Bunny Hopper](3d-models/box-bunny/) | A blocky robot bunny sitting up, with two very tall square ears, round eyes, buck teeth, big flat back feet and a cube pompom tail. |
-| [Turtle-Bot Tank](3d-models/turtle-bot/) | A blocky robot turtle with a stepped shell like a little pyramid, a square head resting its chin on the floor, four flipper feet and a stubby tail. |
-| [Penguin Unit Waddle](3d-models/penguin-unit/) | A tall blocky robot penguin with a visor for eyes, a beak, flippers, a belly panel, flat feet and a little antenna. |
-| [Pixel Pig Oinky](3d-models/pixel-pig/) | A wide blocky robot pig on four stubby legs, with a square snout and two nostrils, pixel eyes, pointy ears and a corkscrew tail. |
-| [Snail-Bot Slugger](3d-models/snail-bot/) | A long flat robot snail with a cube shell (a square spiral on each side), eyes on two stalks and a little antenna. |
+| Mecha Helmet (Version C) | [`mini-helmet-mecha/`](3d-models/mini-helmet-mecha/) | Worn | Yes, pink |
+| Pilot Helmet | [`mini-helmet-pilot/`](3d-models/mini-helmet-pilot/) | Worn | Yes |
+| Jetpack J-1 | [`jetpack/`](3d-models/jetpack/) | Worn | Not yet |
+| Melvin's Saucer | [`melvins-saucer/`](3d-models/melvins-saucer/) | 1 | Yes, pink |
+| Gablaxy Shuttle G-01 | [`gablaxy-shuttle/`](3d-models/gablaxy-shuttle/) | 2 | Yes, pink |
+| Battle Mech MX-1 (7 pieces, pin-on arms) | [`battle-mech/`](3d-models/battle-mech/) | 1, in the chest cockpit | Yes, teal, with a black shield |
+| War Tank T-1 | [`war-tank/`](3d-models/war-tank/) | 1 | Not yet |
+| Omega Warship O-1 | [`omega-warship/`](3d-models/omega-warship/) | 6 | Not yet |
+| Hornet H-2 drone, Fang F-2 fighter, Stomper W-2 walker | [`battle-vehicles/`](3d-models/battle-vehicles/) | 2 each | Not yet |
+| Escape Pod E-1, Moon Base M-1, Launch Pad L-1 | [`escape-pod/`](3d-models/escape-pod/), [`moon-base/`](3d-models/moon-base/), [`launch-pad/`](3d-models/launch-pad/) | 1 each | Not yet |
+| Sleep Pod Z-1 | [`sleep-pod/`](3d-models/sleep-pod/) | 1, lying down | Yes, pink |
+| Repair Bay R-1 | [`repair-bay/`](3d-models/repair-bay/) | 1, lying down | Not yet |
+| Planet Pals | [`planet-pals/`](3d-models/planet-pals/) | Display | Not yet |
 
 Shopify ignores the `3d-models/` folder, so it lives alongside the theme without affecting the store.
 
@@ -121,24 +130,13 @@ It's a product (`build-your-own-bot`) on its own template, with a Custom liquid 
 
 ## Print Lab
 
-A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pages/print-lab), linked in the header. Visitors pick one of the nine crew bots, a filament colour and gear (the mecha helmet, the saucer or the shuttle), then watch a virtual Prusa bed print it layer by layer and put it together. **Add bot to cart** adds that bot's own product in the chosen colour, printed to order. Gear is shown as coming soon.
+A small 3D printer game at [gablaxy.com/pages/print-lab](https://gablaxy.com/pages/print-lab), linked in the header. Visitors pick a bot, pet, helmet, ride or base and a filament colour, then watch a virtual Prusa bed print it layer by layer and put the scene together, with the bot standing in its boot pockets, wearing a helmet or lying in a bed. **Quick scenes** are ready-made pairings; **Construct** lets visitors build their own. **Add the whole scene to cart** adds each model's own product in the chosen colours, printed to order.
 
-| Bot | Product | Price | Helmet | Saucer and shuttle |
-| --- | --- | --- | --- | --- |
-| Melvin | Plastic Melvin the Prototype | $4 | yes | yes |
-| Marvella | Plastic Marvella the Merry Bot | $4 | yes | yes |
-| Mindi | Plastic Mindi the Anxious Bot | $4 | yes | yes |
-| Murt | Plastic Murt the Mad Bot | $4 | yes | yes |
-| Zed | Plastic Zed the Sleepy Bot | $4 | yes | yes |
-| Luma | Plastic Luma the Loving Bot | $4 | yes | yes |
-| Melvin Pro | Plastic Melvin Pro the Enhanced Grump | $4 | no, headphones | yes |
-| Mk. II | Plastic Melvin Mk. II | $2 | no, too tiny | no |
-| Mega Melvin | Plastic Mega Melvin the Grandly Disappointed Bot | $25 | no, too big | no |
+All 39 models in the shop are in it, from the same STLs that get printed:
 
-- `sections/print-lab.liquid`: markup, styles and editable copy. Each bot is a block in the theme editor (name, mood, product, 3D model, which gear fits); the filament swatches come from that bot's product colour variants.
-- `assets/print-lab.js`: the game, built with three.js (`assets/print-lab-three.min.js`, r128) and the cart AJAX API. Models load only when a bot is picked. Link straight to a bot with `?bot=mega` (or `mk2`, `pro`, `luma`, …).
-- `assets/print-lab-model-*.js`: the real STLs from `3d-models/`, simplified and packed as small base64 meshes.
-- `templates/page.print-lab.json`: the page template with the nine bot blocks.
+- `3d-models/shared/printlab_pack.py` packs every STL into a small base64 mesh (`assets/print-lab-model-*.js`) and solves the seats from the meshes themselves: each bot is lowered into each ride or base until it rests in the boot pockets with no overlap (beds: it lies on its back and slides along), and each helmet is checked in each seat. It writes everything to `assets/print-lab-catalog.js` with sizes, grams, print minutes and layer counts.
+- `sections/print-lab.liquid`: markup, styles and editable copy. `assets/print-lab.js`: the game, built with three.js (`assets/print-lab-three.min.js`, r128) and the cart AJAX API. Models load only when picked.
+- `templates/page.print-lab.json`: the page template.
 
 ## Star Patrol
 

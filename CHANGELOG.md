@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — The whole lineup, updated
+
+- New `3d-models/pla-all-models.jpg`: a 3D render of all 39 models in the shop (every entry in the Print Lab catalog), including the blocky pets, the aliens, the Omega Warship, the Hornet, Fang and Stomper, and the seven-piece MX-1. The layout is in `3d-models/shared/lineup.py`.
+- README: the 3D-printed bots section now lists every model by group (crew, pets and aliens, gear, rides and bases) with its folder, seats and whether it has been printed, plus a grid of real prints. The Print Lab section describes the current game (quick scenes, Construct, all 39 models, seats solved from the meshes).
+
 ## 2026-12-23 — MX-1 printed: pin-on arms, press fits and a layer-by-layer print check
 
 - The first one-piece MX-1 body failed: its fists, arm shield and back nozzles started in mid-air and printed as spaghetti. The arms are now separate pieces (`mech_arm_left.stl`, `mech_arm_right.stl`) that join the shoulders with pins (`mech_pins.stl`), with the star shield (`mech_arm_shield.stl`) on a short pin in the left forearm. The shoulder pads slope up 45° from new joint blocks, the back nozzles have fins under them and every flat ledge is gone.
