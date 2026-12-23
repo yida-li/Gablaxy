@@ -8,6 +8,7 @@
 - New `3d-models/shared/layer_check.py`: slices an STL every 0.15 mm and reports islands (parts that start on air) and small ledges. Every MX-1 piece passes it.
 - Mega Melvin: the check found three islands. His belt buckle now sits on top of the belt and his thrusters are cone-shaped exhausts recessed into the backpack. The other crew bots are unchanged.
 - Real photos of the teal MX-1 with Yida in the cockpit (`3d-models/battle-mech/photos/`), a new render of the seven pieces, and an updated README.
+- Store: the MX-1 product now opens with the five real photos, the old three-piece renders are replaced by the seven-piece render, and the description lists the pin-on arms and arm shield. Print Lab: new MX-1 and Mega Melvin meshes.
 
 ## 2026-12-20 — Three battle vehicles: Hornet, Fang and Stomper
 
