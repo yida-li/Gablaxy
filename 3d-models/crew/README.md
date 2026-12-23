@@ -35,7 +35,7 @@ Mk. II is 4 cm, Mega Melvin is 15.5 cm (10 x 7 cm footprint, one piece).
 ## Printing
 
 - Every bot is one solid, watertight piece, printed upright with **no supports**: every overhang is 45 degrees or less, the same rules as Melvin.
-- The only flat span on Mega Melvin is the 14 mm bridge between his legs.
+- The only flat span on Mega Melvin is the 14 mm bridge between his legs. Nothing on him starts in mid-air (checked with `../shared/layer_check.py`): his belt buckle sits on top of the belt and his thrusters are exhausts recessed into the backpack.
 - Rough PLA estimates: regular bots about 23 g, Mk. II about 4 g, Mega Melvin about 140 to 150 g and about 7 hours.
 - None of the new bots has been printed yet. Print Melvin Pro (bigger ear cups) and Mega Melvin first as tests.
 

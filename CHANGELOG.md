@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — MX-1 printed: pin-on arms, press fits and a layer-by-layer print check
+
+- The first one-piece MX-1 body failed: its fists, arm shield and back nozzles started in mid-air and printed as spaghetti. The arms are now separate pieces (`mech_arm_left.stl`, `mech_arm_right.stl`) that join the shoulders with pins (`mech_pins.stl`), with the star shield (`mech_arm_shield.stl`) on a short pin in the left forearm. The shoulder pads slope up 45° from new joint blocks, the back nozzles have fins under them and every flat ledge is gone.
+- All pegs and pins are now a 0.0 mm press fit (0.25 mm was loose). The legs are unchanged.
+- The two bottom ends of the cockpit frame now grow out of the chest at 45° (thin wedges under them printed ragged).
+- New `3d-models/shared/layer_check.py`: slices an STL every 0.15 mm and reports islands (parts that start on air) and small ledges. Every MX-1 piece passes it.
+- Mega Melvin: the check found three islands. His belt buckle now sits on top of the belt and his thrusters are cone-shaped exhausts recessed into the backpack. The other crew bots are unchanged.
+- Real photos of the teal MX-1 with Yida in the cockpit (`3d-models/battle-mech/photos/`), a new render of the seven pieces, and an updated README.
+
 ## 2026-12-20 — Three battle vehicles: Hornet, Fang and Stomper
 
 - New `3d-models/battle-vehicles/`: the Hornet H-2 battle drone, the Fang F-2 strike fighter and the Stomper W-2 battle walker. Each prints in one piece with no supports and carries two bots in exact-size boot pockets (Hornet and Stomper side by side, Fang one behind the other).
